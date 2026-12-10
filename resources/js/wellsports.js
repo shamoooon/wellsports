@@ -91,3 +91,21 @@ document.addEventListener('DOMContentLoaded', () => {
         updateShippingState();
     }
 });
+
+// Product gallery thumbnails
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+        const main = gallery.querySelector('[data-gallery-main]');
+        const thumbs = gallery.querySelectorAll('.g-thumbs button');
+        if (!main) {
+            return;
+        }
+        thumbs.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                main.src = btn.dataset.src;
+                main.alt = btn.dataset.alt || '';
+                thumbs.forEach((b) => b.classList.toggle('on', b === btn));
+            });
+        });
+    });
+});

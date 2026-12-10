@@ -1,22 +1,27 @@
 <!-- FIND YOUR SPORT -->
+@php($head = config('wellsports.sections.sports'))
 <section id="sports">
   <div class="wrap">
     <div class="sec-head rv">
       <div>
-        <div class="eyebrow">01 / The collection</div>
-        <h2 class="disp">Find your sport</h2>
+        <div class="eyebrow">{{ $head['eyebrow'] }}</div>
+        <h2 class="disp">{!! nl2br(e($head['title'])) !!}</h2>
       </div>
-      <p>A complete range of custom teamwear for clubs, schools, universities and groups across the UK. Performance kit, in your colours, for your sport.</p>
-      <a class="btn sm" href="#cats">Explore all sports <svg><use href="#arr"/></svg></a>
+      <p>{{ $head['intro'] }}</p>
+      @if (!empty($head['cta_label']))
+        <a class="btn sm" href="{{ site_link($head['cta_href'] ?: route('products.index')) }}">{{ $head['cta_label'] }} <svg><use href="#arr"/></svg></a>
+      @else
+        <span></span>
+      @endif
     </div>
     <div class="sports">
       @foreach ($sports as $sport)
-        <a class="sport rv" href="{{ $sport->href }}">
+        <a class="sport rv" href="{{ site_link($sport->url ?? $sport->href) }}">
           <div class="ph">
             @if (!empty($sport->image_path))
               <img
                 class="sport-img"
-                src="{{ asset($sport->image_path) }}"
+                src="{{ $sport->image_url ?? asset($sport->image_path) }}"
                 alt="{{ $sport->image_alt ?? $sport->name }}"
                 loading="lazy"
                 decoding="async"

@@ -1,25 +1,30 @@
 <!-- YOUR TEAM YOUR KIT -->
+@php($head = config('wellsports.sections.kit'))
 <section id="kit">
   <div class="wrap">
     <div class="sec-head rv">
       <div>
-        <div class="eyebrow">02 / Who we serve</div>
-        <h2 class="disp">Sectors we serve</h2>
+        <div class="eyebrow">{{ $head['eyebrow'] }}</div>
+        <h2 class="disp">{!! nl2br(e($head['title'])) !!}</h2>
       </div>
-      <p>Whatever your level, we build kit that fits the way your team plays, travels and is seen.</p>
+      <p>{{ $head['intro'] }}</p>
       <span></span>
     </div>
     <div class="kitgrid">
       @foreach (config('wellsports.kit_cards') as $card)
-        <a class="kcard rv" href="{{ $card['href'] }}">
+        <a class="kcard rv" href="{{ site_link($card['href'] ?? '#enquiry') }}">
           <div class="im">
-            <span class="n">{{ $card['number'] }}</span>
-            <div class="ph"><span class="tag">{{ $card['tag'] }}</span></div>
+            <span class="n">{{ $card['number'] ?? str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+            @if (!empty($card['image']))
+              <img class="kcard-img" src="{{ media_url($card['image']) }}" alt="{{ $card['title'] }}" loading="lazy" decoding="async">
+            @else
+              <div class="ph"><span class="tag">{{ $card['tag'] ?? '' }}</span></div>
+            @endif
           </div>
           <h3 class="disp">{{ $card['title'] }}</h3>
           <p>{{ $card['description'] }}</p>
           <ul>
-            @foreach ($card['bullets'] as $bullet)
+            @foreach ($card['bullets'] ?? [] as $bullet)
               <li>{{ $bullet }}</li>
             @endforeach
           </ul>
@@ -30,4 +35,4 @@
   </div>
 </section>
 
-<div class="strip disp">Built for the team. Ready for the game</div>
+<div class="strip disp">{{ $head['strip'] }}</div>

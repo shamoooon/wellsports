@@ -10,6 +10,8 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/wellsports.css',
                 'resources/js/wellsports.js',
+                'resources/css/admin.css',
+                'resources/js/admin.js',
             ],
             refresh: true,
         }),

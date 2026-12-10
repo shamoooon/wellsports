@@ -23,6 +23,90 @@ return [
         'website' => 'www.wellsports.co.uk',
         'website_url' => 'https://www.wellsports.co.uk',
         'copyright' => '© 2026 WELLSPORTSWEAR LTD. All rights reserved.',
+        'logo' => 'images/well-sports-logo.png',
+        'logo_white' => 'images/well-sports-logo-white.png',
+        'favicon' => null,
+    ],
+
+    'social' => [
+        'facebook' => null,
+        'instagram' => null,
+        'x' => null,
+        'linkedin' => null,
+        'youtube' => null,
+        'tiktok' => null,
+    ],
+
+    'seo' => [
+        'title_suffix' => ' | Well Sports',
+        'allow_indexing' => true,
+        'organization_schema' => true,
+        'robots_extra' => '',
+        'google_verification' => null,
+        'bing_verification' => null,
+        'og_image' => 'images/hero-slide-1.jpg',
+    ],
+
+    'catalogue' => [
+        'currency' => '£',
+        'currency_code' => 'GBP',
+        'show_prices' => true,
+        'products_per_page' => 12,
+    ],
+
+    'notifications' => [
+        'notify_email' => 'info@wellsports.co.uk',
+        'notify_on_inquiry' => true,
+    ],
+
+    'sections' => [
+        'sports' => [
+            'eyebrow' => '01 / The collection',
+            'title' => 'Find your sport',
+            'intro' => 'A complete range of custom teamwear for clubs, schools, universities and groups across the UK. Performance kit, in your colours, for your sport.',
+            'cta_label' => 'Explore all sports',
+            'cta_href' => '#cats',
+        ],
+        'kit' => [
+            'eyebrow' => '02 / Who we serve',
+            'title' => 'Sectors we serve',
+            'intro' => 'Whatever your level, we build kit that fits the way your team plays, travels and is seen.',
+            'strip' => 'Built for the team. Ready for the game',
+        ],
+        'process' => [
+            'eyebrow' => '03 / How it works',
+            'title' => "From first enquiry\nto match day",
+            'intro' => 'A clear four-step process, so you always know where your order is.',
+        ],
+        'categories' => [
+            'eyebrow' => '04 / Products',
+            'title' => "Beyond\nmatch day",
+            'intro' => 'A wider range of performance wear to keep your team comfortable, prepared and united, on and off the field. Every category, built to order.',
+            'cta_label' => 'Explore all categories',
+            'cta_href' => null,
+        ],
+        'media' => [
+            'eyebrow' => '05 / The people. The process.',
+            'title' => 'Inside Well Sports',
+            'intro' => 'Brand film and factory gallery. Client videos and photos will be added here.',
+            'items' => [
+                ['caption' => 'Behind the kit', 'tag' => null, 'image' => null, 'video_url' => null],
+                ['caption' => null, 'tag' => 'Photo · fabric detail', 'image' => null, 'video_url' => null],
+                ['caption' => null, 'tag' => 'Photo · stitching', 'image' => null, 'video_url' => null],
+            ],
+        ],
+        'size' => [
+            'title' => 'A better fit starts here',
+            'text' => 'Use our size guide to find the right fit for your team.',
+            'link_label' => 'View size guide →',
+            'link_href' => null,
+        ],
+        'enquiry' => [
+            'eyebrow' => 'Get started',
+            'title' => "Let’s make your\nnext kit count",
+            'intro' => 'Request a sample or tell us what your team needs. We reply within 24 hours.',
+            'success_message' => 'Thank you — your enquiry has been received. We reply within 24 hours.',
+        ],
     ],
 
     'nav' => [
@@ -114,6 +198,7 @@ return [
         'cta_label' => 'Design your team kit',
         'cta_href' => '#enquiry',
         'photo_tag' => 'Kit flat-lay photo · client to supply',
+        'image' => null,
     ],
 
     'kit_cards' => [

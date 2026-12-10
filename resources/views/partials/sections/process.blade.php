@@ -1,17 +1,18 @@
 <!-- PROCESS -->
+@php($head = config('wellsports.sections.process'))
 <section class="process" id="process">
   <div class="wrap">
     <div class="sec-head rv" style="grid-template-columns:1fr 1fr">
       <div>
-        <div class="eyebrow">03 / How it works</div>
-        <h2 class="disp">From first enquiry<br>to match day</h2>
+        <div class="eyebrow">{{ $head['eyebrow'] }}</div>
+        <h2 class="disp">{!! nl2br(e($head['title']), false) !!}</h2>
       </div>
-      <p>A clear four-step process, so you always know where your order is.</p>
+      <p>{{ $head['intro'] }}</p>
     </div>
     <div class="steps">
       @foreach (config('wellsports.process_steps') as $step)
         <div class="step rv">
-          <div class="no">{{ $step['number'] }}</div>
+          <div class="no">{{ $step['number'] ?? str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
           <h3 class="disp">{{ $step['title'] }}</h3>
           <p>{{ $step['description'] }}</p>
         </div>

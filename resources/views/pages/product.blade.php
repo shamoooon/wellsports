@@ -1,0 +1,208 @@
+@extends('layouts.app')
+
+@section('content')
+  @php($showPrices = config('wellsports.catalogue.show_prices'))
+  <div class="phead slim">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span>
+        <a href="{{ route('products.index') }}">Products</a>
+        @if ($product->category)<span aria-hidden="true">/</span><a href="{{ $product->category->url }}">{{ $product->category->name }}</a>@endif
+        <span aria-hidden="true">/</span><span aria-current="page">{{ $product->name }}</span>
+      </nav>
+    </div>
+  </div>
+
+  <section class="pdp">
+    <div class="wrap">
+      <div class="gallery" data-gallery>
+        <div class="g-main">
+          @if ($product->images->isNotEmpty())
+            <img src="{{ $product->images->first()->url }}" alt="{{ $product->images->first()->alt ?: $product->name }}" data-gallery-main>
+          @elseif ($product->image_url)
+            <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
+          @else
+            <div class="ph" style="position:absolute;inset:0"></div>
+          @endif
+        </div>
+        @if ($product->images->count() > 1)
+          <div class="g-thumbs">
+            @foreach ($product->images as $image)
+              <button type="button" class="{{ $loop->first ? 'on' : '' }}" data-src="{{ $image->url }}" data-alt="{{ $image->alt ?: $product->name }}" aria-label="Show image {{ $loop->iteration }}">
+                <img src="{{ $image->url }}" alt="" loading="lazy">
+              </button>
+            @endforeach
+          </div>
+        @endif
+      </div>
+
+      <div class="pinfo">
+        @if ($product->category)<div class="eyebrow">{{ $product->category->name }}</div>@endif
+        <h1 class="disp">{{ $product->name }}</h1>
+        @if ($product->short_description)<p class="lead">{{ $product->short_description }}</p>@endif
+
+        <dl class="facts">
+          @if ($showPrices && $product->formattedPrice())
+            <div><dt>Price from</dt><dd><strong>{{ $product->formattedPrice() }}</strong>@if ($product->price_unit) <small>/ {{ $product->price_unit }}</small>@endif</dd></div>
+          @endif
+          @if ($product->moq)
+            <div><dt>Minimum order</dt><dd>{{ $product->moq }} {{ \Illuminate\Support\Str::plural('piece', $product->moq) }}</dd></div>
+          @endif
+          @if ($product->lead_time)
+            <div><dt>Lead time</dt><dd>{{ $product->lead_time }}</dd></div>
+          @endif
+          @if ($product->sku)
+            <div><dt>Product code</dt><dd>{{ $product->sku }}</dd></div>
+          @endif
+          @if ($product->sport)
+            <div><dt>Sport</dt><dd><a href="{{ route('sports.show', $product->sport) }}">{{ $product->sport->name }}</a></dd></div>
+          @endif
+        </dl>
+
+        @foreach ($product->options ?? [] as $option)
+          <div class="opt">
+            <span class="field-lbl">{{ $option['name'] }}</span>
+            <div class="chips">
+              @foreach (array_filter(array_map('trim', explode(',', $option['values'] ?? ''))) as $value)
+                <span>{{ $value }}</span>
+              @endforeach
+            </div>
+          </div>
+        @endforeach
+
+        @if ($showPrices && !empty($product->price_tiers))
+          <table class="tiers">
+            <caption class="field-lbl">Volume pricing</caption>
+            <thead><tr><th>Quantity</th><th>Unit price</th></tr></thead>
+            <tbody>
+              @foreach ($product->price_tiers as $i => $tier)
+                @php($nextMin = $product->price_tiers[$i + 1]['min_qty'] ?? null)
+                <tr>
+                  <td>{{ $tier['min_qty'] }}{{ $nextMin ? '–'.($nextMin - 1) : '+' }}</td>
+                  <td>{{ config('wellsports.catalogue.currency') }}{{ number_format($tier['price'], 2) }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        @endif
+
+        <div class="pcta">
+          <a class="btn" href="#quote">Request a quote <svg><use href="#arr"/></svg></a>
+          <a class="btn ghost" href="{{ config('wellsports.brand.whatsapp_href') }}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if ($product->description || !empty($product->specifications))
+    <section class="pdetail">
+      <div class="wrap">
+        @if ($product->description)
+          <div class="prose">
+            <div class="eyebrow">Overview</div>
+            {!! render_markdown($product->description) !!}
+          </div>
+        @endif
+        @if (!empty($product->specifications))
+          <div>
+            <div class="eyebrow">Specifications</div>
+            <table class="specs">
+              @foreach ($product->specifications as $spec)
+                <tr><th>{{ $spec['label'] }}</th><td>{{ $spec['value'] }}</td></tr>
+              @endforeach
+            </table>
+          </div>
+        @endif
+      </div>
+    </section>
+  @endif
+
+  <section class="enq" id="quote">
+    <div class="wrap">
+      <div class="rv">
+        <div class="eyebrow nol">Request for quotation</div>
+        <h2 class="disp">Quote for<br>{{ $product->name }}</h2>
+        <p style="color:var(--ink-2)">Share your quantities, sizes and colours. We reply within 24 hours.</p>
+        <a class="tel" href="{{ config('wellsports.brand.phone_href') }}">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
+          {{ config('wellsports.brand.phone') }}
+        </a>
+      </div>
+
+      <form class="rv" action="{{ route('products.quote', $product) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @if (session('quote_submitted'))
+          <div class="full alert-box alert-success" role="status">{{ session('quote_submitted') }}</div>
+        @endif
+        @if ($errors->any())
+          <div class="full alert-box alert-error" role="alert">Please check the highlighted fields below and try again.</div>
+        @endif
+
+        <div>
+          <label for="q-name">Your name <b>*</b></label>
+          <input id="q-name" name="name" type="text" value="{{ old('name') }}" required class="@error('name') is-invalid @enderror">
+          @error('name')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div>
+          <label for="q-email">Email address <b>*</b></label>
+          <input id="q-email" name="email" type="email" value="{{ old('email') }}" required class="@error('email') is-invalid @enderror">
+          @error('email')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div>
+          <label for="q-company">Club / company <b>*</b></label>
+          <input id="q-company" name="company" type="text" value="{{ old('company') }}" required class="@error('company') is-invalid @enderror">
+          @error('company')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div>
+          <label for="q-phone">Phone</label>
+          <input id="q-phone" name="phone" type="tel" value="{{ old('phone') }}" class="@error('phone') is-invalid @enderror">
+          @error('phone')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div class="full">
+          <label for="q-quantity">Quantity <b>*</b></label>
+          <input id="q-quantity" name="quantity" type="text" value="{{ old('quantity') }}" required placeholder="{{ $product->moq ? 'Minimum '.$product->moq : 'e.g. 20, 50, 100' }}" class="@error('quantity') is-invalid @enderror">
+          @error('quantity')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div class="full">
+          <label for="q-details">Requirements <b>*</b></label>
+          <textarea id="q-details" name="details" required placeholder="Sizes, colours, branding, delivery date…" class="@error('details') is-invalid @enderror">{{ old('details') }}</textarea>
+          @error('details')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div class="full">
+          <label for="q-artwork">Attach artwork (optional)</label>
+          <input id="q-artwork" name="artwork" type="file" accept=".jpg,.jpeg,.png,.pdf,.ai,.eps,.svg,.webp" class="@error('artwork') is-invalid @enderror">
+          @error('artwork')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div class="full">
+          <div class="frow">
+            <label class="consent" for="q-consent">
+              <input id="q-consent" name="consent" type="checkbox" value="1" {{ old('consent') ? 'checked' : '' }} required>
+              I’m happy for {{ config('wellsports.brand.legal_entity') }} to contact me about my request.
+            </label>
+            <button class="btn" type="submit">Send request <svg><use href="#arr"/></svg></button>
+          </div>
+          @error('consent')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+      </form>
+    </div>
+  </section>
+
+  @if ($related->isNotEmpty())
+    <section class="uni">
+      <div class="wrap">
+        <div class="sec-head rv" style="grid-template-columns:1fr auto">
+          <div>
+            <div class="eyebrow">More from the range</div>
+            <h2 class="disp">You may also need</h2>
+          </div>
+          <a class="btn sm" href="{{ route('products.index') }}">All products <svg><use href="#arr"/></svg></a>
+        </div>
+        <div class="cats">
+          @foreach ($related as $item)
+            @include('partials.product-card', ['product' => $item])
+          @endforeach
+        </div>
+      </div>
+    </section>
+  @endif
+@endsection

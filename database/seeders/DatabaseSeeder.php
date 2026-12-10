@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,18 +16,25 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::query()->firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'name' => 'Test User',
-                'password' => bcrypt('password'),
-            ]
-        );
-
         $this->call([
+            RoleSeeder::class,
             SportCategorySeeder::class,
+            CatalogueSeeder::class,
+            BannerSeeder::class,
         ]);
+
+        // Optional first administrator from the environment. Without these
+        // variables, create one with: php artisan admin:create
+        if (env('ADMIN_EMAIL') && env('ADMIN_PASSWORD')) {
+            User::query()->firstOrCreate(
+                ['email' => env('ADMIN_EMAIL')],
+                [
+                    'name' => env('ADMIN_NAME', 'Administrator'),
+                    'password' => env('ADMIN_PASSWORD'),
+                    'role_id' => Role::where('slug', 'super-admin')->value('id'),
+                    'is_active' => true,
+                ]
+            );
+        }
     }
 }
