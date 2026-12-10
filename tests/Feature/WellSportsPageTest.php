@@ -1,0 +1,181 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Enquiry;
+use App\Models\SportCategory;
+use Database\Seeders\SportCategorySeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class WellSportsPageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_homepage_renders_all_well_sports_sections(): void
+    {
+        $response = $this->get(route('home'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Well Sports | Custom Teamwear for UK Teams');
+        $response->assertSeeInOrder(['Overview', 'Collection', 'Our Story', "Let's Connect"]);
+        $response->assertSeeInOrder(['Sports clubs', 'Wholesalers', 'Schools &amp; colleges', 'Universities', 'Team shops', 'Events &amp; groups'], false);
+        $response->assertSee('Your team');
+        $response->assertSee('Your identity');
+        $response->assertSee('images/hero-slide-1.jpg');
+        $response->assertSee('images/hero-slide-2.jpg');
+        $response->assertSee('images/hero-slide-3.jpg');
+        $response->assertDontSee('Hero photo · client to supply');
+        $response->assertSee('Find your sport');
+        $response->assertSeeInOrder(['Soccer', 'Basketball', 'Cricket', 'Rugby', 'Netball', 'Cheerleading']);
+        $response->assertSee('Basketball');
+        $response->assertSee('Cheerleading');
+        $response->assertSee('Team uniforms');
+        $response->assertSee('Design your team kit');
+        $response->assertDontSee('Create your teamwear');
+        $response->assertSee('Sectors we serve');
+        $response->assertSee('Explore wholesale');
+        $response->assertDontSee('Full team packs');
+        $response->assertSee('Built for the team. Ready for the game');
+        $response->assertSee('From first enquiry');
+        $response->assertSee('Beyond');
+        $response->assertSee('Rashguards');
+        $response->assertSee('images/products/rashguards.jpg');
+        $response->assertSee('images/products/polo-shirts.jpg');
+        $response->assertSee('images/products/sports-socks.jpg');
+        $response->assertSee('Inside Well Sports');
+        $response->assertSee('A better fit starts here');
+        $response->assertSee('Size guide');
+        $response->assertDontSee('Size guides');
+        $response->assertDontSee('size guides');
+        $response->assertSee('Let’s make your');
+        $response->assertSee('We reply within 24 hours.');
+        $response->assertDontSee('one working day');
+        $response->assertSee('Single product');
+        $response->assertSee('$35');
+        $response->assertSee('$55');
+        $response->assertSee('Complete uniform');
+        $response->assertSee('$59');
+        $response->assertSee('$79');
+        $response->assertSee('WELLSPORTSWEAR LTD');
+        $response->assertSee('images/well-sports-logo-white.png');
+        $response->assertSee('+44 7888 631022');
+        $response->assertDontSee('Sialkot');
+        $response->assertDontSee('Pakistan');
+        $response->assertDontSee('manufacturer');
+        $response->assertDontSee('Manufactured');
+    }
+
+    public function test_homepage_renders_seeded_sport_category_banners_dynamically(): void
+    {
+        $this->seed(SportCategorySeeder::class);
+
+        $this->assertDatabaseCount('sport_categories', 6);
+
+        $response = $this->get(route('home'));
+
+        $response->assertStatus(200);
+        $response->assertSeeInOrder([
+            'images/sports/soccer.jpg',
+            'images/sports/basketball.jpg',
+            'images/sports/cricket.jpg',
+            'images/sports/rugby.jpg',
+            'images/sports/netball.jpg',
+            'images/sports/cheerleading.jpg',
+        ]);
+
+        // Verify database changes dynamically drive the rendered cards
+        SportCategory::where('slug', 'soccer')->update([
+            'image_path' => 'images/sports/custom-soccer.jpg',
+        ]);
+
+        $this->get(route('home'))
+            ->assertStatus(200)
+            ->assertSee('images/sports/custom-soccer.jpg');
+    }
+
+    public function test_enquiry_submission_requires_valid_fields_and_consent(): void
+    {
+        $response = $this->from(route('home'))
+            ->post(route('enquiry.store'), []);
+
+        $response->assertRedirect(route('home').'#enquiry');
+        $response->assertSessionHasErrors([
+            'name',
+            'email',
+            'club',
+            'sport',
+            'quantity',
+            'shipping_option',
+            'details',
+            'consent',
+        ]);
+        $this->assertDatabaseCount('enquiries', 0);
+    }
+
+    public function test_enquiry_submission_persists_record_and_artwork(): void
+    {
+        Storage::fake('public');
+
+        $file = UploadedFile::fake()->create('club-crest.pdf', 120, 'application/pdf');
+
+        $response = $this->from(route('home'))
+            ->post(route('enquiry.store'), [
+                'name' => 'Alex Taylor',
+                'email' => 'alex@hillingdonfc.co.uk',
+                'club' => 'Hillingdon FC',
+                'sport' => 'Soccer',
+                'quantity' => '45',
+                'shipping_option' => 'complete_uniform',
+                'details' => 'Red and white home kit with embroidered crest.',
+                'artwork' => $file,
+                'consent' => '1',
+            ]);
+
+        $response->assertRedirect(route('home').'#enquiry');
+        $response->assertSessionHas('enquiry_submitted', 'Thank you — your enquiry has been received. We reply within 24 hours.');
+
+        $this->assertDatabaseHas('enquiries', [
+            'name' => 'Alex Taylor',
+            'email' => 'alex@hillingdonfc.co.uk',
+            'club' => 'Hillingdon FC',
+            'sport' => 'Soccer',
+            'quantity' => '45',
+            'shipping_option' => 'complete_uniform',
+            'shipping_regular_price' => 79,
+            'shipping_sale_price' => 59,
+            'consent_accepted' => 1,
+        ]);
+
+        $enquiry = Enquiry::first();
+        $this->assertNotNull($enquiry?->artwork_path);
+        Storage::disk('public')->assertExists($enquiry->artwork_path);
+    }
+
+    public function test_single_product_shipping_persists_sale_and_regular_prices(): void
+    {
+        $response = $this->from(route('home'))
+            ->post(route('enquiry.store'), [
+                'name' => 'Sam Lee',
+                'email' => 'sam@example.co.uk',
+                'club' => 'Northside Basketball',
+                'sport' => 'Basketball',
+                'quantity' => '1',
+                'shipping_option' => 'single_product',
+                'details' => 'Single sample jersey.',
+                'consent' => '1',
+            ]);
+
+        $response->assertRedirect(route('home').'#enquiry');
+        $response->assertSessionHas('enquiry_submitted');
+
+        $this->assertDatabaseHas('enquiries', [
+            'email' => 'sam@example.co.uk',
+            'shipping_option' => 'single_product',
+            'shipping_regular_price' => 55,
+            'shipping_sale_price' => 35,
+        ]);
+    }
+}
