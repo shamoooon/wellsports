@@ -35,7 +35,12 @@ class Enquiry extends Model
         'consent_accepted',
         'admin_notes',
         'read_at',
+        'kit_config',
+        'estimated_total',
     ];
+
+    /** Enquiry types created by the kit builder page. */
+    public const KIT_TYPES = ['kit_builder', 'design_request', 'club_vote'];
 
     /**
      * Attribute type casts.
@@ -49,6 +54,8 @@ class Enquiry extends Model
             'shipping_sale_price' => 'integer',
             'consent_accepted' => 'boolean',
             'read_at' => 'datetime',
+            'kit_config' => 'array',
+            'estimated_total' => 'decimal:2',
         ];
     }
 
@@ -125,5 +132,35 @@ class Enquiry extends Model
     public function artworkUrl(): ?string
     {
         return Media::url($this->artwork_path);
+    }
+
+    public function isKitRequest(): bool
+    {
+        return in_array($this->type, self::KIT_TYPES, true) && is_array($this->kit_config);
+    }
+
+    /**
+     * Files uploaded with a kit request (crest, sponsor logos, inspiration).
+     *
+     * @return list<array{path: string, name: string, kind: string}>
+     */
+    public function kitFiles(): array
+    {
+        return array_values(array_filter((array) ($this->kit_config['files'] ?? []), fn ($f) => is_array($f) && filled($f['path'] ?? null)));
+    }
+
+    /**
+     * Every stored upload belonging to this enquiry, for clean-up on delete.
+     *
+     * @return list<string>
+     */
+    public function storedFilePaths(): array
+    {
+        return array_values(array_filter([$this->artwork_path, ...array_column($this->kitFiles(), 'path')]));
+    }
+
+    public static function isImagePath(?string $path): bool
+    {
+        return (bool) ($path && preg_match('/\.(jpe?g|png|webp|gif|svg)$/i', $path));
     }
 }

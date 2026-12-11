@@ -20,12 +20,15 @@
     @if ($prev)<a class="btn btn-secondary btn-icon" href="{{ route('admin.inquiries.show', $prev) }}" title="Newer inquiry"><x-admin.icon name="chevron-left" size="sm" /></a>@endif
     @if ($next)<a class="btn btn-secondary btn-icon" href="{{ route('admin.inquiries.show', $next) }}" title="Older inquiry"><x-admin.icon name="chevron-right" size="sm" /></a>@endif
     <a class="btn btn-secondary" href="mailto:{{ $inquiry->email }}"><x-admin.icon name="mail" size="sm" /> Email client</a>
-    <form method="POST" action="{{ route('admin.inquiries.destroy', $inquiry) }}" data-confirm="{{ $inquiry->reference() }} and its attachment will be permanently deleted." data-confirm-title="Delete inquiry?">@csrf @method('DELETE')<button class="btn btn-danger" type="submit"><x-admin.icon name="trash" size="sm" /> Delete</button></form>
+    <form method="POST" action="{{ route('admin.inquiries.destroy', $inquiry) }}" data-confirm="{{ $inquiry->reference() }} and its attachments will be permanently deleted." data-confirm-title="Delete inquiry?">@csrf @method('DELETE')<button class="btn btn-danger" type="submit"><x-admin.icon name="trash" size="sm" /> Delete</button></form>
   </div>
 </div>
 
 <div class="grid g-main">
   <div class="stack">
+    @if ($inquiry->isKitRequest())
+      @include('admin.inquiries.kit-config')
+    @endif
     <div class="card">
       <div class="card-head"><h3>Request</h3>@if ($inquiry->product)<a class="link" href="{{ route('admin.products.edit', $inquiry->product) }}">Open product →</a>@endif</div>
       <div class="card-body">
@@ -38,6 +41,7 @@
         <dl class="dl mb-3">
           @if ($inquiry->sport)<dt>Sport / product</dt><dd>{{ $inquiry->sport }}</dd>@endif
           <dt>Quantity</dt><dd><b>{{ $inquiry->quantity }}</b></dd>
+          @if ($inquiry->estimated_total !== null)<dt>Estimated total</dt><dd><b>{{ \App\Models\KitOption::money($inquiry->estimated_total) }}</b></dd>@endif
           @if ($inquiry->shipping_option)
             <dt>Order type</dt><dd>{{ $inquiry->shippingLabel() ?? $inquiry->shipping_option }} — shipping {{ config('wellsports.shipping_options.'.$inquiry->shipping_option.'.currency', '$') }}{{ $inquiry->shipping_sale_price }} <span class="muted" style="text-decoration:line-through">{{ config('wellsports.shipping_options.'.$inquiry->shipping_option.'.currency', '$') }}{{ $inquiry->shipping_regular_price }}</span></dd>
           @endif

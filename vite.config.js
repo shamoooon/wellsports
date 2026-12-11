@@ -10,6 +10,8 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/wellsports.css',
                 'resources/js/wellsports.js',
+                'resources/css/kit-builder.css',
+                'resources/js/kit-builder.js',
                 'resources/css/admin.css',
                 'resources/js/admin.js',
             ],

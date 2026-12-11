@@ -133,12 +133,27 @@ class InquiryController extends Controller
         return Storage::disk('public')->download($inquiry->artwork_path, $inquiry->reference().'-'.basename($inquiry->artwork_path));
     }
 
+    /**
+     * Download a file uploaded with a kit builder request (crest, sponsor logo…).
+     */
+    public function file(Enquiry $inquiry, int $index)
+    {
+        $file = $inquiry->kitFiles()[$index] ?? null;
+        abort_unless($file && Storage::disk('public')->exists($file['path']), 404);
+
+        $name = $inquiry->reference().'-'.preg_replace('/[^A-Za-z0-9._-]+/', '-', $file['name'] ?: basename($file['path']));
+
+        if (request()->boolean('inline') && Enquiry::isImagePath($file['path'])) {
+            return Storage::disk('public')->response($file['path'], $name, ['Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'"]);
+        }
+
+        return Storage::disk('public')->download($file['path'], $name);
+    }
+
     public function destroy(Enquiry $inquiry): RedirectResponse
     {
         $ref = $inquiry->reference();
-        if ($inquiry->artwork_path) {
-            Storage::disk('public')->delete($inquiry->artwork_path);
-        }
+        Storage::disk('public')->delete($inquiry->storedFilePaths());
         $inquiry->delete();
         Activity::log('inquiry.deleted', "Deleted inquiry {$ref}");
 
@@ -160,9 +175,7 @@ class InquiryController extends Controller
                 'read' => $inquiry->forceFill(['read_at' => $inquiry->read_at ?? now()])->saveQuietly(),
                 'unread' => $inquiry->forceFill(['read_at' => null])->saveQuietly(),
                 'delete' => (function () use ($inquiry) {
-                    if ($inquiry->artwork_path) {
-                        Storage::disk('public')->delete($inquiry->artwork_path);
-                    }
+                    Storage::disk('public')->delete($inquiry->storedFilePaths());
                     $inquiry->delete();
                 })(),
                 default => (function () use ($inquiry, $data, $request) {

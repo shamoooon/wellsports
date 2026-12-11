@@ -21,6 +21,11 @@
           <a href="{{ route('products.index') }}">All categories</a>
         </div>
       </div>
+      @if (config('wellsports.kit_builder.enabled', true))
+        <a class="item {{ request()->routeIs('kit-builder') ? 'on' : '' }}" href="{{ route('kit-builder') }}">
+          <div class="t">{{ config('wellsports.kit_builder.nav_label', 'Design Your Kit') }}</div>
+        </a>
+      @endif
       <div class="item {{ request()->routeIs('blog.*') ? 'on' : '' }}">
         <div class="t">Our Story <i></i></div>
         <div class="drop">

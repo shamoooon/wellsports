@@ -10,8 +10,13 @@
     @if ($enquiry->product)<tr><td style="color:#71717a">Product</td><td>{{ $enquiry->product->name }}</td></tr>@endif
     @if ($enquiry->sport)<tr><td style="color:#71717a">Sport</td><td>{{ $enquiry->sport }}</td></tr>@endif
     <tr><td style="color:#71717a">Quantity</td><td>{{ $enquiry->quantity }}</td></tr>
+    @if ($enquiry->estimated_total !== null)<tr><td style="color:#71717a">Estimated total</td><td><b>{{ \App\Models\KitOption::money($enquiry->estimated_total) }}</b></td></tr>@endif
     @if ($enquiry->shippingLabel())<tr><td style="color:#71717a">Shipping</td><td>{{ $enquiry->shippingLabel() }}</td></tr>@endif
-    <tr><td style="color:#71717a">Artwork</td><td>{{ $enquiry->artwork_path ? 'Attached (view in admin)' : 'None' }}</td></tr>
+    @if ($enquiry->isKitRequest())
+      <tr><td style="color:#71717a">Uploaded files</td><td>{{ count($enquiry->kitFiles()) ? count($enquiry->kitFiles()).' (view in admin)' : 'None' }}</td></tr>
+    @else
+      <tr><td style="color:#71717a">Artwork</td><td>{{ $enquiry->artwork_path ? 'Attached (view in admin)' : 'None' }}</td></tr>
+    @endif
   </table>
   <p style="margin:18px 0 6px;color:#71717a;font-size:13px">Details</p>
   <div style="background:#fafafa;border:1px solid #eee;border-radius:8px;padding:14px;white-space:pre-line">{{ $enquiry->details }}</div>

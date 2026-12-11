@@ -13,6 +13,7 @@
 @php
   $u = auth()->user();
   $unread = $u->can('inquiries.manage') ? \App\Models\Enquiry::unread()->count() : 0;
+  $kitUnread = $u->can('inquiries.manage') ? \App\Models\Enquiry::unread()->whereIn('type', \App\Models\Enquiry::KIT_TYPES)->count() : 0;
   $nav = [
     'Overview' => [
       [null, 'admin.dashboard', 'admin.dashboard', 'Dashboard', 'dashboard'],
@@ -20,6 +21,12 @@
     'Sales' => [
       ['inquiries.manage', 'admin.inquiries.index', 'admin.inquiries.*', 'Inquiries & RFQs', 'inbox', $unread],
       ['customers.manage', 'admin.customers.index', 'admin.customers.*', 'Customers', 'building'],
+    ],
+    'Kit builder' => [
+      ['inquiries.manage', 'admin.kit-requests.index', 'admin.kit-requests.*', 'Kit requests', 'inbox', $kitUnread],
+      ['kit_builder.manage', 'admin.kit-builder.options.index', 'admin.kit-builder.options.*', 'Kit options', 'grid'],
+      ['kit_builder.manage', 'admin.kit-builder.groups.index', 'admin.kit-builder.groups.*', 'Kit groups', 'layers'],
+      ['kit_builder.manage', 'admin.kit-builder.settings.edit', 'admin.kit-builder.settings.*', 'Builder settings', 'settings'],
     ],
     'Catalogue' => [
       ['products.manage', 'admin.products.index', 'admin.products.*', 'Products', 'box'],

@@ -4,16 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEnquiryRequest;
 use App\Http\Requests\StoreQuoteRequest;
-use App\Mail\NewInquiryNotification;
 use App\Models\Customer;
 use App\Models\Enquiry;
 use App\Models\Product;
-use App\Support\Activity;
+use App\Support\InquiryNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
-use Throwable;
 
 class EnquiryController extends Controller
 {
@@ -99,15 +95,6 @@ class EnquiryController extends Controller
 
     protected function afterSubmission(Enquiry $enquiry): void
     {
-        Activity::log('inquiry.received', "New {$enquiry->typeLabel()} from {$enquiry->name} ({$enquiry->club})", $enquiry);
-
-        $to = config('wellsports.notifications.notify_email');
-        if (config('wellsports.notifications.notify_on_inquiry') && filled($to)) {
-            try {
-                Mail::to($to)->send(new NewInquiryNotification($enquiry));
-            } catch (Throwable $e) {
-                Log::warning('Inquiry notification email failed: '.$e->getMessage());
-            }
-        }
+        InquiryNotifier::received($enquiry);
     }
 }

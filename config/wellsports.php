@@ -59,6 +59,68 @@ return [
         'notify_on_inquiry' => true,
     ],
 
+    /*
+    | Kit builder (/design-your-kit). Every value here can be changed in
+    | Admin → Kit builder → Builder settings; stored settings override these.
+    */
+    'kit_builder' => [
+        'enabled' => true,
+        'nav_label' => 'Design Your Kit',
+        'page_title' => 'Design your kit',
+        'meta_description' => 'Design your own custom teamwear online: pick your sport, choose your kit, add your logos and colours, and get a quote.',
+        'accent_color' => '#2453c7',
+        'eco_color' => '#3d7a1c',
+        'currency' => '£',
+        'show_prices' => true,
+        'price_prefix' => 'From',
+        'kids_label' => 'Kids',
+        'adult_label' => 'Adult',
+        'success_message' => 'Thank you — your kit request has been received. Our design team will be in touch within 24 hours.',
+        'tabs' => [
+            'design' => ['enabled' => true, 'label' => 'Design Yourself', 'badge' => ''],
+            'request' => ['enabled' => true, 'label' => 'Request Designs', 'badge' => ''],
+            'vote' => ['enabled' => true, 'label' => 'Club Vote', 'badge' => 'NEW'],
+        ],
+        'notice' => [
+            'enabled' => true,
+            'text' => 'Already have a club account?',
+            'link_text' => 'Sign in',
+            'link_url' => '#',
+            'suffix' => 'and add designs from your Kit page.',
+        ],
+        'steps' => [
+            'sport' => ['label' => 'Sport', 'title' => 'Choose your sport', 'intro' => 'Pick the sport you are kitting out. You can request more sports afterwards.'],
+            'kit' => ['label' => 'Kit', 'title' => 'Choose your kit', 'intro' => ''],
+            'logos' => ['label' => 'Logos', 'title' => 'Add your logos', 'intro' => 'Upload your club crest and any sponsor logos, then choose where they go. Unlimited logos and sponsors are included.'],
+            'playing_kit' => ['label' => 'Playing kit', 'title' => 'Design your playing kit', 'intro' => 'Choose your colours and style, then tell us how many you need.'],
+            'confirm' => ['label' => 'Confirm', 'title' => 'Confirm your request', 'intro' => 'Check your selections and tell us where to send your free design and quote.'],
+        ],
+        'logo_positions' => ['Left chest', 'Right chest', 'Centre chest', 'Back (top)', 'Left sleeve', 'Right sleeve', 'Shorts', 'Socks'],
+        'patterns' => ['Plain', 'Stripes', 'Hoops', 'Sash', 'Halves', 'Gradient', 'Pinstripes', 'Chevron'],
+        'colours' => [
+            ['name' => 'Navy', 'hex' => '#1f2a6b'],
+            ['name' => 'Royal blue', 'hex' => '#2453c7'],
+            ['name' => 'Sky blue', 'hex' => '#6cb4ee'],
+            ['name' => 'Red', 'hex' => '#c8102e'],
+            ['name' => 'Maroon', 'hex' => '#750505'],
+            ['name' => 'Green', 'hex' => '#1e8a3c'],
+            ['name' => 'Yellow', 'hex' => '#f6c700'],
+            ['name' => 'Orange', 'hex' => '#f26b1d'],
+            ['name' => 'Purple', 'hex' => '#5b2a86'],
+            ['name' => 'Black', 'hex' => '#111111'],
+            ['name' => 'White', 'hex' => '#ffffff'],
+            ['name' => 'Grey', 'hex' => '#8a8f98'],
+        ],
+        'request' => [
+            'title' => 'Request designs',
+            'intro' => 'Not sure where to start? Tell us about your club and our designers will create bespoke kit concepts for you — free of charge.',
+        ],
+        'vote' => [
+            'title' => 'Club Vote',
+            'intro' => 'Let your players, parents and members choose. We create up to 6 designs and send you a private voting link to share — the winning design goes straight into production.',
+        ],
+    ],
+
     'sections' => [
         'sports' => [
             'eyebrow' => '01 / The collection',

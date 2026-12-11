@@ -9,6 +9,7 @@ return [
         'dashboard.view' => ['group' => 'General', 'label' => 'View dashboard & statistics'],
         'products.manage' => ['group' => 'Catalogue', 'label' => 'Manage products'],
         'categories.manage' => ['group' => 'Catalogue', 'label' => 'Manage categories & sports'],
+        'kit_builder.manage' => ['group' => 'Kit builder', 'label' => 'Manage kit builder options & settings'],
         'media.manage' => ['group' => 'Catalogue', 'label' => 'Manage product images'],
         'inquiries.manage' => ['group' => 'Sales', 'label' => 'Manage inquiries & RFQs'],
         'customers.manage' => ['group' => 'Sales', 'label' => 'Manage customers'],
@@ -29,7 +30,7 @@ return [
         'manager' => [
             'name' => 'Manager',
             'description' => 'Runs the catalogue, sales and website content.',
-            'permissions' => ['dashboard.view', 'products.manage', 'categories.manage', 'media.manage', 'inquiries.manage', 'customers.manage', 'content.manage', 'seo.manage', 'activity.view'],
+            'permissions' => ['dashboard.view', 'products.manage', 'categories.manage', 'kit_builder.manage', 'media.manage', 'inquiries.manage', 'customers.manage', 'content.manage', 'seo.manage', 'activity.view'],
         ],
         'sales' => [
             'name' => 'Sales',
@@ -39,7 +40,7 @@ return [
         'editor' => [
             'name' => 'Content Editor',
             'description' => 'Maintains products, images, content and SEO.',
-            'permissions' => ['dashboard.view', 'products.manage', 'categories.manage', 'media.manage', 'content.manage', 'seo.manage'],
+            'permissions' => ['dashboard.view', 'products.manage', 'categories.manage', 'kit_builder.manage', 'media.manage', 'content.manage', 'seo.manage'],
         ],
     ],
 
@@ -55,5 +56,8 @@ return [
     'inquiry_types' => [
         'sample' => 'Sample request',
         'quote' => 'Product RFQ',
+        'kit_builder' => 'Kit builder — design yourself',
+        'design_request' => 'Kit builder — design request',
+        'club_vote' => 'Kit builder — club vote',
     ],
 ];

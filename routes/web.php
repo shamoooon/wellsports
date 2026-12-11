@@ -4,12 +4,16 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KitBuilderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::post('/enquiry', [EnquiryController::class, 'store'])->middleware('throttle:enquiries')->name('enquiry.store');
+
+Route::get('/design-your-kit', [KitBuilderController::class, 'show'])->name('kit-builder');
+Route::post('/design-your-kit', [KitBuilderController::class, 'store'])->middleware('throttle:enquiries')->name('kit-builder.store');
 
 Route::get('/products', [CatalogController::class, 'index'])->name('products.index');
 Route::get('/products/{product:slug}', [CatalogController::class, 'show'])->name('products.show');

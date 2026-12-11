@@ -48,6 +48,17 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::resource('sports', Admin\SportController::class)->except('show')->parameters(['sports' => 'sport']);
     });
 
+    // Kit builder
+    Route::middleware('can:kit_builder.manage')->prefix('kit-builder')->name('kit-builder.')->group(function () {
+        Route::post('groups/reorder', [Admin\KitGroupController::class, 'reorder'])->name('groups.reorder');
+        Route::resource('groups', Admin\KitGroupController::class)->except('show')->parameters(['groups' => 'group']);
+        Route::post('options/reorder', [Admin\KitOptionController::class, 'reorder'])->name('options.reorder');
+        Route::post('options/{option}/duplicate', [Admin\KitOptionController::class, 'duplicate'])->name('options.duplicate');
+        Route::resource('options', Admin\KitOptionController::class)->except('show')->parameters(['options' => 'option']);
+        Route::get('settings', [Admin\KitBuilderSettingController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [Admin\KitBuilderSettingController::class, 'update'])->name('settings.update');
+    });
+
     // Sales
     Route::middleware('can:inquiries.manage')->group(function () {
         Route::get('inquiries/export', [Admin\InquiryController::class, 'export'])->name('inquiries.export');
@@ -57,6 +68,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::put('inquiries/{inquiry}', [Admin\InquiryController::class, 'update'])->name('inquiries.update');
         Route::post('inquiries/{inquiry}/notes', [Admin\InquiryController::class, 'note'])->name('inquiries.note');
         Route::post('inquiries/{inquiry}/reply', [Admin\InquiryController::class, 'reply'])->name('inquiries.reply');
+        Route::get('kit-requests', [Admin\KitRequestController::class, 'index'])->name('kit-requests.index');
+        Route::get('inquiries/{inquiry}/files/{index}', [Admin\InquiryController::class, 'file'])->whereNumber('index')->name('inquiries.file');
         Route::get('inquiries/{inquiry}/attachment', [Admin\InquiryController::class, 'attachment'])->name('inquiries.attachment');
         Route::delete('inquiries/{inquiry}', [Admin\InquiryController::class, 'destroy'])->name('inquiries.destroy');
     });

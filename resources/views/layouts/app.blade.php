@@ -43,6 +43,7 @@
     <script type="application/ld+json">{!! $organizationSchema !!}</script>
   @endif
   @vite(['resources/css/wellsports.css', 'resources/js/wellsports.js'])
+  @stack('head')
 </head>
 <body>
   @include('partials.svg-sprite')
