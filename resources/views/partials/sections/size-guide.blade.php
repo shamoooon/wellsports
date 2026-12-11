@@ -9,6 +9,6 @@
       <h3 class="disp">A better fit starts here</h3>
       <p>Use our size guide to find the right fit for your team.</p>
     </div>
-    <a class="arrow-link cl" href="#enquiry">View size guide →</a>
+    <a class="arrow-link cl" href="{{ route('size-guide') }}">View size guide →</a>
   </div>
 </div>

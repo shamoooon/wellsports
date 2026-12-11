@@ -10,15 +10,15 @@
     </div>
     <div class="grid rv">
       <div>
-        <div class="ph"></div>
-        <span class="play"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span>
-        <span class="cap">Behind the kit</span>
+        <img class="media-img" src="{{ asset('images/media/behind-the-kit.jpg') }}" alt="Behind the kit brand film thumbnail" loading="lazy" decoding="async">
       </div>
       <div>
-        <div class="ph"><span class="tag">Photo · fabric detail</span></div>
+        <img class="media-img" src="{{ asset('images/media/fabric-detail.jpg') }}" alt="Breathable performance fabric detail" loading="lazy" decoding="async">
+        <span class="cap">Fabric detail</span>
       </div>
       <div>
-        <div class="ph"><span class="tag">Photo · stitching</span></div>
+        <img class="media-img" src="{{ asset('images/media/stitching.jpg') }}" alt="Precision sportswear stitching" loading="lazy" decoding="async">
+        <span class="cap">Stitching</span>
       </div>
     </div>
   </div>

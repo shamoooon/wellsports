@@ -3,9 +3,19 @@
 <section class="band">
   <div class="wrap">
     <div class="kit">
-      <div class="ph l" style="position:absolute;inset:0">
-        <span class="tag">{{ $band['photo_tag'] }}</span>
-      </div>
+      @if (!empty($band['image']))
+        <img
+          class="band-img"
+          src="{{ asset($band['image']) }}"
+          alt="{{ $band['image_alt'] ?? 'Well Sports team uniforms' }}"
+          loading="lazy"
+          decoding="async"
+        >
+      @else
+        <div class="ph l" style="position:absolute;inset:0">
+          <span class="tag">{{ $band['photo_tag'] ?? '' }}</span>
+        </div>
+      @endif
     </div>
     <div class="rv">
       <div class="eyebrow">{{ $band['eyebrow'] }}</div>

@@ -7,7 +7,7 @@
         <h2 class="disp">Beyond<br>match day</h2>
       </div>
       <p>A wider range of performance wear to keep your team comfortable, prepared and united, on and off the field. Every category, built to order.</p>
-      <a class="btn sm" href="#enquiry">Explore all categories <svg><use href="#arr"/></svg></a>
+      <a class="btn sm" href="{{ route('collection') }}">Explore all categories <svg><use href="#arr"/></svg></a>
     </div>
     <div class="cats">
       @foreach (config('wellsports.categories') as $cat)

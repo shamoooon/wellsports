@@ -20,23 +20,32 @@ class WellSportsPageTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Well Sports | Custom Teamwear for UK Teams');
+        $response->assertSee('Custom Sportswear Across the UK');
         $response->assertSeeInOrder(['Overview', 'Collection', 'Our Story', "Let's Connect"]);
         $response->assertSeeInOrder(['Sports clubs', 'Wholesalers', 'Schools &amp; colleges', 'Universities', 'Team shops', 'Events &amp; groups'], false);
-        $response->assertSee('Your team');
-        $response->assertSee('Your identity');
-        $response->assertSee('images/hero-slide-1.jpg');
-        $response->assertSee('images/hero-slide-2.jpg');
-        $response->assertSee('images/hero-slide-3.jpg');
+        $response->assertSee('Soccer Uniforms');
+        $response->assertSee('Basketball Kits');
+        $response->assertSee('Cricket Uniforms');
+        $response->assertSee('Rugby Uniforms');
+        $response->assertSee('images/sports/soccer.jpg');
+        $response->assertSee('images/sports/basketball.jpg');
+        $response->assertSee('images/sports/cricket.jpg');
+        $response->assertSee('images/sports/rugby.jpg');
         $response->assertDontSee('Hero photo · client to supply');
         $response->assertSee('Find your sport');
         $response->assertSeeInOrder(['Soccer', 'Basketball', 'Cricket', 'Rugby', 'Netball', 'Cheerleading']);
         $response->assertSee('Basketball');
         $response->assertSee('Cheerleading');
         $response->assertSee('Team uniforms');
+        $response->assertSee('images/team-uniforms-band.jpg');
+        $response->assertDontSee('Kit flat-lay photo · client to supply');
         $response->assertSee('Design your team kit');
         $response->assertDontSee('Create your teamwear');
         $response->assertSee('Sectors we serve');
         $response->assertSee('Explore wholesale');
+        $response->assertSee('images/sectors/sports-clubs.jpg');
+        $response->assertSee('images/sectors/wholesalers.jpg');
+        $response->assertSee('images/sectors/events.jpg');
         $response->assertDontSee('Full team packs');
         $response->assertSee('Built for the team. Ready for the game');
         $response->assertSee('From first enquiry');
@@ -46,6 +55,9 @@ class WellSportsPageTest extends TestCase
         $response->assertSee('images/products/polo-shirts.jpg');
         $response->assertSee('images/products/sports-socks.jpg');
         $response->assertSee('Inside Well Sports');
+        $response->assertSee('images/media/behind-the-kit.jpg');
+        $response->assertSee('images/media/fabric-detail.jpg');
+        $response->assertSee('images/media/stitching.jpg');
         $response->assertSee('A better fit starts here');
         $response->assertSee('Size guide');
         $response->assertDontSee('Size guides');
@@ -177,5 +189,47 @@ class WellSportsPageTest extends TestCase
             'shipping_regular_price' => 55,
             'shipping_sale_price' => 35,
         ]);
+    }
+
+    public function test_collection_page_renders_catalog_and_filter_tabs(): void
+    {
+        $response = $this->get(route('collection'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Find your');
+        $response->assertSee('Shop &amp; Filter', false);
+        $response->assertSee('Soccer Team Kit');
+        $response->assertSee('Basketball Match Jersey');
+        $response->assertSee('Make your team stand out');
+    }
+
+    public function test_our_story_pages_render_properly(): void
+    {
+        $this->get(route('how-we-work'))
+            ->assertStatus(200)
+            ->assertSee('Built for')
+            ->assertSee('Share Your Brief')
+            ->assertSee('Wholesalers');
+
+        $this->get(route('inside-well-sports'))
+            ->assertStatus(200)
+            ->assertSee('Behind')
+            ->assertSee('images/media/behind-the-kit.jpg')
+            ->assertSee('Built for the game');
+    }
+
+    public function test_lets_connect_pages_render_properly(): void
+    {
+        $this->get(route('request-a-sample'))
+            ->assertStatus(200)
+            ->assertSee('Your team,')
+            ->assertSee('Order type')
+            ->assertSee('+44 7888 631022');
+
+        $this->get(route('size-guide'))
+            ->assertStatus(200)
+            ->assertSee('TEAMWEAR')
+            ->assertSee('Garment Specifications')
+            ->assertSee('Youth &amp; Junior', false);
     }
 }

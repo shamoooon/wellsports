@@ -14,7 +14,17 @@
         <a class="kcard rv" href="{{ $card['href'] }}">
           <div class="im">
             <span class="n">{{ $card['number'] }}</span>
-            <div class="ph"><span class="tag">{{ $card['tag'] }}</span></div>
+            @if (!empty($card['image']))
+              <img
+                class="kcard-img"
+                src="{{ asset($card['image']) }}"
+                alt="{{ $card['image_alt'] ?? $card['title'] }}"
+                loading="lazy"
+                decoding="async"
+              >
+            @else
+              <div class="ph"><span class="tag">{{ $card['tag'] ?? '' }}</span></div>
+            @endif
           </div>
           <h3 class="disp">{{ $card['title'] }}</h3>
           <p>{{ $card['description'] }}</p>
