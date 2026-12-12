@@ -1,8 +1,8 @@
-{{-- Single image upload with preview. Expects $name, $label, $url (current), optional $help, $removable --}}
+{{-- Single image upload with preview. Expects $name, $label, $url (current), optional $help, $removable, $wide, $contain (no crop), $dark (dark backdrop) --}}
 <div class="field full" data-file-wrap>
   <label>{{ $label }}</label>
   <div class="img-input">
-    <div class="preview {{ $wide ?? false ? 'wide' : '' }}" id="preview-{{ $name }}">
+    <div class="preview {{ $wide ?? false ? 'wide' : '' }} {{ $contain ?? false ? 'contain' : '' }} {{ $dark ?? false ? 'dark' : '' }}" id="preview-{{ $name }}">
       @if ($url)<img src="{{ $url }}" alt="">@else<x-admin.icon name="image" size="lg" />@endif
     </div>
     <div>

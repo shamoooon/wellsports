@@ -54,7 +54,8 @@ svg.i.lg{width:22px;height:22px}
 .side-foot a{display:flex;align-items:center;gap:10px;color:var(--side-text);font-size:13px;padding:6px 4px}
 .side-foot a:hover{color:#fff}
 
-.main{min-width:0;display:flex;flex-direction:column}
+.side-backdrop{display:none}
+.main{grid-column:2;min-width:0;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:30;height:64px;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px}
 .menu-btn{display:none;border:0;background:none;padding:6px;border-radius:8px;cursor:pointer}
 .global-search{flex:1;max-width:480px;position:relative}
@@ -287,6 +288,8 @@ fieldset{border:0}
 .img-input .preview{width:132px;height:100px;border-radius:9px;border:1px solid var(--line);background:var(--gray-50) center/cover no-repeat;flex-shrink:0;display:grid;place-items:center;color:var(--faint);overflow:hidden}
 .img-input .preview img{width:100%;height:100%;object-fit:cover}
 .img-input .preview.wide{width:200px;height:110px}
+.img-input .preview.contain img{object-fit:contain;padding:10px}
+.img-input .preview.dark{background-color:var(--side);border-color:var(--side-line)}
 .file-btn{position:relative;overflow:hidden}
 .file-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
 .dropzone{border:1.5px dashed var(--line-2);border-radius:12px;padding:26px;text-align:center;background:var(--surface-2);transition:border-color .15s,background .15s;position:relative;cursor:pointer}
@@ -422,6 +425,7 @@ a.list-row:hover{background:var(--surface-2)}
 @media (max-width:1200px){.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-dash,.g-main{grid-template-columns:1fr}.sticky{position:static}}
 @media (max-width:960px){
   .app{grid-template-columns:1fr}
+  .main{grid-column:1}
   .sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--side-w);transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow-lg)}
   .sidebar.open{transform:none}
   .side-backdrop{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:35;display:none}
