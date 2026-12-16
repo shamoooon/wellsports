@@ -32,6 +32,9 @@ class UserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validated($request);
+        if ($denied = $this->guardSuperAdmin($request, null, $data)) {
+            return $denied;
+        }
         $user = User::create($data);
         Activity::log('user.created', "Created staff account {$user->email} ({$user->role?->name})", $user);
 
@@ -50,6 +53,9 @@ class UserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $data = $this->validated($request, $user);
+        if ($denied = $this->guardSuperAdmin($request, $user, $data)) {
+            return $denied;
+        }
 
         if ($user->is($request->user()) && (! $data['is_active'] || (int) $data['role_id'] !== (int) $user->role_id)) {
             return back()->withInput()->with('error', 'You cannot deactivate yourself or change your own role.');
@@ -69,6 +75,9 @@ class UserController extends Controller
         if ($user->is($request->user())) {
             return back()->with('error', 'You cannot delete your own account.');
         }
+        if ($denied = $this->guardSuperAdmin($request, $user)) {
+            return $denied;
+        }
         if ($this->wouldRemoveLastSuperAdmin($user, ['is_active' => false])) {
             return back()->with('error', 'At least one active Super Admin must remain.');
         }
@@ -78,6 +87,24 @@ class UserController extends Controller
         Activity::log('user.deleted', "Deleted staff account {$email}");
 
         return redirect()->route('admin.users.index')->with('success', "{$email} deleted.");
+    }
+
+    /**
+     * Staff who can manage users but are not Super Admins must not be able to
+     * create, promote, edit or delete Super Admin accounts: that would let
+     * them take over full access.
+     */
+    protected function guardSuperAdmin(Request $request, ?User $user, array $data = []): ?RedirectResponse
+    {
+        if ($request->user()->isSuperAdmin()) {
+            return null;
+        }
+        $grantsSuper = isset($data['role_id']) && Role::find($data['role_id'])?->isSuperAdmin();
+        if ($grantsSuper || $user?->isSuperAdmin()) {
+            return back()->withInput()->with('error', 'Only a Super Admin can manage Super Admin accounts.');
+        }
+
+        return null;
     }
 
     protected function wouldRemoveLastSuperAdmin(User $user, array $data): bool
