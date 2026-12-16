@@ -26,6 +26,21 @@
     $errorStep = collect($errors->keys())->map($stepOf)->sortBy(fn ($s) => array_search($s, $stepKeys))->first();
   }
 @endphp
+@if ($sports->isEmpty())
+<div class="kb-panel" id="kb-panel-design" role="tabpanel" aria-labelledby="kb-tab-design" data-kb-panel="design" @if ($mode !== 'design') hidden @endif>
+  <div class="kb-empty-card">
+    <span class="kb-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3z"/></svg></span>
+    <h2 class="kb-title">The kit builder is coming soon</h2>
+    <p class="kb-intro">We’re adding sports and kits to the online designer. In the meantime our designers can create your kit for you.</p>
+    <div class="kb-empty-actions">
+      @if ($tabs->has('request'))
+        <button type="button" class="kb-btn kb-btn-primary" data-kb-switch="request">{{ $tabs['request']['label'] }}</button>
+      @endif
+      <a class="kb-btn kb-btn-ghost" href="{{ site_link('#enquiry') }}">Send us an enquiry</a>
+    </div>
+  </div>
+</div>
+@else
 <form class="kb-panel" id="kb-panel-design" role="tabpanel" aria-labelledby="kb-tab-design" data-kb-panel="design" data-kb-wizard
   data-start-step="{{ $errorStep ?? ($preSport && ! $isOld ? 'kit' : 'sport') }}"
   action="{{ route('kit-builder.store') }}" method="POST" enctype="multipart/form-data" novalidate @if ($mode !== 'design') hidden @endif>
@@ -47,10 +62,7 @@
   <section class="kb-step" data-step="sport" aria-labelledby="kb-h-sport">
     <h2 class="kb-title" id="kb-h-sport">{{ $steps['sport']['title'] }}</h2>
     @if (filled($steps['sport']['intro']))<p class="kb-intro">{{ $steps['sport']['intro'] }}</p>@endif
-    @if ($sports->isEmpty())
-      <p class="kb-empty">The kit builder is being set up — please check back soon, or <a href="{{ site_link('#enquiry') }}">send us an enquiry</a>.</p>
-    @else
-      <div class="kb-grid kb-grid-sports" role="radiogroup" aria-labelledby="kb-h-sport">
+    <div class="kb-grid kb-grid-sports" role="radiogroup" aria-labelledby="kb-h-sport">
         @foreach ($sports as $sport)
           @php($checked = (int) $o('sport_id', $preSport) === $sport->id)
           <label class="kb-sport {{ $checked ? 'is-selected' : '' }}">
@@ -61,7 +73,6 @@
           </label>
         @endforeach
       </div>
-    @endif
     <p class="kb-error" data-step-error>@if ($e('sport_id')){{ $e('sport_id') }}@endif</p>
   </section>
 
@@ -259,3 +270,4 @@
     </button>
   </div>
 </form>
+@endif

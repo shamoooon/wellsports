@@ -18,7 +18,7 @@
     ]
   },
   "resources/css/kit-builder.css": {
-    "file": "assets/kit-builder-CCB8rwQe.css",
+    "file": "assets/kit-builder-tVfMCXu8.css",
     "src": "resources/css/kit-builder.css",
     "isEntry": true,
     "name": "kit-builder",
@@ -48,7 +48,7 @@
     "isEntry": true
   },
   "resources/js/kit-builder.js": {
-    "file": "assets/kit-builder-RMgwyuFt.js",
+    "file": "assets/kit-builder-7TYqkX4Z.js",
     "name": "kit-builder",
     "src": "resources/js/kit-builder.js",
     "isEntry": true

@@ -45,6 +45,11 @@ function initTabs(root) {
             show(next.dataset.kbTab, true);
         });
     });
+    // Buttons elsewhere on the page (e.g. the empty state) that open a tab.
+    $$('[data-kb-switch]', root).forEach((btn) => btn.addEventListener('click', () => {
+        const tab = tabs.find((t) => t.dataset.kbTab === btn.dataset.kbSwitch);
+        if (tab) { tab.click(); tab.focus(); }
+    }));
 }
 
 /* ---------- Dismissible sign-in notice ---------- */

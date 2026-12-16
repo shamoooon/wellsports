@@ -19,6 +19,15 @@
   line-height:1.5;
 }
 .kb *{box-sizing:border-box}
+/* Undo the site-wide element styles in wellsports.css (written for the
+   homepage enquiry form): a two-column grid on every <form>, 88px padding on
+   every <section> and uppercase display-font <label>s. :where() keeps these
+   resets at class-level specificity so the .kb-* rules below still win. */
+.kb :where(form){display:block;grid-template-columns:none;gap:0}
+.kb :where(section){padding:0}
+.kb :where(label){display:block;font-family:inherit;font-weight:inherit;font-size:inherit;letter-spacing:normal;text-transform:none;margin-bottom:0}
+.kb :where(input[type=checkbox],input[type=radio],input[type=file],input[type=color]){width:auto;padding:0;border:0;border-radius:0;box-shadow:none}
+.kb :where(ol,ul){list-style:none;margin:0;padding:0}
 .kb .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .kb [hidden]{display:none !important}
 .kb-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -220,6 +229,15 @@
 .kb-how span{width:28px;height:28px;border-radius:50%;background:var(--kb-accent-soft);color:var(--kb-accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:4px}
 .kb-how b{font-size:14.5px}
 .kb-how small{color:var(--kb-mute);font-size:13px}
+
+/* Empty state (no sports / kits set up yet) */
+.kb-empty-card{max-width:620px;margin:34px auto 0;padding:40px 28px;border:1px solid var(--kb-line);border-radius:18px;background:linear-gradient(180deg,var(--kb-accent-soft),#fff 70%);text-align:center}
+.kb-empty-card .kb-title{margin-top:14px}
+.kb-empty-ico{display:inline-flex;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(20,26,46,.08);align-items:center;justify-content:center}
+.kb-empty-ico svg{width:28px;height:28px;fill:none;stroke:var(--kb-accent);stroke-width:1.8;stroke-linejoin:round}
+.kb-empty-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.kb .kb-empty-actions .kb-btn{text-decoration:none}
+.kb .kb-empty-actions a.kb-btn-ghost{color:var(--kb-ink)}
 
 /* Sticky Back / Continue bar */
 .kb-bar{position:sticky;bottom:14px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:720px;margin:30px auto 0;padding:10px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 10px 30px rgba(20,26,46,.14),0 0 0 1px rgba(20,26,46,.04)}
