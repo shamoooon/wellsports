@@ -24,7 +24,7 @@
   @if ($recent->isNotEmpty())
     <section class="uni">
       <div class="wrap">
-        <div class="sec-head" style="grid-template-columns:1fr"><div><div class="eyebrow">Keep reading</div><h2 class="disp">More articles</h2></div></div>
+        <div class="sec-head sec-head-single"><div><div class="eyebrow">Keep reading</div><h2 class="disp">More articles</h2></div></div>
         <div class="posts">
           @foreach ($recent as $item)
             <a class="post-card" href="{{ $item->url }}">

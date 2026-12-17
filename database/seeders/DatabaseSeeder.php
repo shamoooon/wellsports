@@ -28,10 +28,10 @@ class DatabaseSeeder extends Seeder
         // variables, create one with: php artisan admin:create
         if (env('ADMIN_EMAIL') && env('ADMIN_PASSWORD')) {
             User::query()->firstOrCreate(
-                ['email' => env('ADMIN_EMAIL')],
+                ['email' => env('admin@wellsports.co.uk')],
                 [
                     'name' => env('ADMIN_NAME', 'Administrator'),
-                    'password' => env('ADMIN_PASSWORD'),
+                    'password' => "Administrator@3455",
                     'role_id' => Role::where('slug', 'super-admin')->value('id'),
                     'is_active' => true,
                 ]

@@ -190,7 +190,7 @@
   @if ($related->isNotEmpty())
     <section class="uni">
       <div class="wrap">
-        <div class="sec-head rv" style="grid-template-columns:1fr auto">
+        <div class="sec-head rv sec-head-action">
           <div>
             <div class="eyebrow">More from the range</div>
             <h2 class="disp">You may also need</h2>

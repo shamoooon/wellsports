@@ -1,4 +1,61 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const navigation = document.getElementById('primary-navigation');
+    const menu = document.querySelector('.menu-toggle');
+
+    if (navigation && menu) {
+        const groups = navigation.querySelectorAll('details');
+        const closeMenu = () => {
+            menu.setAttribute('aria-expanded', 'false');
+            groups.forEach((group) => { group.open = false; });
+        };
+
+        closeMenu();
+        menu.addEventListener('click', () => {
+            if (menu.getAttribute('aria-expanded') === 'true') {
+                closeMenu();
+            } else {
+                menu.setAttribute('aria-expanded', 'true');
+            }
+        });
+        navigation.addEventListener('click', (event) => {
+            if (event.target.closest('a')) {
+                closeMenu();
+            }
+        });
+        navigation.addEventListener('toggle', (event) => {
+            if (event.target.open) {
+                groups.forEach((group) => {
+                    if (group !== event.target) group.open = false;
+                });
+            }
+        }, true);
+        document.addEventListener('click', (event) => {
+            if (!navigation.contains(event.target) && !menu.contains(event.target)) {
+                closeMenu();
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+
+            const group = navigation.querySelector('details[open]');
+            if (group) {
+                group.open = false;
+                group.querySelector('summary').focus();
+            } else if (menu.getAttribute('aria-expanded') === 'true' && menu.offsetWidth) {
+                closeMenu();
+                menu.focus();
+            }
+        });
+    }
+
+    const filters = document.querySelector('.cat-filters');
+    if (filters) {
+        const compact = window.matchMedia('(max-width: 960px)');
+        const updateFilters = () => { filters.open = !compact.matches; };
+        updateFilters();
+        compact.addEventListener('change', updateFilters);
+    }
+
     // Hero slider with 6s auto-advance and manual progress bar selection
     (() => {
         const slides = Array.from(document.querySelectorAll('.slide'));
@@ -15,11 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const go = (next) => {
             slides[current].classList.remove('act');
             bars[current].classList.remove('act');
-            slides[current].style.position = 'absolute';
 
             current = next;
             slides[current].classList.add('act');
-            slides[current].style.position = 'relative';
 
             void bars[current].offsetWidth;
             bars[current].classList.add('act');

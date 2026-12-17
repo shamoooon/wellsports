@@ -2,7 +2,7 @@
 @php($head = config('wellsports.sections.media'))
 <section class="media" id="media">
   <div class="wrap">
-    <div class="sec-head rv" style="grid-template-columns:1fr 1fr">
+    <div class="sec-head rv sec-head-split">
       <div>
         <div class="eyebrow">{{ $head['eyebrow'] }}</div>
         <h2 class="disp">{!! nl2br(e($head['title']), false) !!}</h2>

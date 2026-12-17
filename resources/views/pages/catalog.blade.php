@@ -24,28 +24,31 @@
           <button class="btn sm" type="submit">Search</button>
         </form>
 
-        <h4>Categories</h4>
-        <ul class="side-list">
-          <li><a class="{{ ! $activeCategory ? 'on' : '' }}" href="{{ route('products.index') }}">All products</a></li>
-          @foreach ($categories as $category)
-            <li><a class="{{ $activeCategory?->is($category) ? 'on' : '' }}" href="{{ $category->url }}">{{ $category->name }} <span>{{ $category->products_count }}</span></a></li>
-          @endforeach
-        </ul>
-
-        @if ($sports->isNotEmpty())
-          <h4>Sports</h4>
+        <details class="cat-filters" open>
+          <summary>Filter by category or sport</summary>
+          <h4>Categories</h4>
           <ul class="side-list">
-            @foreach ($sports as $sport)
-              <li><a class="{{ $activeSport?->is($sport) ? 'on' : '' }}" href="{{ route('sports.show', $sport) }}">{{ $sport->name }}</a></li>
+            <li><a class="{{ ! $activeCategory ? 'on' : '' }}" href="{{ route('products.index') }}">All products</a></li>
+            @foreach ($categories as $category)
+              <li><a class="{{ $activeCategory?->is($category) ? 'on' : '' }}" href="{{ $category->url }}">{{ $category->name }} <span>{{ $category->products_count }}</span></a></li>
             @endforeach
           </ul>
-        @endif
 
-        <div class="side-cta">
-          <strong class="disp">Need something custom?</strong>
-          <p>Tell us your sport, colours and quantities and we come back with a quote.</p>
-          <a class="btn sm" href="{{ site_link('#enquiry') }}">Request a quote <svg><use href="#arr"/></svg></a>
-        </div>
+          @if ($sports->isNotEmpty())
+            <h4>Sports</h4>
+            <ul class="side-list">
+              @foreach ($sports as $sport)
+                <li><a class="{{ $activeSport?->is($sport) ? 'on' : '' }}" href="{{ route('sports.show', $sport) }}">{{ $sport->name }}</a></li>
+              @endforeach
+            </ul>
+          @endif
+
+          <div class="side-cta">
+            <strong class="disp">Need something custom?</strong>
+            <p>Tell us your sport, colours and quantities and we come back with a quote.</p>
+            <a class="btn sm" href="{{ site_link('#enquiry') }}">Request a quote <svg><use href="#arr"/></svg></a>
+          </div>
+        </details>
       </aside>
 
       <div class="cat-main">
