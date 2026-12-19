@@ -24,12 +24,12 @@ class ProductController extends Controller
         $sort = in_array($request->input('sort'), ['name', 'created_at', 'updated_at', 'price', 'sort_order'], true) ? $request->input('sort') : 'updated_at';
         $dir = $request->input('dir') === 'asc' ? 'asc' : 'desc';
 
-        $products = Product::with(['category', 'images'])->withCount('enquiries')
+        $products = Product::with(['category.parent', 'images'])->withCount('enquiries')
             ->when($request->filled('q'), function ($q) use ($request) {
                 $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $request->input('q')).'%';
                 $q->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('sku', 'like', $like)->orWhere('short_description', 'like', $like));
             })
-            ->when($request->filled('category'), fn ($q) => $q->where('category_id', $request->input('category')))
+            ->when($request->filled('category'), fn ($q) => $q->whereIn('category_id', Category::find($request->integer('category'))?->familyIds() ?? []))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->input('status')))
             ->when($request->input('featured') === '1', fn ($q) => $q->where('is_featured', true))
             ->orderBy($sort, $dir)
@@ -37,7 +37,7 @@ class ProductController extends Controller
 
         return view('admin.products.index', [
             'products' => $products,
-            'categories' => Category::ordered()->get(),
+            'categories' => Category::tree(),
             'counts' => [
                 'all' => Product::count(),
                 'published' => Product::where('status', 'published')->count(),
@@ -160,7 +160,7 @@ class ProductController extends Controller
     {
         return [
             'product' => $product,
-            'categories' => Category::ordered()->get(),
+            'categories' => Category::tree(),
             'sports' => SportCategory::orderBy('sort_order')->get(),
         ];
     }

@@ -212,6 +212,9 @@ table.table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5p
 .table .t-title{font-weight:600;color:var(--text)}
 .table .t-title:hover{color:var(--brand)}
 .table .t-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.cat-tree tbody:not(:last-child) tr:last-child td{border-bottom:1px solid var(--line)}
+.cat-tree .sub-row td:nth-child(3){padding-left:44px}
+.cat-tree .sub-row .thumb,.cat-tree .sub-row .thumb-ph{width:34px;height:34px}
 .table .chk{width:42px;padding-right:0}
 .table .actions{text-align:right;white-space:nowrap}
 .table .actions .btn+.btn,.table .actions form{margin-left:4px}

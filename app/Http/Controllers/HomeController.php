@@ -28,7 +28,7 @@ class HomeController extends Controller
 
         // Product categories: database first, original config as fallback.
         $categories = Schema::hasTable('categories') && Category::query()->exists()
-            ? Category::active()->where('show_on_home', true)->ordered()->get()->values()
+            ? Category::active()->topLevel()->where('show_on_home', true)->ordered()->get()->values()
                 ->map(fn (Category $c, int $i) => (object) [
                     'number' => str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT),
                     'label' => $c->name,

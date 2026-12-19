@@ -1,8 +1,20 @@
 @extends('layouts.app')
 
 @section('content')
+  @php
+    $crumbs = ['Products' => null];
+    if ($activeCategory || $activeSport) {
+        $crumbs = ['Products' => route('products.index')];
+        if ($activeCategory?->parent) {
+            $crumbs[$activeCategory->parent->name] = $activeCategory->parent->url;
+        }
+        $crumbs[$title] = null;
+    }
+    // The main category being browsed, directly or through one of its subcategories.
+    $mainCategory = $activeCategory ? $categories->firstWhere('id', $activeCategory->parent_id ?? $activeCategory->id) : null;
+  @endphp
   @include('partials.page-head', [
-    'crumbs' => $activeCategory || $activeSport ? ['Products' => route('products.index'), $title => null] : ['Products' => null],
+    'crumbs' => $crumbs,
     'eyebrow' => $eyebrow,
     'title' => $title,
     'intro' => $intro,
@@ -30,7 +42,15 @@
           <ul class="side-list">
             <li><a class="{{ ! $activeCategory ? 'on' : '' }}" href="{{ route('products.index') }}">All products</a></li>
             @foreach ($categories as $category)
-              <li><a class="{{ $activeCategory?->is($category) ? 'on' : '' }}" href="{{ $category->url }}">{{ $category->name }} <span>{{ $category->products_count }}</span></a></li>
+              <li><a class="{{ $activeCategory?->is($category) ? 'on' : '' }}" href="{{ $category->url }}">{{ $category->name }} <span>{{ $category->products_count }}</span></a>
+                @if ($category->children->isNotEmpty())
+                  <ul class="side-sub">
+                    @foreach ($category->children as $sub)
+                      <li><a class="{{ $activeCategory?->is($sub) ? 'on' : '' }}" href="{{ $sub->url }}">{{ $sub->name }} <span>{{ $sub->products_count }}</span></a></li>
+                    @endforeach
+                  </ul>
+                @endif
+              </li>
             @endforeach
           </ul>
 
@@ -52,6 +72,14 @@
       </aside>
 
       <div class="cat-main">
+        @if ($mainCategory && $mainCategory->children->isNotEmpty())
+          <nav class="subcats" aria-label="{{ $mainCategory->name }} subcategories">
+            <a class="{{ $activeCategory->is($mainCategory) ? 'on' : '' }}" href="{{ $mainCategory->url }}" @if ($activeCategory->is($mainCategory)) aria-current="page" @endif>All {{ $mainCategory->name }}</a>
+            @foreach ($mainCategory->children as $sub)
+              <a class="{{ $activeCategory->is($sub) ? 'on' : '' }}" href="{{ $sub->url }}" @if ($activeCategory->is($sub)) aria-current="page" @endif>@if ($sub->image_url)<img src="{{ $sub->image_url }}" alt="" loading="lazy">@endif{{ $sub->name }}</a>
+            @endforeach
+          </nav>
+        @endif
         <div class="cat-bar">
           <span>{{ $products->total() }} {{ \Illuminate\Support\Str::plural('product', $products->total()) }}@if (request('q')) for “{{ request('q') }}”@endif</span>
           @if (request('q'))<a class="arrow-link cl" href="{{ url()->current() }}">Clear search</a>@endif

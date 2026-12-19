@@ -380,6 +380,13 @@ form.cat-search{display:flex;gap:0;grid-template-columns:none}
 .side-list li a span{font-size:12px;color:var(--mute)}
 .side-list li a:hover,.side-list li a.on{border-color:var(--red);color:var(--red);padding-left:16px}
 .side-list li a.on{font-weight:600}
+.side-sub li a{padding-left:28px;font-size:14px}
+.side-sub li a:hover,.side-sub li a.on{padding-left:32px}
+.subcats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.subcats a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;background:#fff;border:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:.2s}
+.subcats a img{width:42px;height:42px;margin-left:-18px;object-fit:cover}
+.subcats a:hover{border-color:var(--red);color:var(--red)}
+.subcats a.on{background:var(--red);border-color:var(--red);color:#fff}
 .side-cta{margin-top:30px;background:var(--ink);color:#fff;padding:22px}
 .side-cta strong{font-size:24px;display:block;margin-bottom:8px}
 .side-cta p{font-size:14px;color:#cfcfcf;margin-bottom:16px}

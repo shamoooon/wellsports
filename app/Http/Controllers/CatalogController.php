@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\SportCategory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 
 class CatalogController extends Controller
@@ -20,7 +21,7 @@ class CatalogController extends Controller
             'eyebrow' => 'The collection',
             'intro' => config('wellsports.sections.categories.intro'),
             'products' => $this->listing($request, $category, $sport),
-            'categories' => Category::active()->ordered()->withCount(['products' => fn ($q) => $q->published()])->get(),
+            'categories' => $this->categoryTree(),
             'sports' => SportCategory::ordered()->get(),
             'activeCategory' => $category,
             'activeSport' => $sport,
@@ -36,14 +37,14 @@ class CatalogController extends Controller
 
     public function category(Request $request, Category $category): View
     {
-        abort_unless($category->is_active, 404);
+        abort_unless($category->isVisible(), 404);
 
         return view('pages.catalog', [
             'title' => $category->name,
-            'eyebrow' => $category->tag ?: 'Product category',
+            'eyebrow' => $category->tag ?: ($category->parent?->name ?? 'Product category'),
             'intro' => $category->description,
             'products' => $this->listing($request, $category, null),
-            'categories' => Category::active()->ordered()->withCount(['products' => fn ($q) => $q->published()])->get(),
+            'categories' => $this->categoryTree(),
             'sports' => SportCategory::ordered()->get(),
             'activeCategory' => $category,
             'activeSport' => null,
@@ -68,7 +69,7 @@ class CatalogController extends Controller
             'eyebrow' => 'Sport',
             'intro' => $sport->description ?: 'Custom '.$sport->name.' teamwear and match kits, made to order in your club colours.',
             'products' => $this->listing($request, null, $sport),
-            'categories' => Category::active()->ordered()->withCount(['products' => fn ($q) => $q->published()])->get(),
+            'categories' => $this->categoryTree(),
             'sports' => SportCategory::ordered()->get(),
             'activeCategory' => null,
             'activeSport' => $sport,
@@ -86,9 +87,9 @@ class CatalogController extends Controller
 
     public function show(Product $product): View
     {
-        abort_unless($product->isPublished() && (! $product->category || $product->category->is_active), 404);
+        abort_unless($product->isPublished() && (! $product->category || $product->category->isVisible()), 404);
 
-        $product->load(['images', 'category', 'sport']);
+        $product->load(['images', 'category.parent', 'sport']);
 
         $related = Product::published()->ordered()->with('images')
             ->whereKeyNot($product->id)
@@ -117,10 +118,26 @@ class CatalogController extends Controller
         ]);
     }
 
+    /**
+     * Visible main categories with their visible subcategories. A main
+     * category's products_count includes its subcategories' products.
+     */
+    protected function categoryTree(): Collection
+    {
+        $count = ['products' => fn ($q) => $q->published()];
+
+        return Category::active()->topLevel()->ordered()->withCount($count)
+            ->with(['children' => fn ($q) => $q->where('is_active', true)->withCount($count)])
+            ->get()
+            ->each(function (Category $category) {
+                $category->products_count += $category->children->sum('products_count');
+            });
+    }
+
     protected function listing(Request $request, ?Category $category, ?SportCategory $sport)
     {
         return Product::published()->ordered()->with(['images', 'category'])
-            ->when($category, fn ($q) => $q->where('category_id', $category->id))
+            ->when($category, fn ($q) => $q->whereIn('category_id', $category->familyIds()))
             ->when($sport, fn ($q) => $q->where('sport_category_id', $sport->id))
             ->when($request->filled('q'), function ($q) use ($request) {
                 $term = '%'.str_replace(['%', '_'], ['\%', '\_'], $request->string('q')).'%';

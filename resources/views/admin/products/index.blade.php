@@ -27,7 +27,7 @@
     <div class="search"><x-admin.icon name="search" size="sm" /><input class="input" type="search" name="q" value="{{ request('q') }}" placeholder="Search name, SKU…"></div>
     <select class="select" name="category" data-autosubmit aria-label="Filter by category">
       <option value="">All categories</option>
-      @foreach ($categories as $c)<option value="{{ $c->id }}" @selected(request('category') == $c->id)>{{ $c->name }}</option>@endforeach
+      @include('admin.partials.category-options', ['selected' => request('category')])
     </select>
     <label class="check"><input type="checkbox" name="featured" value="1" data-autosubmit @checked(request('featured') === '1')> Featured only</label>
     <button class="btn btn-secondary btn-sm" type="submit">Apply</button>
@@ -80,7 +80,7 @@
                 </div>
               </div>
             </td>
-            <td>{{ $product->category?->name ?? '—' }}</td>
+            <td>{{ $product->category?->full_name ?? '—' }}</td>
             <td class="nowrap">{{ $product->formattedPrice() ?? '—' }}</td>
             <td>{{ $product->moq ?? '—' }}</td>
             <td>

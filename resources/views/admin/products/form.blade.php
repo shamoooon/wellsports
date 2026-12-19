@@ -245,8 +245,9 @@
             <label for="category_id">Category</label>
             <select class="select @error('category_id') is-invalid @enderror" id="category_id" name="category_id">
               <option value="">— Uncategorised —</option>
-              @foreach ($categories as $c)<option value="{{ $c->id }}" @selected(old('category_id', $product->category_id) == $c->id)>{{ $c->name }}{{ $c->is_active ? '' : ' (hidden)' }}</option>@endforeach
+              @include('admin.partials.category-options', ['selected' => old('category_id', $product->category_id)])
             </select>
+            <div class="help">Products in a subcategory also appear on its main category page.</div>
           </div>
           <div class="field mt-2">
             <label for="sport_category_id">Sport</label>

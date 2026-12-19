@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-head">
-  <div><h1>Product categories</h1><p>Shown in the “Beyond match day” section on the homepage and as category pages. Drag rows to reorder.</p></div>
+  <div><h1>Product categories</h1><p>Shown in the “Beyond match day” section on the homepage and as category pages. Drag rows to reorder; subcategories move with their main category.</p></div>
   <div class="actions"><a class="btn btn-primary" href="{{ route('admin.categories.create') }}"><x-admin.icon name="plus" size="sm" /> Add category</a></div>
 </div>
 
@@ -21,32 +21,25 @@
     @include('admin.partials.empty', ['icon' => 'folder', 'title' => 'No categories found', 'action' => '<a class="btn btn-primary" href="'.route('admin.categories.create').'">Add category</a>'])
   @else
     <div class="table-wrap">
-      <table class="table">
+      <table class="table cat-tree" @unless ($filtered) data-sortable="{{ route('admin.categories.reorder') }}" @endunless>
         <thead><tr><th style="width:44px"></th><th style="width:44px">#</th><th>Category</th><th>Products</th><th>Homepage</th><th>Status</th><th class="actions"><span class="sr-only">Actions</span></th></tr></thead>
-        <tbody @unless (request()->hasAny(['q', 'status'])) data-sortable="{{ route('admin.categories.reorder') }}" @endunless>
+        @if ($filtered)
+          <tbody>
+            @foreach ($categories as $category)
+              @include('admin.categories.row', ['position' => null, 'sortable' => false, 'nested' => false])
+            @endforeach
+          </tbody>
+        @else
+          {{-- Each main category is its own tbody so it drags together with its subcategories. --}}
           @foreach ($categories as $category)
-            <tr data-id="{{ $category->id }}">
-              <td><span class="drag" title="Drag to reorder"><x-admin.icon name="grip" size="sm" /></span></td>
-              <td class="muted" data-position>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</td>
-              <td>
-                <div class="flex">
-                  @if ($category->image_url)<img class="thumb" src="{{ $category->image_url }}" alt="">@else<span class="thumb-ph"><x-admin.icon name="image" size="sm" /></span>@endif
-                  <div><a class="t-title" href="{{ route('admin.categories.edit', $category) }}">{{ $category->name }}</a><div class="t-sub">{{ $category->tag ?: '/categories/'.$category->slug }}</div></div>
-                </div>
-              </td>
-              <td><a class="link" href="{{ route('admin.products.index', ['category' => $category->id]) }}">{{ $category->published_count }} live</a> <span class="muted">/ {{ $category->products_count }}</span></td>
-              <td>{!! $category->show_on_home ? '<span class="badge tone-blue">Shown</span>' : '<span class="badge tone-gray">Not shown</span>' !!}</td>
-              <td>{!! $category->is_active ? '<span class="badge tone-green">Visible</span>' : '<span class="badge tone-gray">Hidden</span>' !!}</td>
-              <td class="actions">
-                @if ($category->is_active)<a class="btn btn-ghost btn-icon btn-sm" href="{{ $category->url }}" target="_blank" rel="noopener" title="View on website"><x-admin.icon name="eye" size="sm" /></a>@endif
-                <a class="btn btn-secondary btn-sm" href="{{ route('admin.categories.edit', $category) }}">Edit</a>
-                <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" data-confirm="Delete “{{ $category->name }}”? Its {{ $category->products_count }} product(s) will be kept but become uncategorised." data-confirm-title="Delete category?">
-                  @csrf @method('DELETE')<button class="btn btn-ghost btn-icon btn-sm" type="submit" title="Delete"><x-admin.icon name="trash" size="sm" /></button>
-                </form>
-              </td>
-            </tr>
+            <tbody data-id="{{ $category->id }}" data-sortable="{{ route('admin.categories.reorder') }}" data-sortable-items=".sub-row">
+              @include('admin.categories.row', ['position' => $loop->iteration, 'sortable' => true, 'nested' => false])
+              @foreach ($category->children as $child)
+                @include('admin.categories.row', ['category' => $child, 'position' => null, 'sortable' => true, 'nested' => true])
+              @endforeach
+            </tbody>
           @endforeach
-        </tbody>
+        @endif
       </table>
     </div>
   @endif

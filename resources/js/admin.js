@@ -312,15 +312,18 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('[data-sortable]').forEach((container) => {
         const url = container.dataset.sortable;
         let dragged = null;
-        const items = () => $$(':scope > [data-id]', container);
+        // Lists can nest (categories > subcategories): each container only handles its own items.
+        const items = () => $$(`:scope > ${container.dataset.sortableItems || ''}[data-id]`, container);
         items().forEach((item) => {
             item.setAttribute('draggable', 'true');
             item.addEventListener('dragstart', (e) => {
+                e.stopPropagation();
                 dragged = item;
                 item.classList.add('dragging');
                 e.dataTransfer.effectAllowed = 'move';
             });
-            item.addEventListener('dragend', () => {
+            item.addEventListener('dragend', (e) => {
+                e.stopPropagation();
                 item.classList.remove('dragging');
                 dragged = null;
                 save();
@@ -339,8 +342,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const ids = items().map((i) => i.dataset.id);
             if (ids.join(',') === last) return;
             last = ids.join(',');
-            $$('[data-position]', container).forEach((el, i) => {
-                el.textContent = String(i + 1).padStart(2, '0');
+            items().map((item) => $('[data-position]', item)).forEach((el, i) => {
+                if (el) el.textContent = String(i + 1).padStart(2, '0');
             });
             try {
                 const res = await fetch(url, {

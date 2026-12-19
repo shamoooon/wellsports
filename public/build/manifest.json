@@ -1,6 +1,6 @@
 {
   "resources/css/admin.css": {
-    "file": "assets/admin-Dc--Un9r.css",
+    "file": "assets/admin-Bjkno9Wl.css",
     "src": "resources/css/admin.css",
     "isEntry": true,
     "name": "admin",
@@ -27,7 +27,7 @@
     ]
   },
   "resources/css/wellsports.css": {
-    "file": "assets/wellsports-D3oaAxDH.css",
+    "file": "assets/wellsports-CEY8YRz0.css",
     "src": "resources/css/wellsports.css",
     "isEntry": true,
     "name": "wellsports",
@@ -36,7 +36,7 @@
     ]
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-Ci9Hwnsh.js",
+    "file": "assets/admin-J8ouBlcN.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true

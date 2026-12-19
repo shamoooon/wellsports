@@ -67,7 +67,7 @@ class Product extends Model
     {
         return $query->where('status', 'published')
             ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()))
-            ->where(fn ($q) => $q->whereNull('category_id')->orWhereHas('category', fn ($c) => $c->where('is_active', true)));
+            ->where(fn ($q) => $q->whereNull('category_id')->orWhereHas('category', fn ($c) => $c->active()));
     }
 
     public function scopeOrdered(Builder $query): Builder

@@ -7,6 +7,7 @@
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span>
         <a href="{{ route('products.index') }}">Products</a>
+        @if ($product->category?->parent)<span aria-hidden="true">/</span><a href="{{ $product->category->parent->url }}">{{ $product->category->parent->name }}</a>@endif
         @if ($product->category)<span aria-hidden="true">/</span><a href="{{ $product->category->url }}">{{ $product->category->name }}</a>@endif
         <span aria-hidden="true">/</span><span aria-current="page">{{ $product->name }}</span>
       </nav>
