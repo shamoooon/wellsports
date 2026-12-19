@@ -1,5 +1,5 @@
 <!-- FIND YOUR SPORT -->
-@php($head = config('wellsports.sections.sports'))
+@php($head = config('wellsports.sections.sports', ['eyebrow' => '01 / Find your sport', 'title' => "Sports\nwe kit out", 'intro' => 'Custom kits engineered for your sport.', 'cta_label' => 'View collection', 'cta_href' => '/collection']))
 <section id="sports">
   <div class="wrap">
     <div class="sec-head rv">
