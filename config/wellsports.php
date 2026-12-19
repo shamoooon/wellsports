@@ -304,6 +304,40 @@ return [
         ],
     ],
 
+    'sections' => [
+        'sports' => [
+            'eyebrow' => '01 / The collection',
+            'title' => 'Find your sport',
+            'intro' => 'A complete range of custom teamwear for clubs, schools, universities and groups across the UK. Performance kit, in your colours, for your sport.',
+            'cta_label' => 'Explore all sports',
+            'cta_href' => '#cats',
+        ],
+        'kit' => [
+            'eyebrow' => '02 / Who we serve',
+            'title' => 'Sectors we serve',
+            'intro' => 'Whatever your level, we build kit that fits the way your team plays, travels and is seen.',
+            'strip' => 'Built for the team. Ready for the game',
+        ],
+        'process' => [
+            'eyebrow' => '03 / How it works',
+            'title' => "From first enquiry\nto match day",
+            'intro' => 'A clear four-step process, so you always know where your order is.',
+        ],
+        'categories' => [
+            'eyebrow' => '04 / Products',
+            'title' => "Beyond\nmatch day",
+            'intro' => 'A wider range of performance wear to keep your team comfortable, prepared and united, on and off the field. Every category, built to order.',
+            'cta_label' => 'Explore all categories',
+            'cta_href' => null,
+        ],
+        'media' => [
+            'eyebrow' => '05 / The people. The process.',
+            'title' => 'Inside Well Sports',
+            'intro' => 'Brand film and factory gallery. Client videos and photos will be added here.',
+            'items' => [],
+        ],
+    ],
+
     'enquiry_sports' => [
         'Soccer',
         'Basketball',
