@@ -19,7 +19,7 @@
 .page-hero .breadcrumb a:hover{color:#fff}
 .page-hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end;position:relative;z-index:1}
 .page-hero h1{font-size:clamp(46px,6.5vw,78px);margin:14px 0 18px;color:#fff}
-.page-hero h1 em{color:var(--red-l);font-style:italic}
+.page-hero h1 em{color:#750505;font-style:italic}
 .page-hero p.lead{color:rgba(255,255,255,.82);font-size:17px;max-width:620px}
 .hero-meta{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--red);padding:22px 24px}
 .hero-meta .k{font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}

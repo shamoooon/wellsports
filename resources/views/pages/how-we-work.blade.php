@@ -14,8 +14,8 @@
   --text-muted-dark: #9aa4b2;
   --text-dark: #11151c;
   --text-muted-light: #525d6b;
-  --accent: #e63923;
-  --accent-hover: #c92c18;
+  --accent: #750505;
+  --accent-hover: #560303;
   --border-dark: rgba(255, 255, 255, 0.1);
   --border-light: rgba(17, 21, 28, 0.12);
   --radius: 6px;
@@ -530,10 +530,10 @@
 
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">UK Design &bull; Sialkot Craftsmanship</span>
+          <span class="eyebrow">UK Design &bull; Specialist Craftsmanship</span>
           <h1>Built for <em>Performance</em>.<br>Delivered to Your Pitch.</h1>
           <p class="hero-lead">
-            From your initial crest and kit colours to precision manufacturing in Sialkot and tracked dispatch across the UK, we make custom teamwear straightforward for clubs, schools, universities, and tour groups.
+            From your initial crest and kit colours to precision manufacturing and tracked dispatch across the UK, we make custom teamwear straightforward for clubs, schools, universities, and tour groups.
           </p>
           <div class="hero-actions">
             <a href="#process" class="btn btn-primary">Explore the 6 Steps</a>
@@ -548,7 +548,7 @@
           </div>
           <div class="highlight-item">
             <span class="highlight-label">Garment Production</span>
-            <span class="highlight-value">Sialkot, Pakistan</span>
+            <span class="highlight-value">Dedicated Production</span>
           </div>
           <div class="highlight-item">
             <span class="highlight-label">Kit Approval</span>
@@ -627,10 +627,10 @@
           <div>
             <div class="step-top">
               <span class="step-num">04</span>
-              <span class="step-tag">Sialkot Factory</span>
+              <span class="step-tag">Production</span>
             </div>
             <h3>Precision Manufacturing</h3>
-            <p>Your order moves into production in Sialkot—one of the world’s premier sporting goods hubs—where skilled pattern cutters, stitchers, and printers craft your kit.</p>
+            <p>Your order moves into dedicated production where skilled pattern cutters, stitchers, and printers craft your kit.</p>
           </div>
           <ul class="step-bullets">
             <li>Sublimation, embroidery, or woven crest application</li>
@@ -679,9 +679,9 @@
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">The Well Sports Model</span>
-        <h2 class="section-title">Designed in the UK. Manufactured in Sialkot.</h2>
+        <h2 class="section-title">Designed in the UK. Built for Performance.</h2>
         <p class="section-subtitle">
-          We pair responsive UK communication and branding standards with direct specialist manufacturing in Sialkot, Pakistan—giving teams custom quality without middleman markups.
+          We pair responsive UK communication and branding standards with direct specialist manufacturing—giving teams custom quality without middleman markups.
         </p>
       </div>
 
@@ -700,9 +700,9 @@
         </div>
 
         <div class="craft-panel">
-          <h3>Sialkot Manufacturing</h3>
+          <h3>Specialist Manufacturing</h3>
           <p>
-            Sialkot’s generations-deep expertise in sportswear production allows us to deliver durable, custom-made garments across performance and leisure lines.
+            Generations-deep expertise in sportswear production allows us to deliver durable, custom-made garments across performance and leisure lines.
           </p>
           <ul class="check-list">
             <li>Dedicated cutting, stitching &amp; decorating workflows</li>

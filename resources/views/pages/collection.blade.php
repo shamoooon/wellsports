@@ -10,9 +10,9 @@
 .collection-hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
 .collection-hero .breadcrumb{color:rgba(255,255,255,.55);margin-bottom:14px}
 .collection-hero .breadcrumb a:hover{color:#fff}
-.collection-hero .eyebrow{color:#e11d24}
+.collection-hero .eyebrow{color:#750505}
 .collection-hero h1{font-size:clamp(52px,7vw,92px);margin:22px 0 20px;max-width:760px;line-height:.95;color:#fff}
-.collection-hero h1 span{color:#e11d24;display:block}
+.collection-hero h1 span{color:#750505;display:block}
 .collection-hero .intro{color:rgba(255,255,255,.75);font-size:18px;max-width:560px;line-height:1.7}
 .collection-hero .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .collection-hero .btn.btn-outline{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
@@ -22,7 +22,7 @@
 .collection-hero .hero-art .orbit:before,.collection-hero .hero-art .orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;inset:24px}
 .collection-hero .hero-art .orbit:after{inset:50px}
 .collection-hero .hero-art .art-card{position:relative;width:min(100%,360px);padding:30px;background:linear-gradient(145deg,#262626,#101010);border:1px solid rgba(255,255,255,.17);box-shadow:0 30px 80px rgba(0,0,0,.35);transform:rotate(-5deg)}
-.collection-hero .hero-art .art-label{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e11d24}
+.collection-hero .hero-art .art-label{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#750505}
 .collection-hero .hero-art .art-title{font:800 italic clamp(34px,4vw,54px) 'Barlow Condensed',sans-serif;line-height:.92;text-transform:uppercase;margin:18px 0;color:#fff}
 .collection-hero .hero-art .art-line{height:3px;width:64px;background:var(--red);margin:20px 0}
 .collection-hero .hero-art .art-foot{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}

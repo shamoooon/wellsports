@@ -78,7 +78,7 @@ nav.main > .item{position:relative;padding:8px 18px 8px 0;margin-right:14px;curs
 .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid rgba(255,255,255,.18);background:rgba(15,17,22,.65);backdrop-filter:blur(8px);color:#f3f4f6;font-size:12px;letter-spacing:.15em;border-radius:999px}
 .hero .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
 .slide h1{font-size:clamp(44px,5.4vw,76px);margin:20px 0 18px;max-width:680px;color:#fff}
-.slide h1 span{color:#e11d24;display:block}
+.slide h1 span{color:#750505;display:block}
 .slide p.sub{max-width:520px;color:rgba(255,255,255,.82);font-size:17px;line-height:1.6}
 .hero-cta{display:flex;gap:22px;align-items:center;margin-top:28px;flex-wrap:wrap}
 .hero .arrow-link{color:#fff}
