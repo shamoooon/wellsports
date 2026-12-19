@@ -1,10 +1,11 @@
 <!-- ENQUIRY -->
 <section class="enq" id="enquiry">
   <div class="wrap">
+    @php($head = config('wellsports.sections.enquiry'))
     <div class="rv">
-      <div class="eyebrow nol">Get started</div>
-      <h2 class="disp">Let’s make your<br>next kit count</h2>
-      <p style="color:var(--ink-2)">Request a sample or tell us what your team needs. We reply within 24 hours.</p>
+      <div class="eyebrow nol">{{ $head['eyebrow'] }}</div>
+      <h2 class="disp">{!! nl2br(e($head['title']), false) !!}</h2>
+      <p style="color:var(--ink-2)">{{ $head['intro'] }}</p>
       <a class="tel" href="{{ config('wellsports.brand.phone_href') }}">
         <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
         {{ config('wellsports.brand.phone') }}

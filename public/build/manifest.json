@@ -1,0 +1,62 @@
+{
+  "resources/css/admin.css": {
+    "file": "assets/admin-Bjkno9Wl.css",
+    "src": "resources/css/admin.css",
+    "isEntry": true,
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-MQ2u6zRY.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/kit-builder.css": {
+    "file": "assets/kit-builder-D3DhL5H-.css",
+    "src": "resources/css/kit-builder.css",
+    "isEntry": true,
+    "name": "kit-builder",
+    "names": [
+      "kit-builder.css"
+    ]
+  },
+  "resources/css/wellsports.css": {
+    "file": "assets/wellsports-CEY8YRz0.css",
+    "src": "resources/css/wellsports.css",
+    "isEntry": true,
+    "name": "wellsports",
+    "names": [
+      "wellsports.css"
+    ]
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-J8ouBlcN.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BRb90cA6.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/kit-builder.js": {
+    "file": "assets/kit-builder-7TYqkX4Z.js",
+    "name": "kit-builder",
+    "src": "resources/js/kit-builder.js",
+    "isEntry": true
+  },
+  "resources/js/wellsports.js": {
+    "file": "assets/wellsports-CJCEteOB.js",
+    "name": "wellsports",
+    "src": "resources/js/wellsports.js",
+    "isEntry": true
+  }
+}
