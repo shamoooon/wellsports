@@ -336,6 +336,11 @@ return [
             'intro' => 'Brand film and factory gallery. Client videos and photos will be added here.',
             'items' => [],
         ],
+        'enquiry' => [
+            'eyebrow' => 'Get started',
+            'title' => "Let’s make your\nnext kit count",
+            'intro' => 'Request a sample or tell us what your team needs. We reply within 24 hours.',
+        ],
     ],
 
     'enquiry_sports' => [
