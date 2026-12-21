@@ -314,7 +314,8 @@ class WellSportsPageTest extends TestCase
         $collection->assertSee('aria-controls="site-navigation"', false)
             ->assertSee('href="'.route('request-a-sample').'"', false)
             ->assertSee('href="/size-guide"', false)
-            ->assertSee('href="'.route('home').'#enquiry"', false);
+            ->assertSee('href="'.route('home').'#enquiry"', false)
+            ->assertSee('<a class="lg" href="'.route('home').'"><img', false);
 
         foreach (['sports-clubs', 'wholesalers', 'schools-colleges', 'universities', 'team-shops', 'events-groups'] as $slug) {
             $anchor = 'sector-'.$slug;

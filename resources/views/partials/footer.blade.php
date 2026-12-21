@@ -8,7 +8,7 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="lg"><img src="{{ media_url(config('wellsports.brand.logo_white')) }}" alt="{{ config('wellsports.brand.name') }}"></span>
+        <a class="lg" href="{{ route('home') }}"><img src="{{ media_url(config('wellsports.brand.logo_white')) }}" alt="{{ config('wellsports.brand.name') }}"></a>
         <p>{{ config('wellsports.brand.footer_tagline') }}</p>
         @if ($socials->isNotEmpty())
           <ul class="social">
