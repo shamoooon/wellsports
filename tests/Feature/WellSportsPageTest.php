@@ -306,4 +306,20 @@ class WellSportsPageTest extends TestCase
             ->assertSee('Garment Specifications')
             ->assertSee('Youth &amp; Junior', false);
     }
+
+    public function test_navigation_links_reach_the_contact_pages_and_each_sector_from_other_pages(): void
+    {
+        $home = $this->get(route('home'))->assertOk();
+        $collection = $this->get(route('collection'))->assertOk();
+        $collection->assertSee('aria-controls="site-navigation"', false)
+            ->assertSee('href="'.route('request-a-sample').'"', false)
+            ->assertSee('href="/size-guide"', false)
+            ->assertSee('href="'.route('home').'#enquiry"', false);
+
+        foreach (['sports-clubs', 'wholesalers', 'schools-colleges', 'universities', 'team-shops', 'events-groups'] as $slug) {
+            $anchor = 'sector-'.$slug;
+            $home->assertSee('id="'.$anchor.'"', false)->assertSee('href="#'.$anchor.'"', false);
+            $collection->assertSee('href="'.route('home').'#'.$anchor.'"', false);
+        }
+    }
 }

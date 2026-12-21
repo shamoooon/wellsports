@@ -53,7 +53,7 @@ header.site .wrap{display:flex;align-items:center;height:84px;gap:40px}
 .logo img{height:56px;width:auto}
 nav.main{display:flex;align-items:center;gap:6px;flex:1;margin-left:8px;border-left:1px solid var(--line);padding-left:36px}
 nav.main > .item{position:relative;padding:8px 18px 8px 0;margin-right:14px;cursor:pointer}
-.item .t{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;line-height:1.1}
+.item .t,.who .t{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;line-height:1.1}
 .item .t i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px}
 .item::after{content:"";position:absolute;left:50%;right:50%;bottom:-6px;height:2px;background:var(--red);transition:.35s}
 .item:hover::after,.item.on::after{left:0;right:18px}
@@ -63,10 +63,26 @@ nav.main > .item{position:relative;padding:8px 18px 8px 0;margin-right:14px;curs
 .drop a{display:block;padding:9px 22px;font-size:14px;color:var(--ink-2);transition:.2s}
 .drop a:hover{color:var(--red);padding-left:28px}
 .hdr-right{display:flex;align-items:center;gap:28px}
-.who{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:6px;position:relative;padding:8px 0;cursor:pointer}
+.who{position:relative;margin-left:auto}
+.who summary{cursor:pointer;list-style:none;white-space:nowrap}
+.who summary::-webkit-details-marker{display:none}
 .who i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px}
 .who .drop{left:auto;right:-10px}
-.who:hover .drop,.who:focus-within .drop{opacity:1;visibility:visible;transform:none}
+.who[open] .drop{opacity:1;visibility:visible;transform:none}
+.mobile-nav-toggle,.mobile-quote{display:none}
+@media (max-width:1100px){
+  header.site .wrap{justify-content:space-between;gap:16px}
+  header.site .hdr-right{gap:12px}
+  .mobile-nav-toggle{display:block;border:1px solid var(--line);background:#fff;padding:9px 14px;cursor:pointer}
+  nav.main{display:none;position:absolute;top:100%;inset-inline:0;max-height:calc(100dvh - 84px);overflow-y:auto;background:#fff;border:1px solid var(--line);margin:0;padding:12px 24px 20px;box-shadow:0 14px 24px rgba(0,0,0,.12)}
+  nav.main.is-open{display:block}
+  nav.main > .item,nav.main > .who{display:block;margin:0;padding:8px 0}
+  nav.main > .item::after{content:none}
+  nav.main .drop{position:static;min-width:0;border:0;box-shadow:none;opacity:1;visibility:visible;transform:none}
+  nav.main .drop a{padding:7px 14px}
+  .mobile-quote{display:inline-block;margin-top:12px;color:var(--red);font-weight:600}
+}
+@media (max-width:480px){header.site .hdr-right .btn{display:none}}
 
 /* hero */
 .hero{position:relative;background:#0b0c10;color:#fff;overflow:hidden}
@@ -163,6 +179,7 @@ section{padding:88px 0}
 /* sectors we serve */
 .kitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .kcard{display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 26px;position:relative;background:#fff;transition:.3s}
+#kit,.kcard[id],#enquiry{scroll-margin-top:105px}
 .kcard .im{height:190px;margin-bottom:22px;position:relative;overflow:hidden;background:#141414}
 .kcard .im .ph,.kcard .im .kcard-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .6s}
 .kcard:hover .im .ph,.kcard:hover .im .kcard-img{transform:scale(1.05)}
@@ -299,7 +316,6 @@ footer .legal{border-top:1px solid #2a2a2a;padding:18px 0;display:flex;justify-c
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:1000px){
-  nav.main,.hdr-right .who{display:none}
   .hero .stage,.slide.act{min-height:560px}
   .slide .copy{padding:52px 24px 210px}
   .hero-bottom{padding:0 24px}

@@ -122,12 +122,12 @@ return [
     ],
     'nav' => [
         'who_we_serve' => [
-            ['label' => 'Sports clubs', 'href' => '#kit'],
-            ['label' => 'Wholesalers', 'href' => '#kit'],
-            ['label' => 'Schools & colleges', 'href' => '#kit'],
-            ['label' => 'Universities', 'href' => '#kit'],
-            ['label' => 'Team shops', 'href' => '#kit'],
-            ['label' => 'Events & groups', 'href' => '#kit'],
+            ['label' => 'Sports clubs', 'href' => '#sector-sports-clubs'],
+            ['label' => 'Wholesalers', 'href' => '#sector-wholesalers'],
+            ['label' => 'Schools & colleges', 'href' => '#sector-schools-colleges'],
+            ['label' => 'Universities', 'href' => '#sector-universities'],
+            ['label' => 'Team shops', 'href' => '#sector-team-shops'],
+            ['label' => 'Events & groups', 'href' => '#sector-events-groups'],
         ],
         'products' => [
             ['label' => 'Soccer', 'href' => '#sports'],
