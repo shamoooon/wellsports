@@ -107,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Collection sidebar filters & sorting
     const filterSidebar = document.getElementById('filterSidebar');
     const mobileFilter = document.getElementById('mobileFilter');
-    const clearFilters = document.getElementById('clearFilters');
     const productGrid = document.getElementById('productGrid');
     const sortProducts = document.getElementById('sortProducts');
 
@@ -115,19 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileFilter.addEventListener('click', () => {
             const open = filterSidebar.classList.toggle('open');
             mobileFilter.setAttribute('aria-expanded', String(open));
-        });
-    }
-
-    if (clearFilters && filterSidebar) {
-        clearFilters.addEventListener('click', (e) => {
-            e.preventDefault();
-            filterSidebar.querySelectorAll('input').forEach((el) => {
-                if (el.type === 'checkbox') {
-                    el.checked = false;
-                } else {
-                    el.value = '';
-                }
-            });
         });
     }
 
@@ -139,11 +125,25 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (e.target.value === 'Name: Z to A') {
                 cards.sort((a, b) => b.querySelector('h3').innerText.localeCompare(a.querySelector('h3').innerText));
             } else {
-                cards.sort((a, b) => Number(a.querySelector('.visual-tag').innerText.slice(-2)) - Number(b.querySelector('.visual-tag').innerText.slice(-2)));
+                cards.sort((a, b) => Number(a.dataset.catalogueOrder) - Number(b.dataset.catalogueOrder));
             }
             cards.forEach((c) => productGrid.appendChild(c));
         });
     }
+
+    document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+        const main = gallery.querySelector('[data-gallery-main]');
+        const thumbnails = gallery.querySelectorAll('button[data-src]');
+
+        thumbnails.forEach((thumbnail) => {
+            thumbnail.addEventListener('click', () => {
+                main.src = thumbnail.dataset.src;
+                main.alt = thumbnail.dataset.alt;
+                gallery.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+                thumbnail.setAttribute('aria-pressed', 'true');
+            });
+        });
+    });
 
     // How We Work FAQ accordion
     document.querySelectorAll('#faq-list .faq-q').forEach((btn) => {

@@ -37,7 +37,7 @@
         <h1 class="disp">Find your <span>teamwear</span></h1>
         <p class="intro">Explore our six core sports collections. Custom match kits, team uniforms and performance wear, made around your club’s colours and identity.</p>
         <div class="hero-actions">
-          <a class="btn" href="#filterSidebar">Browse collections <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#collection-products">Browse collections <span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="{{ route('request-a-sample') }}">Request a sample</a>
         </div>
       </div>
@@ -54,75 +54,51 @@
   </section>
   <section class="collection-main">
     <div class="wrap collection-layout">
-      <aside class="filter-sidebar" id="filterSidebar" aria-label="Shop categories and product filters">
-        <div class="sidebar-head"><h2>Shop &amp; Filter</h2><span>Refine your kit</span></div>
-        <div class="filter-group"><h3>Categories <small>06 collections</small></h3><ul class="category-list"><li><a href="#basketball">Basketball<span>→</span></a></li><li><a href="#soccer">Soccer<span>→</span></a></li><li><a href="#netball">Netball<span>→</span></a></li><li><a href="#cricket">Cricket<span>→</span></a></li><li><a href="#rugby">Rugby<span>→</span></a></li><li><a href="#cheerleading">Cheerleading<span>→</span></a></li></ul></div>
-        <div class="filter-group"><h3>Product type</h3>
-          <label class="filter-option"><input type="checkbox"> Match kits <em>(12)</em></label>
-          <label class="filter-option"><input type="checkbox"> Training wear <em>(08)</em></label>
-          <label class="filter-option"><input type="checkbox"> Team uniforms <em>(06)</em></label>
-          <label class="filter-option"><input type="checkbox"> Accessories <em>(04)</em></label>
-        </div>
-        <div class="filter-group"><h3>Size</h3>
-          <label class="filter-option"><input type="checkbox"> Youth <em> </em></label>
-          <label class="filter-option"><input type="checkbox"> Adult XS–S</label>
-          <label class="filter-option"><input type="checkbox"> Adult M–L</label>
-          <label class="filter-option"><input type="checkbox"> Adult XL–3XL</label>
-        </div>
-        <div class="filter-group"><h3>Colour</h3><div class="filter-colours"><button class="colour-swatch red" aria-label="Red"></button><button class="colour-swatch black" aria-label="Black"></button><button class="colour-swatch white" aria-label="White"></button><button class="colour-swatch blue" aria-label="Blue"></button><button class="colour-swatch navy" aria-label="Navy"></button><button class="colour-swatch green" aria-label="Green"></button></div></div>
-        <div class="filter-group"><h3>Budget</h3><div class="price-inputs"><input type="number" placeholder="Min £" aria-label="Minimum price"><input type="number" placeholder="Max £" aria-label="Maximum price"></div></div>
-        <div class="filter-group"><h3>Availability</h3><label class="filter-option"><input type="checkbox"> Made to order</label><label class="filter-option"><input type="checkbox"> Ready to dispatch</label></div>
-        <div class="filter-group"><a href="#" class="clear-filters" id="clearFilters">Clear all filters ↗</a></div>
+      <aside class="filter-sidebar" id="filterSidebar" aria-label="Shop categories and sports">
+        <div class="sidebar-head"><h2>Shop &amp; Filter</h2></div>
+        @if ($categories->isNotEmpty())
+          <div class="filter-group">
+            <h3>Categories</h3>
+            <ul class="category-list">
+              @foreach ($categories as $category)
+                <li><a href="{{ $category->url }}">{{ $category->name }}<span aria-hidden="true">→</span></a></li>
+              @endforeach
+            </ul>
+          </div>
+        @endif
+        @if ($sports->isNotEmpty())
+          <div class="filter-group">
+            <h3>Sports</h3>
+            <ul class="category-list">
+              @foreach ($sports as $sport)
+                <li><a href="{{ route('sports.show', $sport) }}">{{ $sport->name }}<span aria-hidden="true">→</span></a></li>
+              @endforeach
+            </ul>
+          </div>
+        @endif
       </aside>
-      <div class="collection-content">
+      <div class="collection-content" id="collection-products">
         <div class="collection-toolbar">
-          <div class="result-count"><strong>Our collections</strong> <span>· 6 featured products</span></div>
-          <div class="toolbar-actions"><button class="mobile-filter" id="mobileFilter" aria-expanded="false">☷ Filters</button><label for="sortProducts">Sort by</label><select id="sortProducts"><option>Featured</option><option>Name: A to Z</option><option>Name: Z to A</option></select></div>
+          <div class="result-count"><strong>Our collections</strong> <span>· {{ $products->count() }} {{ Str::plural('product', $products->count()) }}</span></div>
+          <div class="toolbar-actions">
+            <button class="mobile-filter" id="mobileFilter" type="button" aria-controls="filterSidebar" aria-expanded="false">☷ Filters</button>
+            @if ($products->isNotEmpty())
+              <label for="sortProducts">Sort by</label>
+              <select id="sortProducts"><option>Featured</option><option>Name: A to Z</option><option>Name: Z to A</option></select>
+            @endif
+          </div>
         </div>
-        <div class="product-grid" id="productGrid"><article class="product-card" id="basketball" data-category="basketball">
-      <a class="product-visual visual-1" href="{{ route('request-a-sample') }}" aria-label="Enquire about Basketball Match Jersey">
-        <span class="visual-tag">WELL SPORTS · 01</span>
-        <svg class="jersey-art" viewBox="0 0 220 230" role="img" aria-label="Teamwear product illustration"><path d="M72 22 94 17q16 20 32 0l22 5 54 35-23 48-27-14v112H68V91l-27 14-23-48z" fill="currentColor"/><path d="M94 17q16 20 32 0l12 4q-8 31-28 31T82 21z" fill="#fff" opacity=".88"/><path d="M68 91h84M68 202h84" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M106 90h12v38h-12z" fill="#fff" opacity=".9"/></svg>
-        <span class="visual-caption">Custom teamwear</span>
-      </a>
-      <div class="product-info"><div class="product-meta"><span>Basketball</span><span>Made to order</span></div><h3><a href="{{ route('request-a-sample') }}">Basketball Match Jersey</a></h3><p>Custom sublimated jersey</p><a class="product-link" href="{{ route('request-a-sample') }}">Enquire about this product <b>↗</b></a></div>
-    </article><article class="product-card" id="soccer" data-category="soccer">
-      <a class="product-visual visual-2" href="{{ route('request-a-sample') }}" aria-label="Enquire about Soccer Team Kit">
-        <span class="visual-tag">WELL SPORTS · 02</span>
-        <svg class="jersey-art" viewBox="0 0 220 230" role="img" aria-label="Teamwear product illustration"><path d="M72 22 94 17q16 20 32 0l22 5 54 35-23 48-27-14v112H68V91l-27 14-23-48z" fill="currentColor"/><path d="M94 17q16 20 32 0l12 4q-8 31-28 31T82 21z" fill="#fff" opacity=".88"/><path d="M68 91h84M68 202h84" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M106 90h12v38h-12z" fill="#fff" opacity=".9"/></svg>
-        <span class="visual-caption">Custom teamwear</span>
-      </a>
-      <div class="product-info"><div class="product-meta"><span>Soccer</span><span>Made to order</span></div><h3><a href="{{ route('request-a-sample') }}">Soccer Team Kit</a></h3><p>Match shirt &amp; shorts</p><a class="product-link" href="{{ route('request-a-sample') }}">Enquire about this product <b>↗</b></a></div>
-    </article><article class="product-card" id="netball" data-category="netball">
-      <a class="product-visual visual-3" href="{{ route('request-a-sample') }}" aria-label="Enquire about Netball Dress">
-        <span class="visual-tag">WELL SPORTS · 03</span>
-        <svg class="jersey-art" viewBox="0 0 220 230" role="img" aria-label="Teamwear product illustration"><path d="M72 22 94 17q16 20 32 0l22 5 54 35-23 48-27-14v112H68V91l-27 14-23-48z" fill="currentColor"/><path d="M94 17q16 20 32 0l12 4q-8 31-28 31T82 21z" fill="#fff" opacity=".88"/><path d="M68 91h84M68 202h84" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M106 90h12v38h-12z" fill="#fff" opacity=".9"/></svg>
-        <span class="visual-caption">Custom teamwear</span>
-      </a>
-      <div class="product-info"><div class="product-meta"><span>Netball</span><span>Made to order</span></div><h3><a href="{{ route('request-a-sample') }}">Netball Dress</a></h3><p>Performance matchwear</p><a class="product-link" href="{{ route('request-a-sample') }}">Enquire about this product <b>↗</b></a></div>
-    </article><article class="product-card" id="cricket" data-category="cricket">
-      <a class="product-visual visual-4" href="{{ route('request-a-sample') }}" aria-label="Enquire about Cricket Playing Shirt">
-        <span class="visual-tag">WELL SPORTS · 04</span>
-        <svg class="jersey-art" viewBox="0 0 220 230" role="img" aria-label="Teamwear product illustration"><path d="M72 22 94 17q16 20 32 0l22 5 54 35-23 48-27-14v112H68V91l-27 14-23-48z" fill="currentColor"/><path d="M94 17q16 20 32 0l12 4q-8 31-28 31T82 21z" fill="#fff" opacity=".88"/><path d="M68 91h84M68 202h84" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M106 90h12v38h-12z" fill="#fff" opacity=".9"/></svg>
-        <span class="visual-caption">Custom teamwear</span>
-      </a>
-      <div class="product-info"><div class="product-meta"><span>Cricket</span><span>Made to order</span></div><h3><a href="{{ route('request-a-sample') }}">Cricket Playing Shirt</a></h3><p>Custom club cricketwear</p><a class="product-link" href="{{ route('request-a-sample') }}">Enquire about this product <b>↗</b></a></div>
-    </article><article class="product-card" id="rugby" data-category="rugby">
-      <a class="product-visual visual-5" href="{{ route('request-a-sample') }}" aria-label="Enquire about Rugby Match Shirt">
-        <span class="visual-tag">WELL SPORTS · 05</span>
-        <svg class="jersey-art" viewBox="0 0 220 230" role="img" aria-label="Teamwear product illustration"><path d="M72 22 94 17q16 20 32 0l22 5 54 35-23 48-27-14v112H68V91l-27 14-23-48z" fill="currentColor"/><path d="M94 17q16 20 32 0l12 4q-8 31-28 31T82 21z" fill="#fff" opacity=".88"/><path d="M68 91h84M68 202h84" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M106 90h12v38h-12z" fill="#fff" opacity=".9"/></svg>
-        <span class="visual-caption">Custom teamwear</span>
-      </a>
-      <div class="product-info"><div class="product-meta"><span>Rugby</span><span>Made to order</span></div><h3><a href="{{ route('request-a-sample') }}">Rugby Match Shirt</a></h3><p>Durable matchday kit</p><a class="product-link" href="{{ route('request-a-sample') }}">Enquire about this product <b>↗</b></a></div>
-    </article><article class="product-card" id="cheerleading" data-category="cheerleading">
-      <a class="product-visual visual-6" href="{{ route('request-a-sample') }}" aria-label="Enquire about Cheerleading Uniform">
-        <span class="visual-tag">WELL SPORTS · 06</span>
-        <svg class="jersey-art" viewBox="0 0 220 230" role="img" aria-label="Teamwear product illustration"><path d="M72 22 94 17q16 20 32 0l22 5 54 35-23 48-27-14v112H68V91l-27 14-23-48z" fill="currentColor"/><path d="M94 17q16 20 32 0l12 4q-8 31-28 31T82 21z" fill="#fff" opacity=".88"/><path d="M68 91h84M68 202h84" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M106 90h12v38h-12z" fill="#fff" opacity=".9"/></svg>
-        <span class="visual-caption">Custom teamwear</span>
-      </a>
-      <div class="product-info"><div class="product-meta"><span>Cheerleading</span><span>Made to order</span></div><h3><a href="{{ route('request-a-sample') }}">Cheerleading Uniform</a></h3><p>Made-to-order team uniform</p><a class="product-link" href="{{ route('request-a-sample') }}">Enquire about this product <b>↗</b></a></div>
-    </article></div>
-        <div class="pagination" aria-label="Pagination"><a class="current" href="#">1</a></div>
+        @if ($products->isNotEmpty())
+          <div class="product-grid" id="productGrid">
+            @foreach ($products as $product)
+              <div data-catalogue-order="{{ $loop->index }}">
+                @include('partials.product-card', ['product' => $product])
+              </div>
+            @endforeach
+          </div>
+        @else
+          <p>No products are available yet.</p>
+        @endif
         <div class="collection-cta"><div><h2>Make your team stand out</h2><p>Tell us your sport, colours and quantities. We’ll help bring your custom teamwear to life.</p></div><a class="btn" href="{{ route('request-a-sample') }}">Request a quote <svg><use href="#arr"/></svg></a></div>
       </div>
     </div>

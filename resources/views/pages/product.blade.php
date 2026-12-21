@@ -29,7 +29,7 @@
         @if ($product->images->count() > 1)
           <div class="g-thumbs">
             @foreach ($product->images as $image)
-              <button type="button" class="{{ $loop->first ? 'on' : '' }}" data-src="{{ $image->url }}" data-alt="{{ $image->alt ?: $product->name }}" aria-label="Show image {{ $loop->iteration }}">
+              <button type="button" data-src="{{ $image->url }}" data-alt="{{ $image->alt ?: $product->name }}" aria-label="Show image {{ $loop->iteration }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
                 <img src="{{ $image->url }}" alt="" loading="lazy">
               </button>
             @endforeach
@@ -83,6 +83,13 @@
                   <td>{{ config('wellsports.catalogue.currency') }}{{ number_format($tier['price'], 2) }}</td>
                 </tr>
               @endforeach
+              @php($lastMax = collect($product->price_tiers)->last()['max_qty'] ?? null)
+              @if ($lastMax)
+                <tr>
+                  <td>{{ $lastMax + 1 }}+</td>
+                  <td><a href="#quote">Exclusive price</a></td>
+                </tr>
+              @endif
             </tbody>
           </table>
         @endif

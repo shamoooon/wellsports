@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             SportCategorySeeder::class,
             CatalogueSeeder::class,
+            ProductRangeSeeder::class,
             BannerSeeder::class,
             KitBuilderSeeder::class,
         ]);
@@ -28,10 +29,10 @@ class DatabaseSeeder extends Seeder
         // variables, create one with: php artisan admin:create
         if (env('ADMIN_EMAIL') && env('ADMIN_PASSWORD')) {
             User::query()->firstOrCreate(
-                ['email' => env('admin@wellsports.co.uk')],
+                ['email' => env('ADMIN_EMAIL')],
                 [
                     'name' => env('ADMIN_NAME', 'Administrator'),
-                    'password' => "Administrator@3455",
+                    'password' => env('ADMIN_PASSWORD'),
                     'role_id' => Role::where('slug', 'super-admin')->value('id'),
                     'is_active' => true,
                 ]

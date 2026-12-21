@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Enquiry;
+use App\Models\Product;
 use App\Models\SportCategory;
+use Database\Seeders\CatalogueSeeder;
+use Database\Seeders\ProductRangeSeeder;
 use Database\Seeders\SportCategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -191,16 +194,55 @@ class WellSportsPageTest extends TestCase
         ]);
     }
 
-    public function test_collection_page_renders_catalog_and_filter_tabs(): void
+    public function test_collection_page_and_product_pages_use_the_seeded_catalogue_images(): void
     {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+
         $response = $this->get(route('collection'));
 
         $response->assertStatus(200);
         $response->assertSee('Find your');
         $response->assertSee('Shop &amp; Filter', false);
-        $response->assertSee('Soccer Team Kit');
-        $response->assertSee('Basketball Match Jersey');
+        $response->assertSee('Soccer Uniform');
+        $response->assertSee('Basketball Uniform');
         $response->assertSee('Make your team stand out');
+        $response->assertDontSee('Custom Rashguards');
+
+        $products = Product::published()->with('images')->get();
+        $this->assertCount(19, $products);
+
+        foreach ($products as $product) {
+            $this->assertSame(1, $product->images->where('is_primary', true)->count(), $product->slug);
+            $response->assertSee($product->url)->assertSee($product->image_url);
+
+            $page = $this->get($product->url)->assertOk()->assertSee('501+')->assertSee('Exclusive price');
+            foreach ($product->images as $image) {
+                $this->assertFileExists(public_path($image->path));
+                $this->assertSame('image/jpeg', getimagesize(public_path($image->path))['mime']);
+                $page->assertSee($image->url);
+            }
+        }
+
+        $singlet = $products->firstWhere('slug', 'singlet');
+        $shirt = $products->firstWhere('slug', 'training-shirts');
+        $this->assertSame('images/products/singlet/1.jpg', $singlet->images->first()->path);
+        $this->assertSame('images/products/training-shirts.jpg', $shirt->images->first()->path);
+    }
+
+    public function test_product_range_reseeding_keeps_existing_images_and_an_admin_selected_cover(): void
+    {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+
+        $product = Product::where('slug', 'soccer-uniform')->firstOrFail();
+        $bundledIds = $product->images()->pluck('id')->sort()->values()->all();
+        $product->images()->update(['is_primary' => false]);
+        $cover = $product->images()->create(['path' => 'products/uploaded-cover.jpg', 'is_primary' => true]);
+
+        $this->seed(ProductRangeSeeder::class);
+
+        $this->assertSame($cover->id, $product->primaryImage()->firstOrFail()->id);
+        $this->assertSame($bundledIds, $product->images()->whereKeyNot($cover->id)->pluck('id')->sort()->values()->all());
+        $this->assertSame(1, $product->images()->where('is_primary', true)->count());
     }
 
     public function test_our_story_pages_render_properly(): void
