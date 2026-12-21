@@ -23,28 +23,37 @@ class WebsiteContentTest extends AdminTestCase
     {
         $this->actingAsAdmin();
         $this->seed(BannerSeeder::class);
-        $this->assertSame(3, Banner::count());
-        $this->get('/')->assertSee('images/hero-slide-1.jpg')->assertSee('Your identity');
+        $defaults = config('wellsports.hero_slides');
+        $this->assertSame(count($defaults), Banner::count());
+        $this->get('/')->assertSee($defaults[0]['image'])->assertSee($defaults[0]['title_lines'][0]);
 
         $this->post(route('admin.banners.store'), [
             'eyebrow' => 'New season', 'title_lines' => "Season\nTwenty-seven", 'title_accent' => 'Is here', 'subtitle' => 'Fresh kits.',
             'primary_label' => 'Shop kits', 'primary_href' => '/products', 'image' => UploadedFile::fake()->image('s.jpg', 1600, 800), 'image_alt' => 'Kit', 'is_active' => 1,
         ])->assertRedirect(route('admin.banners.index'));
         $banner = Banner::latest('id')->first();
-        $this->get('/')->assertSee('Twenty-seven')->assertSee('Is here')->assertSee('01 / 04');
+        $this->get('/')->assertSee('Twenty-seven')->assertSee('Is here')->assertSee($banner->image_url)
+            ->assertSee(sprintf('01 / %02d', count($defaults) + 1));
 
         $this->post(route('admin.banners.store'), ['title_lines' => 'No image'])->assertSessionHasErrors('image');
 
         $ids = Banner::ordered()->pluck('id')->all();
         array_unshift($ids, array_pop($ids));
         $this->postJson(route('admin.banners.reorder'), ['ids' => $ids])->assertOk();
-        $this->get('/')->assertSeeInOrder(['Twenty-seven', 'Your identity']);
+        $this->get('/')->assertSeeInOrder(['Twenty-seven', $defaults[0]['title_lines'][0]]);
 
         $this->put(route('admin.banners.update', $banner), ['title_lines' => "Season\nTwenty-seven", 'is_active' => 0]);
-        $this->get('/')->assertDontSee('Twenty-seven')->assertSee('01 / 03');
+        $this->get('/')->assertDontSee('Twenty-seven')->assertDontSee($banner->image_url)
+            ->assertSee(sprintf('01 / %02d', count($defaults)));
 
         $this->delete(route('admin.banners.destroy', $banner))->assertRedirect();
         $this->assertModelMissing($banner);
+
+        $first = Banner::ordered()->firstOrFail();
+        Banner::whereKeyNot($first->id)->update(['is_active' => false]);
+        $this->get('/')->assertSee($first->image_url)->assertDontSee('id="hero-tabs"', false);
+        $first->update(['is_active' => false]);
+        $this->get('/')->assertDontSee('id="stage"', false)->assertDontSee($first->image_url);
     }
 
     public function test_homepage_sections_are_editable_and_live(): void

@@ -13,8 +13,8 @@
       <h1 class="disp">{{ $title }}</h1>
       @if (!empty($intro))<p>{{ $intro }}</p>@endif
     </div>
+    @if (!empty($image))
+      <div class="phead-img"><img src="{{ $image }}" alt="{{ $imageAlt ?? $title }}" decoding="async"></div>
+    @endif
   </div>
-  @if (!empty($image))
-    <div class="phead-img"><img src="{{ $image }}" alt="{{ $imageAlt ?? $title }}" decoding="async"></div>
-  @endif
 </div>

@@ -93,9 +93,9 @@ class ProductRangeSeeder extends Seeder
             ])->all();
 
             $product = Product::where('slug', $slug)->lockForUpdate()->firstOrNew(['slug' => $slug]);
+            $product->category_id ??= $categories[$categorySlug] ?? throw new RuntimeException("Missing category: {$categorySlug}. Run CatalogueSeeder first.");
             $product->fill([
                 'name' => $name,
-                'category_id' => $categories[$categorySlug] ?? throw new RuntimeException("Missing category: {$categorySlug}. Run CatalogueSeeder first."),
                 'sport_category_id' => $sportSlug === null ? null : ($sports[$sportSlug] ?? throw new RuntimeException("Missing sport: {$sportSlug}. Run SportCategorySeeder first.")),
                 'short_description' => $summary,
                 'description' => "Custom {$name} designed around your club and built to order.\n\n- Your colours & crest\n- Names & numbers\n- Minimum order 10 pieces",

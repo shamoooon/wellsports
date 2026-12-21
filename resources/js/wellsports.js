@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tabs[current].classList.add('act');
                 tabs[current].setAttribute('aria-selected', 'true');
             }
-            counter.textContent = `0${current + 1} / 0${slides.length}`;
+            counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
 
             clearTimeout(timer);
             timer = setTimeout(() => go((current + 1) % slides.length), 6000);

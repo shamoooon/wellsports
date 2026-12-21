@@ -39,10 +39,17 @@ class Banner extends Model
             'title_lines' => array_values(array_filter(array_map('trim', preg_split('/\r?\n|\|/', (string) $this->title_lines)))),
             'title_accent' => $this->title_accent,
             'subtitle' => $this->subtitle,
-            'primary_cta' => $this->primary_label ? ['label' => $this->primary_label, 'href' => $this->primary_href ?: '#enquiry'] : null,
-            'secondary_cta' => $this->secondary_label ? ['label' => $this->secondary_label, 'href' => $this->secondary_href ?: '#'] : null,
+            'primary_cta' => $this->primary_label ? ['label' => $this->primary_label, 'href' => $this->buttonHref($this->primary_href, '#enquiry')] : null,
+            'secondary_cta' => $this->secondary_label ? ['label' => $this->secondary_label, 'href' => $this->buttonHref($this->secondary_href, '#')] : null,
             'image' => $this->image_path,
             'image_alt' => $this->image_alt,
         ];
+    }
+
+    private function buttonHref(?string $href, string $fallback): string
+    {
+        $href = trim((string) $href);
+
+        return preg_match('~^(?:[/\#]|https?://|mailto:|tel:)~i', $href) ? $href : $fallback;
     }
 }

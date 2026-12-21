@@ -4,9 +4,41 @@ namespace Tests\Feature\Admin;
 
 use App\Models\Category;
 use App\Models\Product;
+use Database\Seeders\CatalogueSeeder;
+use Database\Seeders\CategoryCoverSeeder;
+use Database\Seeders\ProductRangeSeeder;
+use Database\Seeders\SportCategorySeeder;
 
 class SubcategoryTest extends AdminTestCase
 {
+    public function test_sports_wear_covers_and_product_links_are_repaired_without_overwriting_admin_choices(): void
+    {
+        $this->actingAsAdmin();
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+        $parent = $this->category('Sports Wear', ['show_on_home' => true]);
+        $soccer = $this->category('Soccer Uniform', ['parent_id' => $parent->id]);
+        $training = $this->category('Training Tshirts', ['parent_id' => $parent->id]);
+        $oversize = $this->category('Oversize Tshirt', ['parent_id' => $parent->id, 'image_path' => 'categories/uploaded-oversize.jpg']);
+        $rugby = $this->category('Rugby Uniform', ['parent_id' => $parent->id]);
+        $custom = $this->category('Club Matchwear');
+        Product::where('slug', 'rugby-uniform')->update(['category_id' => $custom->id]);
+
+        $this->seed([CategoryCoverSeeder::class, ProductRangeSeeder::class, CategoryCoverSeeder::class]);
+
+        $this->assertSame('images/categories/sports-wear.webp', $parent->fresh()->image_path);
+        $this->assertSame('images/categories/soccer-uniform.webp', $soccer->fresh()->image_path);
+        $this->assertSame('images/categories/training-t-shirts.webp', $training->fresh()->image_path);
+        $this->assertSame('images/categories/rugby-uniform.webp', $rugby->fresh()->image_path);
+        $this->assertSame('categories/uploaded-oversize.jpg', $oversize->fresh()->image_path);
+        $this->assertDatabaseHas('products', ['slug' => 'training-t-shirts', 'category_id' => $training->id]);
+        $this->assertDatabaseHas('products', ['slug' => 'oversize-t-shirt', 'category_id' => $oversize->id]);
+        $this->assertDatabaseHas('products', ['slug' => 'rugby-uniform', 'category_id' => $custom->id]);
+
+        $this->get(route('admin.categories.index'))->assertOk()->assertSee($soccer->fresh()->image_url)->assertSee('3 live');
+        $this->get($parent->url)->assertOk()->assertSee($parent->fresh()->image_url)->assertSee('Soccer Uniform');
+        $this->get($soccer->url)->assertOk()->assertSee(route('products.show', 'soccer-uniform'));
+    }
+
     public function test_subcategory_is_created_listed_and_browsable(): void
     {
         $this->actingAsAdmin();
@@ -97,7 +129,7 @@ class SubcategoryTest extends AdminTestCase
 
     private function category(string $name, array $attributes = []): Category
     {
-        return Category::create($attributes + ['name' => $name, 'slug' => strtolower($name), 'is_active' => true]);
+        return Category::create($attributes + ['name' => $name, 'slug' => str($name)->slug()->toString(), 'is_active' => true]);
     }
 
     private function product(string $name, Category $category): Product
