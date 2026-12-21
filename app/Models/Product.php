@@ -108,6 +108,21 @@ class Product extends Model
         return config('wellsports.catalogue.currency', '£').number_format((float) $this->price, 2);
     }
 
+    /**
+     * Unit rate for a quantity from the admin's quantity ranges, falling back to the base price.
+     */
+    public function unitPriceFor(int $quantity): ?float
+    {
+        foreach ($this->price_tiers ?? [] as $i => $tier) {
+            $max = $tier['max_qty'] ?? (isset($this->price_tiers[$i + 1]) ? $this->price_tiers[$i + 1]['min_qty'] - 1 : null);
+            if ($quantity >= $tier['min_qty'] && ($max === null || $quantity <= $max)) {
+                return (float) $tier['price'];
+            }
+        }
+
+        return $this->price !== null ? (float) $this->price : null;
+    }
+
     public function publicPath(?string $slug): string
     {
         return '/products/'.$slug;

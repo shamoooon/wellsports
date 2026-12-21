@@ -96,25 +96,30 @@
             </div>
           </div>
 
-          <div class="section-title mt-3">Volume price tiers</div>
+          <div class="section-title mt-3">Quantity rates</div>
+          <div class="help mb-2">Set a unit rate per quantity range, e.g. 10–50 at 10.00, 51–100 at 9.00. Leave “To qty” empty to run up to the next range (or “and above” on the last one).</div>
           <div class="repeater" data-repeater data-max="12">
             <div data-repeater-list>
               @foreach ($tiers as $i => $tier)
-                <div class="r-row inline" data-row style="--cols:2">
+                <div class="r-row inline" data-row style="--cols:3">
                   <div class="input-group"><span class="addon">From qty</span><input class="input" type="number" min="1" name="price_tiers[{{ $i }}][min_qty]" value="{{ $tier['min_qty'] ?? '' }}"></div>
+                  <div class="input-group"><span class="addon">To qty</span><input class="input" type="number" min="1" name="price_tiers[{{ $i }}][max_qty]" value="{{ $tier['max_qty'] ?? '' }}" placeholder="and above"></div>
                   <div class="input-group"><span class="addon">{{ config('wellsports.catalogue.currency') }}</span><input class="input" type="number" step="0.01" min="0" name="price_tiers[{{ $i }}][price]" value="{{ $tier['price'] ?? '' }}" placeholder="unit price"></div>
-                  <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove tier"><x-admin.icon name="x" size="sm" /></button>
+                  <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove rate"><x-admin.icon name="x" size="sm" /></button>
                 </div>
               @endforeach
             </div>
             <template>
-              <div class="r-row inline" data-row style="--cols:2">
+              <div class="r-row inline" data-row style="--cols:3">
                 <div class="input-group"><span class="addon">From qty</span><input class="input" type="number" min="1" name="price_tiers[__INDEX__][min_qty]"></div>
+                  <div class="input-group"><span class="addon">To qty</span><input class="input" type="number" min="1" name="price_tiers[__INDEX__][max_qty]" placeholder="and above"></div>
                 <div class="input-group"><span class="addon">{{ config('wellsports.catalogue.currency') }}</span><input class="input" type="number" step="0.01" min="0" name="price_tiers[__INDEX__][price]" placeholder="unit price"></div>
-                <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove tier"><x-admin.icon name="x" size="sm" /></button>
+                <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove rate"><x-admin.icon name="x" size="sm" /></button>
               </div>
             </template>
-            <button class="btn btn-secondary btn-sm r-add" type="button" data-repeater-add><x-admin.icon name="plus" size="sm" /> Add tier</button>
+            <button class="btn btn-secondary btn-sm r-add" type="button" data-repeater-add><x-admin.icon name="plus" size="sm" /> Add rate</button>
+            @php($tierErrors = collect($errors->get('price_tiers'))->merge(collect($errors->get('price_tiers.*'))->flatten())->unique())
+            @foreach ($tierErrors as $message)<div class="error">{{ $message }}</div>@endforeach
           </div>
         </div>
       </div>
@@ -126,7 +131,7 @@
           <div class="repeater" data-repeater data-max="40">
             <div data-repeater-list>
               @foreach ($specs as $i => $spec)
-                <div class="r-row inline" data-row style="--cols:2">
+                <div class="r-row inline" data-row style="--cols:3">
                   <input class="input" name="specifications[{{ $i }}][label]" value="{{ $spec['label'] ?? '' }}" placeholder="Label, e.g. Fabric" aria-label="Specification label">
                   <input class="input" name="specifications[{{ $i }}][value]" value="{{ $spec['value'] ?? '' }}" placeholder="Value, e.g. 140gsm polyester" aria-label="Specification value">
                   <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove"><x-admin.icon name="x" size="sm" /></button>
@@ -134,7 +139,7 @@
               @endforeach
             </div>
             <template>
-              <div class="r-row inline" data-row style="--cols:2">
+              <div class="r-row inline" data-row style="--cols:3">
                 <input class="input" name="specifications[__INDEX__][label]" placeholder="Label, e.g. Fabric" aria-label="Specification label">
                 <input class="input" name="specifications[__INDEX__][value]" placeholder="Value, e.g. 140gsm polyester" aria-label="Specification value">
                 <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove"><x-admin.icon name="x" size="sm" /></button>
@@ -150,7 +155,7 @@
           <div class="repeater" data-repeater data-max="20">
             <div data-repeater-list>
               @foreach ($options as $i => $option)
-                <div class="r-row inline" data-row style="--cols:2">
+                <div class="r-row inline" data-row style="--cols:3">
                   <input class="input" name="options[{{ $i }}][name]" value="{{ $option['name'] ?? '' }}" placeholder="Attribute, e.g. Sizes" aria-label="Attribute name">
                   <input class="input" name="options[{{ $i }}][values]" value="{{ $option['values'] ?? '' }}" placeholder="XS, S, M, L, XL" aria-label="Attribute values">
                   <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove"><x-admin.icon name="x" size="sm" /></button>
@@ -158,7 +163,7 @@
               @endforeach
             </div>
             <template>
-              <div class="r-row inline" data-row style="--cols:2">
+              <div class="r-row inline" data-row style="--cols:3">
                 <input class="input" name="options[__INDEX__][name]" placeholder="Attribute, e.g. Sizes" aria-label="Attribute name">
                 <input class="input" name="options[__INDEX__][values]" placeholder="XS, S, M, L, XL" aria-label="Attribute values">
                 <button class="btn btn-ghost btn-icon btn-sm" type="button" data-repeater-remove aria-label="Remove"><x-admin.icon name="x" size="sm" /></button>

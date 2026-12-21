@@ -192,20 +192,38 @@ class ProductController extends Controller
             'options.*.name' => ['nullable', 'string', 'max:80'],
             'options.*.values' => ['nullable', 'string', 'max:500'],
             'price_tiers' => ['nullable', 'array'],
-            'price_tiers.*.min_qty' => ['nullable', 'integer', 'min:1'],
-            'price_tiers.*.price' => ['nullable', 'numeric', 'min:0'],
+            'price_tiers.*.min_qty' => ['nullable', 'required_with:price_tiers.*.max_qty,price_tiers.*.price', 'integer', 'min:1', 'max:10000000'],
+            'price_tiers.*.max_qty' => ['nullable', 'integer', 'min:1', 'max:10000000', 'gte:price_tiers.*.min_qty'],
+            'price_tiers.*.price' => ['nullable', 'required_with:price_tiers.*.min_qty', 'numeric', 'min:0', 'max:9999999'],
             'images' => ['nullable', 'array', 'max:20'],
             'images.*' => Media::imageRules(),
             ...$this->seoRules(true),
         ], [
             'images.*.image' => 'Each gallery file must be an image.',
             'images.*.max' => 'Each image must be 5 MB or smaller.',
+            'price_tiers.*.min_qty.required_with' => 'Each rate needs a “From qty”.',
+            'price_tiers.*.price.required_with' => 'Each quantity range needs a rate.',
+            'price_tiers.*.max_qty.gte' => '“To qty” must be greater than or equal to “From qty”.',
         ]);
 
-        $tiers = collect($this->rows($request, 'price_tiers', ['min_qty', 'price']))
+        $tiers = collect($this->rows($request, 'price_tiers', ['min_qty', 'max_qty', 'price']))
             ->filter(fn ($t) => $t['min_qty'] !== '' && $t['price'] !== '')
-            ->map(fn ($t) => ['min_qty' => (int) $t['min_qty'], 'price' => (float) $t['price']])
+            ->map(fn ($t) => [
+                'min_qty' => (int) $t['min_qty'],
+                'max_qty' => $t['max_qty'] !== '' ? (int) $t['max_qty'] : null,
+                'price' => (float) $t['price'],
+            ])
             ->sortBy('min_qty')->values()->all();
+
+        // Ranges must not overlap. A blank "To qty" runs up to the next range, or "and above" on the last one.
+        foreach ($tiers as $i => $tier) {
+            $next = $tiers[$i + 1] ?? null;
+            if ($next && ($tier['min_qty'] === $next['min_qty'] || ($tier['max_qty'] !== null && $tier['max_qty'] >= $next['min_qty']))) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'price_tiers' => "Quantity range starting at {$tier['min_qty']} overlaps the range starting at {$next['min_qty']}.",
+                ]);
+            }
+        }
 
         $status = $request->input('status');
         $publishedAt = $request->input('published_at');

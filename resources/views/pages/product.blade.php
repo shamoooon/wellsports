@@ -77,9 +77,9 @@
             <thead><tr><th>Quantity</th><th>Unit price</th></tr></thead>
             <tbody>
               @foreach ($product->price_tiers as $i => $tier)
-                @php($nextMin = $product->price_tiers[$i + 1]['min_qty'] ?? null)
+                @php($maxQty = $tier['max_qty'] ?? (isset($product->price_tiers[$i + 1]) ? $product->price_tiers[$i + 1]['min_qty'] - 1 : null))
                 <tr>
-                  <td>{{ $tier['min_qty'] }}{{ $nextMin ? '–'.($nextMin - 1) : '+' }}</td>
+                  <td>{{ $tier['min_qty'] }}{{ $maxQty ? '–'.$maxQty : '+' }}</td>
                   <td>{{ config('wellsports.catalogue.currency') }}{{ number_format($tier['price'], 2) }}</td>
                 </tr>
               @endforeach

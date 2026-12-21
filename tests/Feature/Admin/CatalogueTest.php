@@ -37,6 +37,45 @@ class CatalogueTest extends AdminTestCase
             ->assertSee('Custom Rashguards')->assertSee('Compression fit')->assertSee('application/ld+json', false);
     }
 
+    public function test_admin_sets_quantity_range_rates(): void
+    {
+        $this->actingAsAdmin();
+
+        $base = ['name' => 'Rate Jersey', 'status' => 'published', 'price' => '12'];
+
+        $this->post(route('admin.products.store'), $base + ['price_tiers' => [
+            ['min_qty' => 51, 'max_qty' => '', 'price' => '8'],
+            ['min_qty' => 10, 'max_qty' => 20, 'price' => '10'],
+            ['min_qty' => 21, 'max_qty' => 50, 'price' => '9'],
+        ]])->assertSessionHasNoErrors();
+
+        $product = Product::where('name', 'Rate Jersey')->firstOrFail();
+        $this->assertEquals([
+            ['min_qty' => 10, 'max_qty' => 20, 'price' => 10],
+            ['min_qty' => 21, 'max_qty' => 50, 'price' => 9],
+            ['min_qty' => 51, 'max_qty' => null, 'price' => 8],
+        ], $product->price_tiers);
+        $this->assertSame(10.0, $product->unitPriceFor(10));
+        $this->assertSame(9.0, $product->unitPriceFor(30));
+        $this->assertSame(8.0, $product->unitPriceFor(500));
+        $this->assertSame(12.0, $product->unitPriceFor(5));
+
+        $this->get(route('products.show', $product))->assertSee('10–20')->assertSee('21–50')->assertSee('51+');
+
+        $this->put(route('admin.products.update', $product), $base + ['price_tiers' => [
+            ['min_qty' => 10, 'max_qty' => 50, 'price' => '10'],
+            ['min_qty' => 30, 'max_qty' => '', 'price' => '9'],
+        ]])->assertSessionHasErrors('price_tiers');
+
+        $this->put(route('admin.products.update', $product), $base + ['price_tiers' => [
+            ['min_qty' => 50, 'max_qty' => 10, 'price' => '10'],
+        ]])->assertSessionHasErrors('price_tiers.0.max_qty');
+
+        $this->put(route('admin.products.update', $product), $base + ['price_tiers' => [
+            ['min_qty' => 10, 'max_qty' => 20, 'price' => ''],
+        ]])->assertSessionHasErrors('price_tiers.0.price');
+    }
+
     public function test_admin_creates_product_with_images_and_it_appears_on_frontend(): void
     {
         $this->actingAsAdmin();
@@ -67,7 +106,7 @@ class CatalogueTest extends AdminTestCase
         $product = Product::where('sku', 'WS-HD-01')->firstOrFail();
         $response->assertRedirect(route('admin.products.edit', $product));
         $this->assertSame('club-travel-hoodie', $product->slug);
-        $this->assertSame([['min_qty' => 15, 'price' => 24.5], ['min_qty' => 50, 'price' => 21]], $product->price_tiers);
+        $this->assertSame([['min_qty' => 15, 'max_qty' => null, 'price' => 24.5], ['min_qty' => 50, 'max_qty' => null, 'price' => 21]], $product->price_tiers);
         $this->assertCount(1, $product->specifications);
         $this->assertCount(2, $product->images);
         $this->assertTrue($product->images->first()->is_primary);
