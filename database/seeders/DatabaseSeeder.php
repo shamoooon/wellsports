@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             SportCategorySeeder::class,
             CatalogueSeeder::class,
             ProductRangeSeeder::class,
+            CategoryCoverSeeder::class,
             BannerSeeder::class,
             KitBuilderSeeder::class,
         ]);

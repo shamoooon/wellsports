@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\Enquiry;
 use App\Models\Product;
 use App\Models\SportCategory;
 use Database\Seeders\CatalogueSeeder;
+use Database\Seeders\CategoryCoverSeeder;
 use Database\Seeders\ProductRangeSeeder;
 use Database\Seeders\SportCategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -243,6 +245,36 @@ class WellSportsPageTest extends TestCase
         $this->assertSame($cover->id, $product->primaryImage()->firstOrFail()->id);
         $this->assertSame($bundledIds, $product->images()->whereKeyNot($cover->id)->pluck('id')->sort()->values()->all());
         $this->assertSame(1, $product->images()->where('is_primary', true)->count());
+    }
+
+    public function test_category_covers_replace_bundled_defaults_and_preserve_admin_uploads(): void
+    {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+        $customCover = 'categories/custom-teamwear.jpg';
+        Category::where('slug', 'rashguards')->update([
+            'image_path' => $customCover,
+            'image_alt' => 'Uploaded rashguard cover',
+        ]);
+
+        $this->seed(CategoryCoverSeeder::class);
+        $this->seed(CategoryCoverSeeder::class);
+
+        $this->assertDatabaseHas('categories', [
+            'slug' => 'rashguards',
+            'image_path' => $customCover,
+            'image_alt' => 'Uploaded rashguard cover',
+        ]);
+
+        $home = $this->get(route('home'))->assertOk();
+        $categories = Category::where('slug', '!=', 'rashguards')->get();
+        $this->assertCount(10, $categories);
+
+        foreach ($categories as $category) {
+            $this->assertSame("images/categories/{$category->slug}.webp", $category->image_path);
+            $this->assertFileExists(public_path($category->image_path));
+            $home->assertSee($category->image_url);
+            $this->get($category->url)->assertOk()->assertSee($category->image_url)->assertSee($category->image_alt);
+        }
     }
 
     public function test_our_story_pages_render_properly(): void
