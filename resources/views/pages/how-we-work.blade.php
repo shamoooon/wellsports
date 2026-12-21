@@ -20,8 +20,8 @@
   --border-light: rgba(17, 21, 28, 0.12);
   --radius: 6px;
   --container: 1200px;
-  --font-display: 'Barlow Condensed', sans-serif;
-  --font-body: 'Barlow', sans-serif;
+  --font-display: var(--display);
+  --font-body: var(--body);
   font-family: var(--font-body);
   background-color: var(--bg-dark);
   color: var(--text-light);

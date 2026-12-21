@@ -11,7 +11,7 @@
   --kb-tile:#eceef8;
   --kb-bg:#fff;
   --kb-radius:14px;
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-family:var(--body);
   color:var(--kb-ink);
   background:var(--kb-bg);
   padding:10px 0 40px;
@@ -84,12 +84,12 @@
 .kb-panel{padding-bottom:20px}
 .kb-step{animation:kb-in .25s ease}
 @keyframes kb-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.kb-title{font-size:26px;font-weight:800;letter-spacing:-.01em;text-align:center;margin:38px 0 8px;color:var(--kb-ink);font-family:inherit;text-transform:none;font-style:normal}
+.kb-title{font-size:26px;font-weight:700;letter-spacing:-.01em;text-align:center;margin:38px 0 8px;color:var(--kb-ink);font-family:var(--display);text-transform:none;font-style:normal}
 .kb-intro{text-align:center;color:var(--kb-ink-2);max-width:620px;margin:0 auto 6px}
 .kb-group{margin-top:28px}
-.kb-group-title{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;font-family:inherit;font-style:normal}
+.kb-group-title{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;font-family:var(--display);font-style:normal}
 .kb-group-desc{color:var(--kb-ink-2);font-size:14px;margin:0 0 14px}
-.kb-sub{font-size:16px;font-weight:700;margin:0 0 14px;font-family:inherit;font-style:normal;text-transform:none}
+.kb-sub{font-size:16px;font-weight:700;margin:0 0 14px;font-family:var(--display);font-style:normal;text-transform:none}
 .kb-empty{text-align:center;color:var(--kb-mute);padding:30px 0}
 
 /* Card grids */
