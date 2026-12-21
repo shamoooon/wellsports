@@ -11,13 +11,17 @@
       <a class="item {{ request()->routeIs('home') ? 'on' : '' }}" href="{{ route('home') }}">
         <div class="t">Overview</div>
       </a>
-      <div class="item {{ request()->routeIs('collection') ? 'on' : '' }}">
-        <a class="t" href="{{ route('collection') }}">Collection <i></i></a>
-        <div class="drop">
-          @foreach (config('wellsports.nav.products') as $link)
-            <a href="{{ site_link($link['href']) }}">{{ $link['label'] }}</a>
-          @endforeach
-        </div>
+      <div class="item collection-menu {{ request()->routeIs('collection', 'sports.show', 'products.*', 'categories.show') ? 'on' : '' }}">
+        <a class="t" href="{{ route('collection') }}">Collection</a>
+        <details class="collection-options" data-nav-disclosure>
+          <summary aria-label="Browse Collection by sport"><i aria-hidden="true"></i></summary>
+          <div class="drop">
+            @foreach ($navSports as $sport)
+              <a href="{{ route('sports.show', $sport) }}" @if (request()->routeIs('sports.show') && request()->route('sport')->is($sport)) aria-current="page" @endif>{{ $sport->name }}</a>
+            @endforeach
+            <a href="{{ route('products.index') }}#catalogue-categories">All categories</a>
+          </div>
+        </details>
       </div>
       <div class="item {{ request()->routeIs('how-we-work', 'inside-well-sports') ? 'on' : '' }}">
         <a class="t" href="{{ route('how-we-work') }}">Our Story <i></i></a>
@@ -35,7 +39,7 @@
           @endforeach
         </div>
       </div>
-      <details class="who" data-sector-menu>
+      <details class="who" data-nav-disclosure>
         <summary class="t">Who we serve <i></i></summary>
         <div class="drop">
           @foreach (config('wellsports.nav.who_we_serve') as $link)

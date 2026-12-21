@@ -129,15 +129,6 @@ return [
             ['label' => 'Team shops', 'href' => '#sector-team-shops'],
             ['label' => 'Events & groups', 'href' => '#sector-events-groups'],
         ],
-        'products' => [
-            ['label' => 'Soccer', 'href' => '#sports'],
-            ['label' => 'Basketball', 'href' => '#sports'],
-            ['label' => 'Cricket', 'href' => '#sports'],
-            ['label' => 'Rugby', 'href' => '#sports'],
-            ['label' => 'Netball', 'href' => '#sports'],
-            ['label' => 'Cheerleading', 'href' => '#sports'],
-            ['label' => 'All categories', 'href' => '#cats'],
-        ],
         'about' => [
             ['label' => 'How we work', 'href' => '/how-we-work'],
             ['label' => 'Inside Well Sports', 'href' => '/inside-well-sports'],

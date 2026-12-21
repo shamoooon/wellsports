@@ -322,4 +322,25 @@ class WellSportsPageTest extends TestCase
             $collection->assertSee('href="'.route('home').'#'.$anchor.'"', false);
         }
     }
+
+    public function test_collection_navigation_opens_each_sports_products_and_the_category_index(): void
+    {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+        $collection = $this->get(route('collection'))->assertOk();
+        $collection->assertSee('aria-label="Browse Collection by sport"', false)
+            ->assertSee('href="'.route('products.index').'#catalogue-categories"', false);
+
+        foreach (['soccer', 'basketball', 'cricket', 'rugby', 'netball', 'cheerleading'] as $slug) {
+            $url = route('sports.show', $slug);
+            $collection->assertSee('href="'.$url.'"', false);
+            $this->get($url)->assertOk()->assertSee(route('products.show', $slug.'-uniform'));
+        }
+
+        $this->get(route('products.index'))->assertOk()
+            ->assertSee('id="catalogue-categories"', false)
+            ->assertSee(route('categories.show', 'team-uniforms'));
+
+        SportCategory::where('slug', 'cricket')->update(['is_active' => false]);
+        $this->get(route('collection'))->assertOk()->assertDontSee(route('sports.show', 'cricket'));
+    }
 }

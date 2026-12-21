@@ -1,32 +1,39 @@
 document.addEventListener('DOMContentLoaded', () => {
     const navigation = document.getElementById('site-navigation');
     const menuToggle = document.querySelector('[aria-controls="site-navigation"]');
-    const sectorMenu = document.querySelector('[data-sector-menu]');
 
     if (navigation && menuToggle) {
+        const disclosures = [...navigation.querySelectorAll('[data-nav-disclosure]')];
         const setMenuOpen = (open) => {
             navigation.classList.toggle('is-open', open);
             menuToggle.setAttribute('aria-expanded', String(open));
+            if (!open) disclosures.forEach((disclosure) => { disclosure.open = false; });
         };
 
+        disclosures.forEach((disclosure) => {
+            disclosure.addEventListener('toggle', () => {
+                if (disclosure.open) {
+                    disclosures.filter((other) => other !== disclosure).forEach((other) => { other.open = false; });
+                }
+            });
+        });
         menuToggle.addEventListener('click', () => setMenuOpen(!navigation.classList.contains('is-open')));
         navigation.addEventListener('click', (event) => {
             if (event.target.closest('a')) {
                 setMenuOpen(false);
-                if (sectorMenu) sectorMenu.open = false;
             }
         });
         document.addEventListener('click', (event) => {
             if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) {
                 setMenuOpen(false);
-                if (sectorMenu) sectorMenu.open = false;
             }
         });
         document.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape') return;
-            if (sectorMenu?.open) {
-                sectorMenu.open = false;
-                sectorMenu.querySelector('summary')?.focus();
+            const current = disclosures.find((disclosure) => disclosure.open);
+            if (current) {
+                current.open = false;
+                current.querySelector('summary')?.focus();
             } else if (navigation.classList.contains('is-open')) {
                 setMenuOpen(false);
                 menuToggle.focus();

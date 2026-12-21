@@ -38,7 +38,7 @@
 
         <details class="cat-filters" open>
           <summary>Filter by category or sport</summary>
-          <h4>Categories</h4>
+          <h4 id="catalogue-categories">Categories</h4>
           <ul class="side-list">
             <li><a class="{{ ! $activeCategory ? 'on' : '' }}" href="{{ route('products.index') }}">All products</a></li>
             @foreach ($categories as $category)
