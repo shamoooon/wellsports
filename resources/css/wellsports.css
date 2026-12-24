@@ -66,7 +66,6 @@ nav.main > .item{position:relative;padding:8px 18px 8px 0;margin-right:14px;curs
 .collection-options summary{cursor:pointer;list-style:none;min-width:34px;min-height:32px;display:grid;place-items:center}
 .collection-options summary::-webkit-details-marker{display:none}
 .collection-options summary i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
-.collection-options[open] .drop{opacity:1;visibility:visible;transform:none}
 .collection-options [aria-current="page"]{font-weight:700;color:var(--red)}
 .drop a{display:block;padding:9px 22px;font-size:14px;color:var(--ink-2);transition:.2s}
 .drop a:hover{color:var(--red);padding-left:28px}
@@ -702,3 +701,52 @@ form.hdr-search-form{display:flex;gap:0;max-width:760px;margin:0 auto}
   .item .t,.who .t{font-size:16px}
 }
 @media (max-width:480px){.topbar .wrap{padding:0 16px;gap:10px;white-space:nowrap}.topbar{font-size:11px;letter-spacing:.06em}.topbar a{font-size:13px;letter-spacing:.02em}}
+
+/* collection mega menu */
+.collection-menu::after{content:none}
+.collection-menu > .t{position:relative}
+.collection-menu > .t::after{content:"";position:absolute;left:50%;right:50%;bottom:-14px;height:2px;background:var(--red);transition:.35s}
+.collection-menu:hover > .t::after,.collection-menu.on > .t::after{left:0;right:0}
+.mega{cursor:default}
+.mega a{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:15px;line-height:1.3}
+.mega-list a span{flex:1}
+.mega-list i{width:7px;height:7px;flex-shrink:0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);opacity:.55}
+.mega .mi{width:22px;height:22px;flex-shrink:0;fill:none;stroke:var(--red);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mega-l1 > li > a{font-weight:500}
+.mega-head{padding:16px 14px 6px;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mega .mega-all a{color:var(--red);font-weight:600;font-size:14px}
+.mega-card{background:var(--soft);border:1px solid var(--line);padding:20px;align-self:start}
+.mega .mega-kit{padding:13px 16px;background:var(--red);color:#fff;font-weight:600;transition:.2s}
+.mega .mega-kit::before{content:"";border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.mega .mega-kit:hover{background:var(--red-d)}
+.mega-why{display:block;margin:18px 0 10px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.mega-card li{display:flex;gap:10px;padding:5px 0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.mega-card li svg{width:14px;height:14px;margin-top:3px;flex-shrink:0;fill:none;stroke:var(--red);stroke-width:2.4}
+.mega .mega-cat{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--red);font-weight:600}
+@media (min-width:1101px){
+  nav.main > .collection-menu{position:static}
+  .mega{position:absolute;top:100%;left:0;right:0;background:#fff;border-top:1px solid var(--line);border-bottom:2px solid var(--red);box-shadow:0 24px 40px rgba(0,0,0,.12)}
+  .mega-in{max-width:var(--wrap);margin:0 auto;padding:26px 32px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px}
+  .mega-nav{position:relative;height:min(450px,calc(100dvh - 190px))}
+  /* lists scroll on their own; panels are placed against .mega-nav / the parent panel, so they are not clipped */
+  .mega-list{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:16px;border-right:1px solid var(--line)}
+  .mega-l1{width:32%}
+  .mega-l1 .mega-panel{position:absolute;inset:0 0 0 32%;padding-left:20px;display:none}
+  .mega-panel > .mega-list{width:50%}
+  .mega-panel .mega-panel{inset:0 0 0 calc(50% + 10px)}
+  .mega-panel .mega-panel > .mega-list{width:100%}
+  .mega li.on > .mega-panel{display:block}
+  .mega-list a{padding:10px 14px;border-left:3px solid transparent;transition:background .15s}
+  .mega-list li.has.on > a,.mega-list a:hover,.mega-list a:focus-visible{background:#fbf1f1;border-left-color:var(--red);color:var(--red)}
+}
+@media (max-width:1100px){
+  .mega{padding-top:6px}
+  .mega-panel{display:none;padding-left:18px;margin-left:10px;border-left:1px solid var(--line)}
+  .mega li.open > .mega-panel{display:block}
+  .mega li.open > a{color:var(--red)}
+  .mega-list i{transform:rotate(45deg);margin-right:4px}
+  .mega li.open > a i{transform:rotate(-135deg)}
+  .mega-list a{padding:10px 4px}
+  .mega-head{padding-left:4px}
+  .mega-card{margin:14px 0 6px}
+}

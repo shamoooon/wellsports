@@ -43,14 +43,16 @@ class AppServiceProvider extends ServiceProvider
         // Shared navigation data for the public layout (header & footer).
         View::composer('layouts.app', function ($view) {
             try {
+                $sports = \App\Models\SportCategory::ordered()->get(['id', 'name', 'slug', 'href', 'is_active']);
                 $nav = [
-                    'navSports' => \App\Models\SportCategory::ordered()->get(['id', 'name', 'slug', 'href', 'is_active']),
+                    'navSports' => $sports,
+                    'navMenu' => \App\Support\CollectionMenu::build($sports),
                     'navHasBlog' => \App\Models\Post::published()->exists(),
                     'navHasFaq' => \App\Models\Faq::active()->exists(),
                 ];
             } catch (\Illuminate\Database\QueryException) {
                 // Database not migrated yet: fall back to the config navigation.
-                $nav = ['navSports' => collect(), 'navHasBlog' => false, 'navHasFaq' => false];
+                $nav = ['navSports' => collect(), 'navMenu' => ['sports' => [], 'categories' => [], 'min_order' => null], 'navHasBlog' => false, 'navHasFaq' => false];
             }
             $view->with($nav);
         });

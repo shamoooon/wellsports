@@ -61,7 +61,9 @@ class SubcategoryTest extends AdminTestCase
         $this->get('/')->assertSee('Plain Top')->assertSee(route('products.show', $product));
         $this->get(route('categories.show', $tops))->assertOk()->assertSee('Club Zip')->assertSee('Plain Top')
             ->assertSee(route('categories.show', $sub))->assertSee('Tops <span>2</span>', false);
-        $this->get(route('categories.show', $sub))->assertOk()->assertSee('Club Zip')->assertDontSee('Plain Top');
+        $body = $this->pageBody($this->get(route('categories.show', $sub))->assertOk());
+        $this->assertStringContainsString('Club Zip', $body);
+        $this->assertStringNotContainsString('Plain Top', $body);
         $this->get(route('products.index', ['category' => 'tops']))->assertOk()->assertSee('Club Zip');
         $this->get(route('products.show', $product))->assertOk()
             ->assertSeeInOrder([route('categories.show', $tops), route('categories.show', $sub)]);

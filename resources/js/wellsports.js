@@ -41,6 +41,65 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Collection mega menu: columns follow the pointer on desktop, accordion on small screens
+    const mega = document.querySelector('[data-mega]');
+    if (mega) {
+        const item = mega.closest('.collection-menu');
+        const disclosure = mega.closest('details');
+        const stacked = window.matchMedia('(max-width: 1100px)');
+        let openTimer;
+        let rowTimer;
+        let openedAt = 0;
+
+        const activate = (row) => {
+            [...row.parentElement.children].forEach((other) => other.classList.toggle('on', other === row));
+        };
+
+        // Open on hover like the other menus; the short delay lets the pointer cross the header.
+        item.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse' || stacked.matches) return;
+            clearTimeout(openTimer);
+            if (!disclosure.open) {
+                disclosure.open = true;
+                openedAt = Date.now();
+            }
+        });
+        item.addEventListener('pointerleave', (event) => {
+            if (event.pointerType !== 'mouse' || stacked.matches) return;
+            clearTimeout(rowTimer);
+            openTimer = setTimeout(() => { disclosure.open = false; }, 250);
+        });
+        disclosure.querySelector('summary').addEventListener('click', (event) => {
+            // Hovering has just opened it, so this click should not close it again.
+            if (disclosure.open && Date.now() - openedAt < 600) event.preventDefault();
+        });
+
+        mega.querySelectorAll('.mega-list > li:not(.mega-head)').forEach((row) => {
+            const link = row.querySelector(':scope > a');
+            link.addEventListener('pointerenter', (event) => {
+                if (event.pointerType !== 'mouse' || stacked.matches) return;
+                clearTimeout(rowTimer);
+                rowTimer = setTimeout(() => activate(row), 90);
+            });
+            link.addEventListener('focus', () => {
+                if (!stacked.matches && link.matches(':focus-visible')) activate(row);
+            });
+            if (!row.classList.contains('has')) return;
+            link.addEventListener('click', (event) => {
+                if (stacked.matches) {
+                    link.setAttribute('aria-expanded', String(row.classList.toggle('open')));
+                } else if (event.pointerType === 'touch' && !row.classList.contains('on')) {
+                    activate(row);
+                } else {
+                    return;
+                }
+                event.preventDefault();
+                event.stopPropagation();
+            });
+        });
+        mega.querySelector('.mega-nav').addEventListener('pointerleave', () => clearTimeout(rowTimer));
+    }
+
     // Header product search
     const headerSearch = document.querySelector('[data-header-search]');
     if (headerSearch) {

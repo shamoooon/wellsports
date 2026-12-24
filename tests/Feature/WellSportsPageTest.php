@@ -351,9 +351,9 @@ class WellSportsPageTest extends TestCase
             ->assertSee('data-header-search', false)
             ->assertSee('action="'.route('products.index').'"', false);
 
-        $this->get(route('products.index', ['q' => 'cricket']))->assertOk()
-            ->assertSee(route('products.show', 'cricket-uniform'))
-            ->assertDontSee(route('products.show', 'rugby-uniform'));
+        $body = $this->pageBody($this->get(route('products.index', ['q' => 'cricket']))->assertOk());
+        $this->assertStringContainsString(route('products.show', 'cricket-uniform'), $body);
+        $this->assertStringNotContainsString(route('products.show', 'rugby-uniform'), $body);
     }
 
     public function test_product_page_shows_quantity_tiers_and_neighbouring_products(): void
@@ -400,6 +400,26 @@ class WellSportsPageTest extends TestCase
         $this->assertSame('rugby-uniform', $products->first()->slug);
         foreach ($products as $product) {
             $response->assertSee('href="'.$product->url.'"', false)->assertSee($product->image_url);
+        }
+    }
+
+    public function test_collection_menu_nests_sports_categories_and_published_products(): void
+    {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+        Product::where('slug', 'rugby-uniform')->update(['status' => 'draft']);
+
+        $response = $this->get(route('faq'))->assertOk()->assertSee('data-mega', false)->assertSee(route('kit-builder'));
+        $menu = \App\Support\CollectionMenu::build(SportCategory::ordered()->get());
+
+        $soccer = collect($menu['sports'])->firstWhere('label', 'Soccer');
+        $football = collect($soccer['children'])->firstWhere('label', 'Football kit');
+        $this->assertSame(['Soccer Jersey', 'Football Shorts'], array_column($football['children'], 'label'));
+        $this->get($football['url'])->assertOk()->assertViewHas('products', fn ($products) => $products->total() === 2);
+
+        $this->assertSame([], collect($menu['sports'])->firstWhere('label', 'Rugby')['children']);
+        $this->assertStringNotContainsString('rugby-uniform', $response->getContent());
+        foreach ($menu['categories'] as $category) {
+            $this->assertNotEmpty($category['children']);
         }
     }
 }

@@ -243,7 +243,9 @@ class CatalogueTest extends AdminTestCase
 
         // Hide from the homepage only
         $this->put(route('admin.categories.update', $category), ['name' => 'Match Jerseys', 'slug' => 'match-jerseys', 'is_active' => 1, 'show_on_home' => 0]);
-        $this->get('/')->assertDontSee('Match Jerseys')->assertDontSee('Elite Jersey');
+        $body = $this->pageBody($this->get('/')->assertOk());
+        $this->assertStringNotContainsString('Match Jerseys', $body);
+        $this->assertStringNotContainsString('Elite Jersey', $body);
         $this->get(route('categories.show', $category))->assertOk();
 
         // Hide completely

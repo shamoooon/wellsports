@@ -15,12 +15,7 @@
         <a class="t" href="{{ route('collection') }}">Collection</a>
         <details class="collection-options" data-nav-disclosure>
           <summary aria-label="Browse Collection by sport"><i aria-hidden="true"></i></summary>
-          <div class="drop">
-            @foreach ($navSports as $sport)
-              <a href="{{ route('sports.show', $sport) }}" @if (request()->routeIs('sports.show') && request()->route('sport')->is($sport)) aria-current="page" @endif>{{ $sport->name }}</a>
-            @endforeach
-            <a href="{{ route('products.index') }}#catalogue-categories">All categories</a>
-          </div>
+          @include('partials.collection-menu')
         </details>
       </div>
       <div class="item {{ request()->routeIs('how-we-work', 'inside-well-sports') ? 'on' : '' }}">
