@@ -240,11 +240,13 @@ function initWizard(form, money) {
         $('[data-grad-a]', preview)?.setAttribute('stop-color', primary);
         $('[data-grad-b]', preview)?.setAttribute('stop-color', secondary);
         const pattern = ($('input[name="pattern"]:checked', form)?.value || '').toLowerCase().replace(/[^a-z]/g, '');
-        $$('[data-pattern]', preview).forEach((g) => { g.hidden = g.dataset.pattern !== pattern; });
+        $$('[data-pattern]', preview).forEach((g) => { g.toggleAttribute('hidden', g.dataset.pattern !== pattern); });
         const num = $('[data-preview-number]', preview);
         if (num) {
-            num.hidden = !$('[data-toggle-number]', form)?.checked;
+            num.toggleAttribute('hidden', !$('[data-toggle-number]', form)?.checked);
+            // Outlined in the main colour so it stays readable on stripes, hoops and halves.
             num.setAttribute('fill', accent === primary ? secondary : accent);
+            num.setAttribute('stroke', primary);
         }
     };
     colourFields.forEach((field) => {
@@ -400,6 +402,13 @@ function initWizard(form, money) {
         });
         back.disabled = current === 0;
         const last = current === keys.length - 1;
+        const progress = $('[data-kb-progress]', form);
+        if (progress) {
+            const step = document.createElement('b');
+            step.textContent = `Step ${current + 1} of ${keys.length}`;
+            const sport = current > 0 ? selectedSport()?.dataset.sportName : '';
+            progress.replaceChildren(step, sport ? ` · ${sport}` : '');
+        }
         nextLabel.textContent = last ? 'Submit request' : 'Continue';
         if (keys[current] === 'playing_kit') recalc();
         if (last) buildSummary();

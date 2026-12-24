@@ -14,6 +14,7 @@
   --body:'Barlow','Helvetica Neue',Arial,sans-serif;
   --wrap:1240px;
   --red-on-dark:#ff5a5f; /* readable red for text on black backgrounds */
+  --gutter:clamp(16px,3vw,32px);
   --topbar-height:34px;
   --header-height:118px; /* sticky red bar + header */
 }

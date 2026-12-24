@@ -170,8 +170,8 @@
           <polygon data-fill="sleeve" fill="#1f2a6b" points="160,32 186,62 164,84 148,70 148,46"/>
           <path data-fill="accent" fill="#ffffff" d="M70 20 C76 34 88 40 100 40 C112 40 124 34 130 20 L122 17 C116 28 108 32 100 32 C92 32 84 28 78 17 Z"/>
           <path d="M70 20 L40 32 L14 62 L36 84 L52 70 L52 180 L148 180 L148 70 L164 84 L186 62 L160 32 L130 20 C124 34 112 40 100 40 C88 40 76 34 70 20 Z" fill="none" stroke="#0b1020" stroke-opacity=".35" stroke-width="1.5"/>
-          <text data-preview-number x="100" y="120" text-anchor="middle" font-size="40" font-weight="800" font-family="system-ui, sans-serif" fill="#ffffff" hidden>10</text>
-          <path data-fill="shorts" fill="#ffffff" stroke="#0b1020" stroke-opacity=".35" stroke-width="1.5" d="M58 190 H142 L150 252 H108 L100 220 L92 252 H50 Z"/>
+          <text data-preview-number x="100" y="120" text-anchor="middle" font-size="40" font-weight="800" font-family="system-ui, sans-serif" fill="#ffffff" stroke="#1f2a6b" stroke-width="7" stroke-linejoin="round" paint-order="stroke" hidden>10</text>
+          <path data-fill="shorts" fill="#ffffff" stroke="#111" stroke-opacity=".35" stroke-width="1.5" d="M58 190 H142 L150 252 H108 L100 220 L92 252 H50 Z"/>
         </svg>
       </div>
 
@@ -264,6 +264,7 @@
 
   <div class="kb-bar">
     <button type="button" class="kb-btn kb-btn-ghost" data-kb-back>Back</button>
+    <span class="kb-progress" data-kb-progress aria-live="polite"></span>
     <button type="button" class="kb-btn kb-btn-primary" data-kb-next>
       <span data-next-label>Continue</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5l5 5-5 5"/></svg>

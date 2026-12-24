@@ -69,7 +69,7 @@ class KitBuilderTest extends AdminTestCase
         $this->get(route('kit-builder'))
             ->assertOk()
             ->assertSee('Design Yourself')->assertSee('Request Designs')->assertSee('Club Vote')->assertSee('NEW')
-            ->assertSee('Already have a club account?')
+            ->assertDontSee('Already have a club account?')
             ->assertSeeInOrder(['Sport', 'Kit', 'Logos', 'Playing kit', 'Confirm'])
             ->assertSee('Choose your kit');
 
@@ -82,6 +82,10 @@ class KitBuilderTest extends AdminTestCase
             ->assertSee('kb-card is-eco', false);
 
         $this->get(route('home'))->assertSee(route('kit-builder'));
+
+        // The sign-in notice needs a working link.
+        config(['wellsports.kit_builder.notice.link_url' => '/account']);
+        $this->get(route('kit-builder'))->assertSee('Already have a club account?')->assertSee('href="/account"', false);
     }
 
     public function test_design_yourself_request_is_saved_with_full_configuration_and_files(): void

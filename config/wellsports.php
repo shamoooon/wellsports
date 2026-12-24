@@ -68,7 +68,7 @@ return [
         'nav_label' => 'Design Your Kit',
         'page_title' => 'Design your kit',
         'meta_description' => 'Design your own custom teamwear online: pick your sport, choose your kit, add your logos and colours, and get a quote.',
-        'accent_color' => '#2453c7',
+        'accent_color' => '#750505',
         'eco_color' => '#3d7a1c',
         'currency' => '£',
         'show_prices' => true,
