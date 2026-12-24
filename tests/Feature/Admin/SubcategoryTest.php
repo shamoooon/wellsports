@@ -57,7 +57,8 @@ class SubcategoryTest extends AdminTestCase
         $this->product('Plain Top', $tops);
         $product = $this->product('Club Zip', $sub);
 
-        $this->get('/')->assertSee(route('categories.show', $tops))->assertDontSee(route('categories.show', $sub));
+        // The homepage lists the products of a main category and its subcategories.
+        $this->get('/')->assertSee('Plain Top')->assertSee(route('products.show', $product));
         $this->get(route('categories.show', $tops))->assertOk()->assertSee('Club Zip')->assertSee('Plain Top')
             ->assertSee(route('categories.show', $sub))->assertSee('Tops <span>2</span>', false);
         $this->get(route('categories.show', $sub))->assertOk()->assertSee('Club Zip')->assertDontSee('Plain Top');

@@ -28,7 +28,7 @@ class CatalogueTest extends AdminTestCase
 
         $home = $this->get('/')->assertOk();
         $home->assertSee('images/products/rashguards.jpg');
-        $home->assertSee(route('categories.show', 'rashguards'));
+        $home->assertSee(route('products.show', 'custom-rashguards'));
         $home->assertSee(route('sports.show', 'soccer'));
 
         $this->get(route('categories.show', 'rashguards'))->assertOk()->assertSee('Rashguards')->assertSee('Custom Rashguards');
@@ -231,18 +231,19 @@ class CatalogueTest extends AdminTestCase
 
         $category = Category::where('slug', 'match-jerseys')->firstOrFail();
         $this->assertSame(9, $category->sort_order);
-        $this->get('/')->assertSee('Match Jerseys')->assertSee('Full sublimation')->assertSee('storage/'.$category->image_path);
+        Product::create(['name' => 'Elite Jersey', 'slug' => 'elite-jersey', 'category_id' => $category->id, 'status' => 'published', 'sort_order' => 99]);
+        $this->get(route('categories.show', $category))->assertSee('storage/'.$category->image_path);
         $this->get(route('categories.show', $category))->assertOk()->assertSee('Fully sublimated match jerseys.');
 
         // Reorder: new category first
         $ids = Category::ordered()->pluck('id')->all();
         array_unshift($ids, array_pop($ids));
         $this->postJson(route('admin.categories.reorder'), ['ids' => $ids])->assertOk();
-        $this->get('/')->assertSeeInOrder(['Match Jerseys', 'Rashguards']);
+        $this->get('/')->assertSeeInOrder([route('products.show', 'elite-jersey'), route('products.show', 'custom-rashguards')]);
 
         // Hide from the homepage only
         $this->put(route('admin.categories.update', $category), ['name' => 'Match Jerseys', 'slug' => 'match-jerseys', 'is_active' => 1, 'show_on_home' => 0]);
-        $this->get('/')->assertDontSee('Match Jerseys');
+        $this->get('/')->assertDontSee('Match Jerseys')->assertDontSee('Elite Jersey');
         $this->get(route('categories.show', $category))->assertOk();
 
         // Hide completely

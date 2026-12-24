@@ -239,7 +239,7 @@
             <input class="input @error('published_at') is-invalid @enderror" id="published_at" type="datetime-local" name="published_at" value="{{ old('published_at', $product->published_at?->format('Y-m-d\TH:i')) }}">
           </div>
           <div class="mt-2">
-            @include('admin.partials.status-toggle', ['name' => 'is_featured', 'label' => 'Featured product', 'help' => 'Listed first in the catalogue.', 'checked' => old('is_featured', $product->is_featured)])
+            @include('admin.partials.status-toggle', ['name' => 'is_featured', 'label' => 'Featured product', 'help' => 'Listed first in the catalogue and on the homepage.', 'checked' => old('is_featured', $product->is_featured)])
           </div>
         </div>
       </div>

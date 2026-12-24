@@ -4,12 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Banner;
 use App\Models\Category;
+use App\Models\Product;
 use App\Models\SportCategory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
 
 class HomeController extends Controller
 {
+    private const HOME_PRODUCTS = 8;
+
     public function __invoke(): View
     {
         $sports = Schema::hasTable('sport_categories') && SportCategory::query()->exists()
@@ -54,7 +58,31 @@ class HomeController extends Controller
         return view('pages.home', [
             'sports' => $sports,
             'categories' => $categories,
+            'products' => $this->homeProducts(),
             'slides' => $slides,
         ]);
+    }
+
+    /**
+     * Products for the homepage grid: featured first, then the leading product
+     * of each homepage category for variety, then more from those categories.
+     * Categories hidden from the homepage only appear through featured products.
+     */
+    private function homeProducts(): Collection
+    {
+        if (! Schema::hasTable('products')) {
+            return collect();
+        }
+
+        $products = Product::published()->ordered()->orderBy('id')->with(['images', 'category'])->get();
+        $families = Category::active()->topLevel()->where('show_on_home', true)->ordered()->get()
+            ->map(fn (Category $category) => $products->whereIn('category_id', $category->familyIds())->values());
+
+        return collect($products->where('is_featured', true)->all())
+            ->concat($families->map->first()->filter())
+            ->concat($families->collapse())
+            ->unique('id')
+            ->take(self::HOME_PRODUCTS)
+            ->values();
     }
 }

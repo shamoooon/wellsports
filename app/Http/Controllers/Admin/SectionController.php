@@ -82,7 +82,7 @@ class SectionController extends Controller
                 ],
             ],
             'categories' => [
-                'title' => 'Beyond match day', 'icon' => 'grid', 'description' => 'Heading for the product category cards. Cards come from Catalogue → Categories.',
+                'title' => 'Beyond match day', 'icon' => 'grid', 'description' => 'Homepage product cards. Products come from Catalogue → Products; mark a product as featured to show it first.',
                 'fields' => [...$heading('categories', true)],
             ],
             'media' => [

@@ -265,14 +265,12 @@ class WellSportsPageTest extends TestCase
             'image_alt' => 'Uploaded rashguard cover',
         ]);
 
-        $home = $this->get(route('home'))->assertOk();
         $categories = Category::where('slug', '!=', 'rashguards')->get();
         $this->assertCount(10, $categories);
 
         foreach ($categories as $category) {
             $this->assertSame("images/categories/{$category->slug}.webp", $category->image_path);
             $this->assertFileExists(public_path($category->image_path));
-            $home->assertSee($category->image_url);
             $this->get($category->url)->assertOk()->assertSee($category->image_url)->assertSee($category->image_alt);
         }
     }
@@ -384,5 +382,21 @@ class WellSportsPageTest extends TestCase
             ->assertSee('<p>First paragraph.</p>', false)
             ->assertSee('<h2>Today</h2>', false)
             ->assertDontSee('Share Your Brief');
+    }
+
+    public function test_homepage_shows_real_products_with_featured_products_first(): void
+    {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+        Product::where('slug', 'rugby-uniform')->update(['is_featured' => true]);
+
+        $response = $this->get(route('home'))->assertOk()->assertSee('Explore all products');
+        $products = $response->viewData('products');
+
+        $this->assertCount(8, $products);
+        $this->assertCount(8, $products->pluck('id')->unique());
+        $this->assertSame('rugby-uniform', $products->first()->slug);
+        foreach ($products as $product) {
+            $response->assertSee('href="'.$product->url.'"', false)->assertSee($product->image_url);
+        }
     }
 }
