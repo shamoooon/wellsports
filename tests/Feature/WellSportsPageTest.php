@@ -312,7 +312,7 @@ class WellSportsPageTest extends TestCase
         $collection->assertSee('aria-controls="site-navigation"', false)
             ->assertSee('href="'.route('request-a-sample').'"', false)
             ->assertSee('href="/size-guide"', false)
-            ->assertSee('href="'.route('home').'#enquiry"', false)
+            ->assertSee('href="'.route('kit-builder').'"', false)
             ->assertSee('<a class="lg" href="'.route('home').'"><img', false);
 
         foreach (['sports-clubs', 'wholesalers', 'schools-colleges', 'universities', 'team-shops', 'events-groups'] as $slug) {
@@ -421,5 +421,15 @@ class WellSportsPageTest extends TestCase
         foreach ($menu['categories'] as $category) {
             $this->assertNotEmpty($category['children']);
         }
+    }
+
+    public function test_header_button_opens_the_kit_builder_or_the_enquiry_form_when_it_is_off(): void
+    {
+        $this->get(route('size-guide'))->assertOk()
+            ->assertSee('<a class="btn sm" href="'.route('kit-builder').'">Design Your Kit', false);
+
+        config(['wellsports.kit_builder.enabled' => false]);
+        $this->get(route('size-guide'))->assertOk()
+            ->assertSee('<a class="btn sm" href="'.route('home').'#enquiry">Request a quote', false);
     }
 }

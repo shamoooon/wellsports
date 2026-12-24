@@ -1,6 +1,10 @@
 @php
   $sectorAnchors = collect(config('wellsports.kit_cards', []))
       ->pluck('title')->filter()->map(fn ($title) => '#sector-'.Str::slug($title));
+  // Main header button: the kit builder, or the enquiry form while the builder is switched off.
+  $kitBuilderOn = config('wellsports.kit_builder.enabled', true);
+  $ctaUrl = $kitBuilderOn ? route('kit-builder') : site_link('#enquiry');
+  $ctaLabel = $kitBuilderOn ? (config('wellsports.kit_builder.nav_label') ?: 'Design Your Kit') : 'Request a quote';
 @endphp
 <header class="site">
   <div class="wrap">
@@ -51,7 +55,7 @@
           @endforeach
         </div>
       </details>
-      <a class="mobile-quote" href="{{ site_link('#enquiry') }}">Request a quote</a>
+      <a class="mobile-quote" href="{{ $ctaUrl }}">{{ $ctaLabel }}</a>
     </nav>
     <div class="hdr-right">
       <details class="hdr-search" data-header-search>
@@ -63,7 +67,7 @@
           </form>
         </div>
       </details>
-      <a class="btn sm" href="{{ site_link('#enquiry') }}">Request a quote <svg><use href="#arr"/></svg></a>
+      <a class="btn sm" href="{{ $ctaUrl }}">{{ $ctaLabel }} <svg><use href="#arr"/></svg></a>
       <button class="mobile-nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
     </div>
   </div>
