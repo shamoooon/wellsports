@@ -422,6 +422,13 @@ return [
             'intro' => 'Brand film and factory gallery. Client videos and photos will be added here.',
             'items' => [],
         ],
+        // Shown on /how-we-work in place of the default content once 'body' is filled in.
+        'story' => [
+            'eyebrow' => 'Our story',
+            'title' => 'Our Story',
+            'body' => '',
+            'image' => null,
+        ],
         'enquiry' => [
             'eyebrow' => 'Get started',
             'title' => "Let’s make your\nnext kit count",

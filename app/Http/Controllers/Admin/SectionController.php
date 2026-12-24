@@ -97,6 +97,15 @@ class SectionController extends Controller
                     ]],
                 ],
             ],
+            'story' => [
+                'title' => 'Our Story (How we work page)', 'icon' => 'file', 'description' => 'Your story for the “How we work” page. Once the story text is filled in, it replaces the default content of that page.',
+                'fields' => [
+                    ['key' => 'sections.story.eyebrow', 'type' => 'text', 'label' => 'Eyebrow label'],
+                    ['key' => 'sections.story.title', 'type' => 'textarea', 'label' => 'Heading', 'rows' => 2, 'help' => 'Each new line becomes a line break.'],
+                    ['key' => 'sections.story.body', 'type' => 'textarea', 'label' => 'Story', 'rows' => 16, 'max' => 20000, 'help' => 'Leave a blank line between paragraphs. Markdown is supported, e.g. ## for a sub-heading. Leave empty to show the default page.'],
+                    ['key' => 'sections.story.image', 'type' => 'image', 'label' => 'Photo', 'help' => 'Optional. Shown beside the story.'],
+                ],
+            ],
             'size' => [
                 'title' => 'Size guide strip', 'icon' => 'ruler', 'description' => 'The size guide call-out. The link opens the “size-guide” page when published.',
                 'fields' => [
@@ -215,7 +224,7 @@ class SectionController extends Controller
                     }
                 })(),
                 'lines' => $rules[$name] = ['nullable', 'string', 'max:5000'],
-                default => $rules[$name] = ['nullable', 'string', 'max:2000'],
+                default => $rules[$name] = ['nullable', 'string', 'max:'.($field['max'] ?? 2000)],
             };
         }
 

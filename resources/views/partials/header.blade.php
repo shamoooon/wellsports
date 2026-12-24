@@ -59,6 +59,15 @@
       <a class="mobile-quote" href="{{ site_link('#enquiry') }}">Request a quote</a>
     </nav>
     <div class="hdr-right">
+      <details class="hdr-search" data-header-search>
+        <summary aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></summary>
+        <div class="hdr-search-panel">
+          <form class="hdr-search-form" method="GET" action="{{ route('products.index') }}" role="search">
+            <input type="search" name="q" aria-label="Search products" placeholder="Search products, e.g. soccer uniform" required>
+            <button class="btn sm" type="submit">Search</button>
+          </form>
+        </div>
+      </details>
       <a class="btn sm" href="{{ site_link('#enquiry') }}">Request a quote <svg><use href="#arr"/></svg></a>
       <button class="mobile-nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
     </div>

@@ -41,6 +41,65 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Header product search
+    const headerSearch = document.querySelector('[data-header-search]');
+    if (headerSearch) {
+        headerSearch.addEventListener('toggle', () => {
+            if (headerSearch.open) headerSearch.querySelector('input').focus();
+        });
+        document.addEventListener('click', (event) => {
+            if (!headerSearch.contains(event.target)) headerSearch.open = false;
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && headerSearch.open) {
+                headerSearch.open = false;
+                headerSearch.querySelector('summary').focus();
+            }
+        });
+    }
+
+    // Catalogue filters: always open beside the grid, collapsed above it on small screens
+    const catalogueFilters = document.querySelector('.cat-filters');
+    if (catalogueFilters) {
+        const stacked = window.matchMedia('(max-width: 960px)');
+        const syncFilters = () => {
+            catalogueFilters.open = !stacked.matches || window.location.hash === '#catalogue-categories';
+        };
+        stacked.addEventListener('change', syncFilters);
+        syncFilters();
+    }
+
+    // Product quantity: highlights the matching price tier and pre-fills the quote form
+    const quantityInput = document.querySelector('[data-buy] [data-qty]');
+    if (quantityInput) {
+        const minimum = Number(quantityInput.min) || 1;
+        const quantity = () => Math.max(minimum, Math.floor(Number(quantityInput.value)) || minimum);
+        const highlightTier = () => {
+            document.querySelectorAll('.tier').forEach((tier) => {
+                const max = tier.dataset.max ? Number(tier.dataset.max) : Infinity;
+                tier.classList.toggle('on', quantity() >= Number(tier.dataset.min) && quantity() <= max);
+            });
+        };
+        document.querySelectorAll('[data-qty-step]').forEach((button) => {
+            button.addEventListener('click', () => {
+                quantityInput.value = Math.max(minimum, quantity() + Number(button.dataset.qtyStep));
+                highlightTier();
+            });
+        });
+        quantityInput.addEventListener('input', highlightTier);
+        quantityInput.addEventListener('change', () => {
+            quantityInput.value = quantity();
+            highlightTier();
+        });
+        document.querySelectorAll('[data-qty-quote]').forEach((link) => {
+            link.addEventListener('click', () => {
+                const field = document.getElementById('q-quantity');
+                if (field) field.value = Math.max(quantity(), Number(link.dataset.min) || 0);
+            });
+        });
+        highlightTier();
+    }
+
     // Hero slider with 6s auto-advance, progress bars, and sport tab cards
     (() => {
         const slides = Array.from(document.querySelectorAll('.slide'));

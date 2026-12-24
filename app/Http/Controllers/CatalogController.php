@@ -103,8 +103,16 @@ class CatalogController extends Controller
             );
         }
 
+        // Neighbours within the same category, in catalogue order.
+        $siblings = Product::published()->ordered()->orderBy('id')
+            ->where('category_id', $product->category_id)
+            ->get(['id', 'name', 'slug']);
+        $position = $siblings->search(fn (Product $sibling) => $sibling->is($product));
+
         return view('pages.product', [
             'product' => $product,
+            'previous' => $position > 0 ? $siblings[$position - 1] : null,
+            'next' => $position !== false ? $siblings->get($position + 1) : null,
             'related' => $related,
             'seo' => [
                 'title' => $product->seoTitle(),

@@ -33,6 +33,7 @@
           <label for="{{ $name }}">{{ $field['label'] }}</label>
           <textarea class="textarea" id="{{ $name }}" name="{{ $name }}" rows="{{ $field['rows'] ?? 3 }}">{{ old($name, $value) }}</textarea>
           @isset($field['help'])<div class="help">{{ $field['help'] }}</div>@endisset
+          @error($name)<div class="error">{{ $message }}</div>@enderror
         </div>
         @break
       @case('lines')

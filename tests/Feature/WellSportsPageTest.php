@@ -344,4 +344,45 @@ class WellSportsPageTest extends TestCase
         SportCategory::where('slug', 'cricket')->update(['is_active' => false]);
         $this->get(route('collection'))->assertOk()->assertDontSee(route('sports.show', 'cricket'));
     }
+
+    public function test_header_search_finds_products_from_any_page(): void
+    {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+
+        $this->get(route('size-guide'))->assertOk()
+            ->assertSee('data-header-search', false)
+            ->assertSee('action="'.route('products.index').'"', false);
+
+        $this->get(route('products.index', ['q' => 'cricket']))->assertOk()
+            ->assertSee(route('products.show', 'cricket-uniform'))
+            ->assertDontSee(route('products.show', 'rugby-uniform'));
+    }
+
+    public function test_product_page_shows_quantity_tiers_and_neighbouring_products(): void
+    {
+        $this->seed([SportCategorySeeder::class, CatalogueSeeder::class, ProductRangeSeeder::class]);
+        $product = Product::where('slug', 'cricket-uniform')->firstOrFail();
+        $siblings = Product::published()->ordered()->orderBy('id')->where('category_id', $product->category_id)->pluck('slug')->all();
+        $this->assertGreaterThan(1, count($siblings));
+
+        $this->get(route('products.show', $siblings[0]))->assertOk()
+            ->assertSee('data-qty', false)
+            ->assertDontSee('rel="prev"', false)
+            ->assertSee('href="'.route('products.show', $siblings[1]).'" rel="next"', false);
+
+        $this->get(route('products.show', end($siblings)))->assertOk()
+            ->assertSee('rel="prev"', false)
+            ->assertDontSee('rel="next"', false);
+    }
+
+    public function test_client_story_replaces_the_default_how_we_work_content(): void
+    {
+        config(['wellsports.sections.story' => ['title' => 'Where we began', 'body' => "First paragraph.\n\n## Today"]]);
+
+        $this->get(route('how-we-work'))->assertOk()
+            ->assertSee('Where we began')
+            ->assertSee('<p>First paragraph.</p>', false)
+            ->assertSee('<h2>Today</h2>', false)
+            ->assertDontSee('Share Your Brief');
+    }
 }

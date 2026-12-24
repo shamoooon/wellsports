@@ -38,27 +38,77 @@
       </div>
 
       <div class="pinfo">
-        @if ($product->category)<div class="eyebrow">{{ $product->category->name }}</div>@endif
+        <div class="pinfo-top">
+          <div class="pinfo-code">
+            @if ($product->category)<div class="eyebrow nol">{{ $product->category->name }}</div>@endif
+            @if ($product->sku)<span>SKU: {{ $product->sku }}</span>@endif
+          </div>
+          @if ($previous || $next)
+            <nav class="pstep" aria-label="More in this category">
+              @if ($previous)<a class="prev" href="{{ $previous->url }}" rel="prev" aria-label="Previous product: {{ $previous->name }}"><svg><use href="#arr2"/></svg></a>@else<span class="prev" aria-hidden="true"><svg><use href="#arr2"/></svg></span>@endif
+              @if ($next)<a href="{{ $next->url }}" rel="next" aria-label="Next product: {{ $next->name }}"><svg><use href="#arr2"/></svg></a>@else<span aria-hidden="true"><svg><use href="#arr2"/></svg></span>@endif
+            </nav>
+          @endif
+        </div>
         <h1 class="disp">{{ $product->name }}</h1>
+        <div class="pprice">
+          @if ($showPrices && $product->formattedPrice())
+            <span>From {{ $product->formattedPrice() }}@if ($product->price_unit) <small>/ {{ $product->price_unit }}</small>@endif</span>
+          @else
+            <span>Wholesale pricing on quote</span>
+          @endif
+        </div>
+        <div class="badges">
+          <span>Made to order</span>
+          @if ($product->moq)<span>MOQ {{ $product->moq }} {{ \Illuminate\Support\Str::plural('piece', $product->moq) }}</span>@endif
+        </div>
         @if ($product->short_description)<p class="lead">{{ $product->short_description }}</p>@endif
 
+        <div class="buy" data-buy>
+          <div class="qty">
+            <button type="button" data-qty-step="-1" aria-label="Decrease quantity">−</button>
+            <input type="number" min="{{ $product->moq ?: 1 }}" value="{{ $product->moq ?: 1 }}" inputmode="numeric" aria-label="Quantity" data-qty>
+            <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+          </div>
+          <a class="btn" href="#quote" data-qty-quote>Request a quote <svg><use href="#arr"/></svg></a>
+          <a class="buy-wa" href="{{ config('wellsports.brand.whatsapp_href') }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"><svg><use href="#whatsapp"/></svg></a>
+        </div>
+        <p class="buy-note"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg> We reply within 24 hours · Digital mockups before production</p>
+
+        @if ($showPrices && !empty($product->price_tiers))
+          <div class="tierbox">
+            <h2>Volume pricing</h2>
+            <div class="tiergrid">
+              @foreach ($product->price_tiers as $i => $tier)
+                @php($maxQty = $tier['max_qty'] ?? (isset($product->price_tiers[$i + 1]) ? $product->price_tiers[$i + 1]['min_qty'] - 1 : null))
+                <div class="tier" data-min="{{ $tier['min_qty'] }}" data-max="{{ $maxQty }}">
+                  <b>{{ $tier['min_qty'] }}{{ $maxQty ? '–'.$maxQty : '+' }}</b>
+                  <strong>{{ config('wellsports.catalogue.currency') }}{{ number_format($tier['price'], 2) }}</strong>
+                  <small>per {{ $product->price_unit ?: 'piece' }}</small>
+                </div>
+              @endforeach
+              @php($lastMax = collect($product->price_tiers)->last()['max_qty'] ?? null)
+              @if ($lastMax)
+                <a class="tier" href="#quote" data-qty-quote data-min="{{ $lastMax + 1 }}" data-max="">
+                  <b>{{ $lastMax + 1 }}+</b>
+                  <strong>Exclusive price</strong>
+                  <small>on request</small>
+                </a>
+              @endif
+            </div>
+          </div>
+        @endif
+
+        @if ($product->lead_time || $product->sport)
         <dl class="facts">
-          @if ($showPrices && $product->formattedPrice())
-            <div><dt>Price from</dt><dd><strong>{{ $product->formattedPrice() }}</strong>@if ($product->price_unit) <small>/ {{ $product->price_unit }}</small>@endif</dd></div>
-          @endif
-          @if ($product->moq)
-            <div><dt>Minimum order</dt><dd>{{ $product->moq }} {{ \Illuminate\Support\Str::plural('piece', $product->moq) }}</dd></div>
-          @endif
           @if ($product->lead_time)
             <div><dt>Lead time</dt><dd>{{ $product->lead_time }}</dd></div>
-          @endif
-          @if ($product->sku)
-            <div><dt>Product code</dt><dd>{{ $product->sku }}</dd></div>
           @endif
           @if ($product->sport)
             <div><dt>Sport</dt><dd><a href="{{ route('sports.show', $product->sport) }}">{{ $product->sport->name }}</a></dd></div>
           @endif
         </dl>
+        @endif
 
         @foreach ($product->options ?? [] as $option)
           <div class="opt">
@@ -70,34 +120,6 @@
             </div>
           </div>
         @endforeach
-
-        @if ($showPrices && !empty($product->price_tiers))
-          <table class="tiers">
-            <caption class="field-lbl">Volume pricing</caption>
-            <thead><tr><th>Quantity</th><th>Unit price</th></tr></thead>
-            <tbody>
-              @foreach ($product->price_tiers as $i => $tier)
-                @php($maxQty = $tier['max_qty'] ?? (isset($product->price_tiers[$i + 1]) ? $product->price_tiers[$i + 1]['min_qty'] - 1 : null))
-                <tr>
-                  <td>{{ $tier['min_qty'] }}{{ $maxQty ? '–'.$maxQty : '+' }}</td>
-                  <td>{{ config('wellsports.catalogue.currency') }}{{ number_format($tier['price'], 2) }}</td>
-                </tr>
-              @endforeach
-              @php($lastMax = collect($product->price_tiers)->last()['max_qty'] ?? null)
-              @if ($lastMax)
-                <tr>
-                  <td>{{ $lastMax + 1 }}+</td>
-                  <td><a href="#quote">Exclusive price</a></td>
-                </tr>
-              @endif
-            </tbody>
-          </table>
-        @endif
-
-        <div class="pcta">
-          <a class="btn" href="#quote">Request a quote <svg><use href="#arr"/></svg></a>
-          <a class="btn ghost" href="{{ config('wellsports.brand.whatsapp_href') }}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
-        </div>
       </div>
     </div>
   </section>

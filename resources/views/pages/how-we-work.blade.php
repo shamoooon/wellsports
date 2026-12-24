@@ -3,6 +3,7 @@
 @section('title', 'How We Work | Well Sports — Custom Teamwear')
 
 @section('content')
+@php($story = config('wellsports.sections.story', []))
 <style>
 .how-work-page {
   --bg-dark: #0b0d10;
@@ -11,11 +12,12 @@
   --bg-light: #f4f6f8;
   --white: #ffffff;
   --text-light: #f3f5f7;
-  --text-muted-dark: #9aa4b2;
   --text-dark: #11151c;
   --text-muted-light: #525d6b;
   --accent: #750505;
   --accent-hover: #560303;
+  --accent-text: var(--red-on-dark);
+  --text-muted-dark: #b9c2ce;
   --border-dark: rgba(255, 255, 255, 0.1);
   --border-light: rgba(17, 21, 28, 0.12);
   --radius: 6px;
@@ -43,7 +45,7 @@
   font-size: 0.95rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   display: inline-block;
   margin-bottom: 10px;
 }
@@ -149,7 +151,7 @@
 }
 
 .how-work-page .page-hero h1 em {
-  color: var(--accent);
+  color: var(--accent-text);
   font-style: italic;
 }
 
@@ -254,7 +256,7 @@
   font-weight: 800;
   font-style: italic;
   font-size: 2.4rem;
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1;
 }
 
@@ -298,15 +300,19 @@
 
 .how-work-page .step-bullets li::before {
   content: "— ";
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
-/* UK Design vs Sialkot Manufacturing Split */
+/* Design and manufacturing split */
 .how-work-page .craft-section {
   padding: 88px 0;
   background-color: var(--bg-light);
   color: var(--text-dark);
+}
+
+.how-work-page .craft-section .eyebrow {
+  color: var(--accent);
 }
 
 .how-work-page .craft-section .section-subtitle {
@@ -448,7 +454,7 @@
   font-family: var(--font-body);
   font-size: 1.4rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
   transition: transform 0.2s ease;
 }
 
@@ -462,6 +468,23 @@
   font-size: 0.96rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   padding-top: 14px;
+}
+
+/* Client story */
+.how-work-page .story-body {
+  padding: 72px 0;
+  background: var(--white);
+}
+
+.how-work-page .story-body .prose {
+  max-width: 780px;
+}
+
+.how-work-page .story-body .has-photo {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: start;
 }
 
 /* CTA Banner */
@@ -500,6 +523,7 @@
 
 @media (max-width: 992px) {
   .how-work-page .hero-grid,
+  .how-work-page .story-body .has-photo,
   .how-work-page .split-grid {
     grid-template-columns: 1fr;
   }
@@ -519,6 +543,28 @@
 </style>
 
 <div class="how-work-page">
+@if (filled($story['body'] ?? null))
+  {{-- The client's own story (Admin → Sections → Our Story) replaces the default page. --}}
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="{{ route('home') }}">Home</a>
+        <span>/</span>
+        <span>How We Work</span>
+      </div>
+      @if (filled($story['eyebrow'] ?? null))<span class="eyebrow">{{ $story['eyebrow'] }}</span>@endif
+      <h1>{!! nl2br(e(($story['title'] ?? null) ?: 'Our Story')) !!}</h1>
+    </div>
+  </section>
+  <section class="story-body">
+    <div class="container {{ filled($story['image'] ?? null) ? 'has-photo' : '' }}">
+      <div class="prose">{!! render_markdown($story['body']) !!}</div>
+      @if (filled($story['image'] ?? null))
+        <img src="{{ media_url($story['image']) }}" alt="{{ config('wellsports.brand.name') }}">
+      @endif
+    </div>
+  </section>
+@else
   <!-- Hero -->
   <section class="page-hero">
     <div class="container">
@@ -674,7 +720,7 @@
     </div>
   </section>
 
-  <!-- UK Design + Sialkot Production -->
+  <!-- Design and production -->
   <section class="craft-section">
     <div class="container">
       <div class="section-header">
@@ -797,6 +843,8 @@
       </div>
     </div>
   </section>
+
+@endif
 
   <!-- Bottom CTA -->
   <section class="cta-banner">
