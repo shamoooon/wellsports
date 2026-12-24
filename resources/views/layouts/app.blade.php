@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   @if (config('wellsports.seo.google_verification'))<meta name="google-site-verification" content="{{ config('wellsports.seo.google_verification') }}">@endif
   @if (config('wellsports.seo.bing_verification'))<meta name="msvalidate.01" content="{{ config('wellsports.seo.bing_verification') }}">@endif
-  @if (config('wellsports.brand.favicon'))<link rel="icon" href="{{ media_url(config('wellsports.brand.favicon')) }}">@endif
+  @include('partials.favicon')
   @if (!empty($seo['schema']))<script type="application/ld+json">{!! str_replace('</', '<\/', $seo['schema']) !!}</script>@endif
   @if (config('wellsports.seo.organization_schema', true) && request()->routeIs('home'))
     @php

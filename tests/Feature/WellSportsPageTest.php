@@ -432,4 +432,16 @@ class WellSportsPageTest extends TestCase
         $this->get(route('size-guide'))->assertOk()
             ->assertSee('<a class="btn sm" href="'.route('home').'#enquiry">Request a quote', false);
     }
+
+    public function test_pages_link_a_favicon_and_an_uploaded_one_takes_over(): void
+    {
+        $this->get(route('home'))->assertOk()->assertSee('images/favicon-96.png');
+        $this->get(route('admin.login'))->assertOk()->assertSee('images/favicon-96.png');
+        foreach (['favicon.ico', 'images/favicon-96.png', 'images/favicon-192.png', 'images/apple-touch-icon.png'] as $file) {
+            $this->assertNotFalse(getimagesize(public_path($file)), $file);
+        }
+
+        config(['wellsports.brand.favicon' => 'settings/custom.png']);
+        $this->get(route('home'))->assertSee('storage/settings/custom.png')->assertDontSee('images/favicon-96.png');
+    }
 }

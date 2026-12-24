@@ -6,7 +6,7 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="robots" content="noindex, nofollow">
   <title>@yield('title', 'Dashboard') · {{ config('wellsports.brand.name') }} Admin</title>
-  @if (config('wellsports.brand.favicon'))<link rel="icon" href="{{ media_url(config('wellsports.brand.favicon')) }}">@endif
+  @include('partials.favicon')
   @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 <body>
