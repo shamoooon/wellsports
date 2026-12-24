@@ -365,6 +365,9 @@ class WellSportsPageTest extends TestCase
 
         $this->get(route('products.show', $siblings[0]))->assertOk()
             ->assertSee('data-qty', false)
+            ->assertSee('unit price, excluding shipping')
+            ->assertSee('Prices shown are unit prices and do not include shipping.')
+            ->assertDontSee('per piece')
             ->assertDontSee('rel="prev"', false)
             ->assertSee('href="'.route('products.show', $siblings[1]).'" rel="next"', false);
 

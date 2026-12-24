@@ -53,7 +53,7 @@
         <h1 class="disp">{{ $product->name }}</h1>
         <div class="pprice">
           @if ($showPrices && $product->formattedPrice())
-            <span>From {{ $product->formattedPrice() }}@if ($product->price_unit) <small>/ {{ $product->price_unit }}</small>@endif</span>
+            <span>From {{ $product->formattedPrice() }} <small>unit price, excluding shipping</small></span>
           @else
             <span>Wholesale pricing on quote</span>
           @endif
@@ -84,7 +84,7 @@
                 <div class="tier" data-min="{{ $tier['min_qty'] }}" data-max="{{ $maxQty }}">
                   <b>{{ $tier['min_qty'] }}{{ $maxQty ? '–'.$maxQty : '+' }}</b>
                   <strong>{{ config('wellsports.catalogue.currency') }}{{ number_format($tier['price'], 2) }}</strong>
-                  <small>per {{ $product->price_unit ?: 'piece' }}</small>
+                  <small>unit price</small>
                 </div>
               @endforeach
               @php($lastMax = collect($product->price_tiers)->last()['max_qty'] ?? null)
@@ -96,6 +96,7 @@
                 </a>
               @endif
             </div>
+            <p class="tiernote">Prices shown are unit prices and do not include shipping.</p>
           </div>
         @endif
 
