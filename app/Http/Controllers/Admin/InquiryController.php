@@ -139,21 +139,31 @@ class InquiryController extends Controller
     public function file(Enquiry $inquiry, int $index)
     {
         $file = $inquiry->kitFiles()[$index] ?? null;
-        abort_unless($file && Storage::disk('public')->exists($file['path']), 404);
+        abort_unless($file, 404);
+        $disk = Storage::disk($file['disk'] ?? 'public');
+        abort_unless($disk->exists($file['path']), 404);
 
         $name = $inquiry->reference().'-'.preg_replace('/[^A-Za-z0-9._-]+/', '-', $file['name'] ?: basename($file['path']));
 
         if (request()->boolean('inline') && Enquiry::isImagePath($file['path'])) {
-            return Storage::disk('public')->response($file['path'], $name, ['Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'"]);
+            return $disk->response($file['path'], $name, ['Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'"]);
         }
 
-        return Storage::disk('public')->download($file['path'], $name);
+        return $disk->download($file['path'], $name);
+    }
+
+    private function deleteFiles(Enquiry $inquiry): void
+    {
+        // Paths are unique per upload, so clearing both disks only removes this inquiry's files.
+        foreach (['public', 'local'] as $disk) {
+            Storage::disk($disk)->delete($inquiry->storedFilePaths());
+        }
     }
 
     public function destroy(Enquiry $inquiry): RedirectResponse
     {
         $ref = $inquiry->reference();
-        Storage::disk('public')->delete($inquiry->storedFilePaths());
+        $this->deleteFiles($inquiry);
         $inquiry->delete();
         Activity::log('inquiry.deleted', "Deleted inquiry {$ref}");
 
@@ -175,7 +185,7 @@ class InquiryController extends Controller
                 'read' => $inquiry->forceFill(['read_at' => $inquiry->read_at ?? now()])->saveQuietly(),
                 'unread' => $inquiry->forceFill(['read_at' => null])->saveQuietly(),
                 'delete' => (function () use ($inquiry) {
-                    Storage::disk('public')->delete($inquiry->storedFilePaths());
+                    $this->deleteFiles($inquiry);
                     $inquiry->delete();
                 })(),
                 default => (function () use ($inquiry, $data, $request) {

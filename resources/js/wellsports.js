@@ -303,7 +303,48 @@ document.addEventListener('DOMContentLoaded', () => {
                 thumbnail.setAttribute('aria-pressed', 'true');
             });
         });
+
+        // Arrows on the main image step through the same thumbnails, wrapping at the ends.
+        gallery.querySelectorAll('[data-gallery-step]').forEach((arrow) => {
+            arrow.addEventListener('click', () => {
+                const all = Array.from(thumbnails);
+                const current = all.findIndex((t) => t.getAttribute('aria-pressed') === 'true');
+                all[(current + Number(arrow.dataset.galleryStep) + all.length) % all.length]?.click();
+            });
+        });
     });
+
+    // Multi-file uploads: warn before the server's own limits would silently drop files.
+    document.querySelectorAll('input[type="file"][data-max-bytes]').forEach((input) => {
+        input.addEventListener('change', () => {
+            const files = Array.from(input.files);
+            const maxFiles = Number(input.dataset.maxFiles);
+            const maxBytes = Number(input.dataset.maxBytes);
+            const size = files.reduce((sum, file) => sum + file.size, 0);
+            let message = '';
+            if (maxFiles && files.length > maxFiles) {
+                message = `Please attach no more than ${maxFiles} files at once, or email us the rest.`;
+            } else if (maxBytes && size > maxBytes * 0.95) {
+                message = 'These files are too large to send together. Please attach fewer, or email us the rest.';
+            }
+            input.setCustomValidity(message);
+            if (message) input.reportValidity();
+        });
+    });
+
+    // WhatsApp "Chat with us" popup: close on outside click or Escape.
+    const waChat = document.querySelector('[data-wa-chat]');
+    if (waChat) {
+        document.addEventListener('click', (event) => {
+            if (!waChat.contains(event.target)) waChat.open = false;
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && waChat.open) {
+                waChat.open = false;
+                waChat.querySelector('summary').focus();
+            }
+        });
+    }
 
     // How We Work FAQ accordion
     document.querySelectorAll('#faq-list .faq-q').forEach((btn) => {

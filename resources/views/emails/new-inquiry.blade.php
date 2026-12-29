@@ -15,7 +15,7 @@
     @if ($enquiry->isKitRequest())
       <tr><td style="color:#71717a">Uploaded files</td><td>{{ count($enquiry->kitFiles()) ? count($enquiry->kitFiles()).' (view in admin)' : 'None' }}</td></tr>
     @else
-      <tr><td style="color:#71717a">Artwork</td><td>{{ $enquiry->artwork_path ? 'Attached (view in admin)' : 'None' }}</td></tr>
+      <tr><td style="color:#71717a">Artwork</td><td>{{ $enquiry->artwork_path || $enquiry->kitFiles() ? 'Attached (view in admin)' : 'None' }}</td></tr>
     @endif
   </table>
   <p style="margin:18px 0 6px;color:#71717a;font-size:13px">Details</p>

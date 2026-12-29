@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
  */
 class KitBuilderSettingController extends Controller
 {
-    public const TABS = ['design', 'request', 'vote'];
+    public const TABS = ['design', 'request'];
 
     public const STEPS = ['sport', 'kit', 'logos', 'playing_kit', 'confirm'];
 
@@ -34,30 +34,21 @@ class KitBuilderSettingController extends Controller
             'accent_color' => $hex,
             'eco_color' => $hex,
             'currency' => ['required', 'string', 'max:4'],
-            'price_prefix' => ['nullable', 'string', 'max:20'],
             'kids_label' => ['required', 'string', 'max:20'],
             'adult_label' => ['required', 'string', 'max:20'],
             'success_message' => ['required', 'string', 'max:500'],
             'tabs' => ['required', 'array'],
             'tabs.*.label' => ['required', 'string', 'max:40'],
             'tabs.*.badge' => ['nullable', 'string', 'max:12'],
-            'notice.text' => ['nullable', 'string', 'max:200'],
-            'notice.link_text' => ['nullable', 'string', 'max:40'],
-            'notice.link_url' => ['nullable', 'string', 'max:255'],
-            'notice.suffix' => ['nullable', 'string', 'max:200'],
             'steps' => ['required', 'array'],
             'steps.*.label' => ['required', 'string', 'max:30'],
             'steps.*.title' => ['required', 'string', 'max:120'],
             'steps.*.intro' => ['nullable', 'string', 'max:500'],
-            'logo_positions' => ['nullable', 'string', 'max:2000'],
-            'patterns' => ['nullable', 'string', 'max:2000'],
             'colours' => ['nullable', 'array', 'max:40'],
             'colours.*.name' => ['nullable', 'string', 'max:40'],
             'colours.*.hex' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'request_title' => ['required', 'string', 'max:120'],
             'request_intro' => ['nullable', 'string', 'max:600'],
-            'vote_title' => ['required', 'string', 'max:120'],
-            'vote_intro' => ['nullable', 'string', 'max:600'],
         ], [
             'accent_color.regex' => 'Use a 6-digit hex colour, e.g. #2453c7.',
             'eco_color.regex' => 'Use a 6-digit hex colour, e.g. #3d7a1c.',
@@ -100,25 +91,13 @@ class KitBuilderSettingController extends Controller
             'kit_builder.accent_color' => strtolower($data['accent_color']),
             'kit_builder.eco_color' => strtolower($data['eco_color']),
             'kit_builder.currency' => $data['currency'],
-            'kit_builder.show_prices' => $request->boolean('show_prices'),
-            'kit_builder.price_prefix' => $data['price_prefix'] ?? '',
             'kit_builder.kids_label' => $data['kids_label'],
             'kit_builder.adult_label' => $data['adult_label'],
             'kit_builder.success_message' => $data['success_message'],
             'kit_builder.tabs' => $tabs,
-            'kit_builder.notice' => [
-                'enabled' => $request->boolean('notice.enabled'),
-                'text' => $data['notice']['text'] ?? '',
-                'link_text' => $data['notice']['link_text'] ?? '',
-                'link_url' => $data['notice']['link_url'] ?? '',
-                'suffix' => $data['notice']['suffix'] ?? '',
-            ],
             'kit_builder.steps' => $steps,
-            'kit_builder.logo_positions' => $lines($data['logo_positions'] ?? ''),
-            'kit_builder.patterns' => $lines($data['patterns'] ?? ''),
             'kit_builder.colours' => $colours,
             'kit_builder.request' => ['title' => $data['request_title'], 'intro' => $data['request_intro'] ?? ''],
-            'kit_builder.vote' => ['title' => $data['vote_title'], 'intro' => $data['vote_intro'] ?? ''],
         ];
 
         Settings::set($values);

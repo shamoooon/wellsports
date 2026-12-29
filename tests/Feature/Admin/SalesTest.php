@@ -24,9 +24,9 @@ class SalesTest extends AdminTestCase
     public function test_website_enquiry_reaches_admin_with_customer_history_and_notification(): void
     {
         Mail::fake();
-        Storage::fake('public');
+        Storage::fake('local');
 
-        $this->submitSample(['artwork' => UploadedFile::fake()->image('crest.png')])->assertSessionHas('enquiry_submitted');
+        $this->submitSample(['artwork' => [UploadedFile::fake()->image('crest.png')]])->assertSessionHas('enquiry_submitted');
 
         $enquiry = Enquiry::firstOrFail();
         $this->assertSame('sample', $enquiry->type);
@@ -48,7 +48,7 @@ class SalesTest extends AdminTestCase
         $this->get(route('admin.inquiries.show', $enquiry))->assertOk()->assertSee('Red and white home kit.')->assertSee('crest');
         $this->assertNotNull($enquiry->fresh()->read_at);
 
-        $this->get(route('admin.inquiries.attachment', $enquiry))->assertOk()->assertDownload();
+        $this->get(route('admin.inquiries.file', [$enquiry, 0]))->assertOk()->assertDownload();
     }
 
     public function test_product_quote_request_from_product_page(): void

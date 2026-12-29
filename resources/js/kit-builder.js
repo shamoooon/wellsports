@@ -1,13 +1,10 @@
-// Kit builder (/design-your-kit): tabs, five-step wizard, live preview and pricing.
+// Kit builder (/design-your-kit): tabs, five-step wizard, and live preview.
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 document.addEventListener('DOMContentLoaded', () => {
     const root = $('[data-kit-builder]');
     if (!root) return;
-
-    const currency = root.dataset.currency || '£';
-    const money = (n) => `${currency}${Number(n).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
     initTabs(root);
     initNotice(root);
@@ -17,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initRequestChips(root);
 
     const wizard = $('[data-kb-wizard]', root);
-    if (wizard) initWizard(wizard, money);
+    if (wizard) initWizard(wizard);
 });
 
 /* ---------- Tabs ---------- */
@@ -111,7 +108,7 @@ function initOptionalColour(picker) {
     });
 }
 
-/* Request & vote forms: native validation + double-submit guard. */
+/* Request form: native validation + double-submit guard. */
 function initSimpleForm(form) {
     form.addEventListener('submit', (e) => {
         if (!form.checkValidity()) {
@@ -146,7 +143,7 @@ function initRequestChips(root) {
 }
 
 /* ---------- Design Yourself wizard ---------- */
-function initWizard(form, money) {
+function initWizard(form) {
     const steps = $$('[data-step]', form);
     const keys = steps.map((s) => s.dataset.step);
     const dots = $$('[data-step-dot]', form);
@@ -189,32 +186,15 @@ function initWizard(form, money) {
         if (none) none.hidden = any;
     };
 
-    /* Quantities & pricing */
+    /* Show a quantity row for each chosen kit */
     const recalc = () => {
         const chosen = new Set(selectedKits().map((i) => i.value));
-        let grand = 0;
-        let priced = false;
-        qtyRows.forEach((row) => {
-            const on = chosen.has(row.dataset.qtyRow);
-            row.hidden = !on;
-            if (!on) return;
-            const kids = parseInt($('[data-qty=kids]', row).value || '0', 10) || 0;
-            const adult = parseInt($('[data-qty=adult]', row).value || '0', 10) || 0;
-            const kp = row.dataset.kidsPrice === '' ? null : parseFloat(row.dataset.kidsPrice);
-            const ap = row.dataset.adultPrice === '' ? null : parseFloat(row.dataset.adultPrice);
-            const out = $('[data-line-total]', row);
-            if (kp === null && ap === null) {
-                out.textContent = 'On request';
-                return;
-            }
-            const line = kids * (kp || 0) + adult * (ap || 0);
-            grand += line;
-            priced = true;
-            out.textContent = money(line);
-        });
-        const total = $('[data-grand-total]', form);
-        if (total) total.textContent = priced ? money(grand) : '—';
-        return { grand, priced };
+        qtyRows.forEach((row) => { row.hidden = !chosen.has(row.dataset.qtyRow); });
+        // Preview only the items chosen; kits with other names keep the whole figure.
+        const names = selectedKits().map((i) => i.dataset.kitName.toLowerCase());
+        const parts = $$('[data-part]', form);
+        const known = parts.some((p) => names.includes(p.dataset.part));
+        parts.forEach((p) => { p.style.display = !known || names.includes(p.dataset.part) ? '' : 'none'; });
     };
 
     /* Colours & live preview */
@@ -236,11 +216,6 @@ function initWizard(form, money) {
         $$('[data-fill="sleeve"]', preview).forEach((el) => el.setAttribute('fill', primary));
         $$('[data-fill="accent"]', preview).forEach((el) => el.setAttribute('fill', accent));
         $$('[data-fill="shorts"]', preview).forEach((el) => el.setAttribute('fill', secondary));
-        $$('[data-fill-group="secondary"]', preview).forEach((el) => el.setAttribute('fill', secondary));
-        $('[data-grad-a]', preview)?.setAttribute('stop-color', primary);
-        $('[data-grad-b]', preview)?.setAttribute('stop-color', secondary);
-        const pattern = ($('input[name="pattern"]:checked', form)?.value || '').toLowerCase().replace(/[^a-z]/g, '');
-        $$('[data-pattern]', preview).forEach((g) => { g.toggleAttribute('hidden', g.dataset.pattern !== pattern); });
         const num = $('[data-preview-number]', preview);
         if (num) {
             num.toggleAttribute('hidden', !$('[data-toggle-number]', form)?.checked);
@@ -273,7 +248,7 @@ function initWizard(form, money) {
         clear?.addEventListener('click', () => { input.value = ''; sync(); });
         sync();
     });
-    $$('input[name="pattern"], [data-toggle-number]', form).forEach((i) => i.addEventListener('change', updatePreview));
+    $$('[data-toggle-number]', form).forEach((i) => i.addEventListener('change', updatePreview));
 
     /* Summary on the confirm step */
     const summary = $('[data-kb-summary]', form);
@@ -322,7 +297,7 @@ function initWizard(form, money) {
             const li = document.createElement('li');
             li.textContent = input.dataset.kitName;
             const small = document.createElement('small');
-            small.textContent = `${kids} kids · ${adult} adult — ${$('[data-line-total]', r)?.textContent || ''}`;
+            small.textContent = `${kids} kids · ${adult} adult`;
             li.append(small);
             list.append(li);
         });
@@ -330,36 +305,17 @@ function initWizard(form, money) {
 
         const crest = $('input[name="crest"]', form)?.files?.length || 0;
         const sponsors = $('input[name="sponsors[]"]', form)?.files?.length || 0;
-        const designCrest = $('input[name="design_crest"]', form)?.checked;
         const logoBits = [];
         if (crest) logoBits.push('Crest uploaded');
-        if (designCrest) logoBits.push('Crest to be designed');
         if (sponsors) logoBits.push(`${sponsors} sponsor logo${sponsors > 1 ? 's' : ''}`);
         summary.append(row('Logos', logoBits.join(', ') || 'None yet', 'logos'));
-        const positions = $$('input[name="logo_positions[]"]:checked', form).map((i) => i.value);
-        if (positions.length) summary.append(row('Placement', positions.join(', '), 'logos'));
-
         summary.append(row('Main colour', swatchText('primary_colour'), 'playing_kit'));
         if (colourValue('secondary_colour')) summary.append(row('Second colour', swatchText('secondary_colour'), 'playing_kit'));
         if (colourValue('accent_colour')) summary.append(row('Trim colour', swatchText('accent_colour'), 'playing_kit'));
-        const pattern = $('input[name="pattern"]:checked', form)?.value;
-        if (pattern) summary.append(row('Style', pattern, 'playing_kit'));
         const extras = [];
         if ($('input[name="player_names"]', form)?.checked) extras.push('Player names');
         if ($('input[name="player_numbers"]', form)?.checked) extras.push('Shirt numbers');
         summary.append(row('Personalisation', extras.join(', ') || 'None', 'playing_kit'));
-
-        const { grand, priced } = recalc();
-        if (priced && $('[data-grand-total]', form)) {
-            const t = document.createElement('div');
-            t.className = 'kb-sum-total';
-            const l = document.createElement('span');
-            l.textContent = 'Estimated total';
-            const v = document.createElement('b');
-            v.textContent = money(grand);
-            t.append(l, v);
-            summary.append(t);
-        }
     };
 
     /* Per-step validation; returns an error message or '' */

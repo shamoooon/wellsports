@@ -10,11 +10,12 @@ use App\Models\Product;
 use App\Support\InquiryNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 
 class EnquiryController extends Controller
 {
     /**
-     * Store a custom teamwear enquiry and optional artwork file.
+     * Store a custom teamwear enquiry and any attached files.
      */
     public function store(StoreEnquiryRequest $request): RedirectResponse
     {
@@ -40,7 +41,7 @@ class EnquiryController extends Controller
             'shipping_regular_price' => $shipping['regular_price'],
             'shipping_sale_price' => $shipping['sale_price'],
             'details' => $validated['details'],
-            'artwork_path' => $this->storeArtwork($request->file('artwork')),
+            'kit_config' => ($files = $this->storePrivateFiles($request->file('artwork', []))) ? ['files' => $files] : null,
             'consent_accepted' => true,
         ]);
 
@@ -91,6 +92,28 @@ class EnquiryController extends Controller
     protected function storeArtwork(?UploadedFile $file): ?string
     {
         return $file ? $file->store('enquiries', 'public') : null;
+    }
+
+    /**
+     * Customer files of any type go on the private disk under a random name, so an
+     * uploaded script or HTML page can never be run or opened from the website.
+     * Admins download them through the authenticated inquiry screen.
+     *
+     * @param  array<int, UploadedFile>  $uploads
+     * @return list<array{path: string, name: string, kind: string, disk: string}>
+     */
+    protected function storePrivateFiles(array $uploads): array
+    {
+        return array_values(array_map(function (UploadedFile $file) {
+            $extension = preg_replace('/[^a-z0-9]/', '', strtolower($file->getClientOriginalExtension())) ?: 'bin';
+
+            return [
+                'path' => $file->storeAs('enquiries', Str::random(40).'.'.substr($extension, 0, 12), 'local'),
+                'name' => mb_substr($file->getClientOriginalName(), 0, 160),
+                'kind' => 'Customer artwork',
+                'disk' => 'local',
+            ];
+        }, $uploads));
     }
 
     protected function afterSubmission(Enquiry $enquiry): void

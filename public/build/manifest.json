@@ -9,7 +9,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CmkHbmbl.css",
+    "file": "assets/app-TVIDwDUm.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -27,7 +27,7 @@
     ]
   },
   "resources/css/wellsports.css": {
-    "file": "assets/wellsports-LPS07Dqm.css",
+    "file": "assets/wellsports-Cv1sKlZi.css",
     "src": "resources/css/wellsports.css",
     "isEntry": true,
     "name": "wellsports",
@@ -48,13 +48,13 @@
     "isEntry": true
   },
   "resources/js/kit-builder.js": {
-    "file": "assets/kit-builder-EFexi4UV.js",
+    "file": "assets/kit-builder-BQDlAHCq.js",
     "name": "kit-builder",
     "src": "resources/js/kit-builder.js",
     "isEntry": true
   },
   "resources/js/wellsports.js": {
-    "file": "assets/wellsports-ydILRZTW.js",
+    "file": "assets/wellsports-wFt6y2bo.js",
     "name": "wellsports",
     "src": "resources/js/wellsports.js",
     "isEntry": true

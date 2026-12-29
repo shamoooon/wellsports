@@ -60,9 +60,13 @@ class WellSportsPageTest extends TestCase
         $response->assertSee('images/products/polo-shirts.jpg');
         $response->assertSee('images/products/sports-socks.jpg');
         $response->assertSee('Inside Well Sports');
-        $response->assertSee('images/media/behind-the-kit.jpg');
-        $response->assertSee('images/media/fabric-detail.jpg');
-        $response->assertSee('images/media/stitching.jpg');
+        $response->assertDontSee('will be added here');
+        $response->assertSee('mailto:business@wellsports.co.uk', false);
+        $response->assertSee('mailto:info@wellsports.co.uk', false);
+        $response->assertSee('Chat with us');
+        $response->assertSee('images/factory/cutting-table.jpg');
+        $response->assertSee('images/factory/embroidery.jpg');
+        $response->assertSee('images/factory/stitching.jpg');
         $response->assertSee('A better fit starts here');
         $response->assertSee('Size guide');
         $response->assertDontSee('Size guides');
@@ -134,7 +138,7 @@ class WellSportsPageTest extends TestCase
 
     public function test_enquiry_submission_persists_record_and_artwork(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
 
         $file = UploadedFile::fake()->create('club-crest.pdf', 120, 'application/pdf');
 
@@ -147,7 +151,7 @@ class WellSportsPageTest extends TestCase
                 'quantity' => '45',
                 'shipping_option' => 'complete_uniform',
                 'details' => 'Red and white home kit with embroidered crest.',
-                'artwork' => $file,
+                'artwork' => [$file, UploadedFile::fake()->image('badge.png'), UploadedFile::fake()->create('notes.php', 1)],
                 'consent' => '1',
             ]);
 
@@ -167,8 +171,10 @@ class WellSportsPageTest extends TestCase
         ]);
 
         $enquiry = Enquiry::first();
-        $this->assertNotNull($enquiry?->artwork_path);
-        Storage::disk('public')->assertExists($enquiry->artwork_path);
+        $this->assertSame(['club-crest.pdf', 'badge.png', 'notes.php'], array_column($enquiry->kitFiles(), 'name'));
+        foreach ($enquiry->kitFiles() as $stored) {
+            Storage::disk('local')->assertExists($stored['path']);
+        }
     }
 
     public function test_single_product_shipping_persists_sale_and_regular_prices(): void
@@ -286,7 +292,7 @@ class WellSportsPageTest extends TestCase
         $this->get(route('inside-well-sports'))
             ->assertStatus(200)
             ->assertSee('Behind')
-            ->assertSee('images/media/behind-the-kit.jpg')
+            ->assertSee('images/factory/cutting-table.jpg')
             ->assertSee('Built for the game');
     }
 
@@ -380,7 +386,7 @@ class WellSportsPageTest extends TestCase
     {
         config(['wellsports.sections.story' => ['title' => 'Where we began', 'body' => "First paragraph.\n\n## Today"]]);
 
-        $this->get(route('how-we-work'))->assertOk()
+        $this->get(route('our-story'))->assertOk()
             ->assertSee('Where we began')
             ->assertSee('<p>First paragraph.</p>', false)
             ->assertSee('<h2>Today</h2>', false)
@@ -443,5 +449,13 @@ class WellSportsPageTest extends TestCase
 
         config(['wellsports.brand.favicon' => 'settings/custom.png']);
         $this->get(route('home'))->assertSee('storage/settings/custom.png')->assertDontSee('images/favicon-96.png');
+    }
+
+    public function test_kit_builder_offers_every_product_once(): void
+    {
+        $this->seed();
+
+        $this->assertSame(19, \App\Models\KitOption::active()->count());
+        $this->get(route('kit-builder'))->assertOk()->assertSee('Tank Top')->assertSee('Netball Uniform')->assertDontSee('£');
     }
 }

@@ -9,11 +9,8 @@
   $accent = preg_match('/^#[0-9a-f]{6}$/i', $kb['accent_color'] ?? '') ? $kb['accent_color'] : '#750505';
   $eco = preg_match('/^#[0-9a-f]{6}$/i', $kb['eco_color'] ?? '') ? $kb['eco_color'] : '#3d7a1c';
   $submitted = session('kit_submitted');
-  // A sign-in link that leads nowhere is worse than none: show the notice once a real link is set.
-  $notice = $kb['notice'] ?? [];
-  $showNotice = ($notice['enabled'] ?? false) && ! (filled($notice['link_text'] ?? null) && in_array(trim($notice['link_url'] ?? ''), ['', '#'], true));
 @endphp
-<section class="kb" id="kit-builder" style="--kb-accent: {{ $accent }}; --kb-eco: {{ $eco }};" data-kit-builder data-mode="{{ $mode }}" data-currency="{{ $kb['currency'] ?? '£' }}">
+<section class="kb" id="kit-builder" style="--kb-accent: {{ $accent }}; --kb-eco: {{ $eco }};" data-kit-builder data-mode="{{ $mode }}">
   <div class="kb-hero">
     <div class="kb-wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -46,19 +43,6 @@
       </div>
     @endif
 
-    @if ($showNotice)
-      <div class="kb-notice" data-kb-notice hidden>
-        <p>
-          {{ $kb['notice']['text'] ?? '' }}
-          @if (filled($kb['notice']['link_text'] ?? null))<a href="{{ site_link($kb['notice']['link_url'] ?? '#') }}">{{ $kb['notice']['link_text'] }}</a>@endif
-          {{ $kb['notice']['suffix'] ?? '' }}
-        </p>
-        <button type="button" class="kb-notice-close" data-kb-notice-close aria-label="Dismiss">
-          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-    @endif
-
     @if ($errors->any() && old('mode'))
       <div class="kb-alert" role="alert">Please check the highlighted fields and try again.@if ($errors->has('mode')) {{ $errors->first('mode') }}@endif</div>
     @endif
@@ -68,9 +52,6 @@
     @endif
     @if ($tabs->has('request'))
       @include('partials.kit-builder.request')
-    @endif
-    @if ($tabs->has('vote'))
-      @include('partials.kit-builder.vote')
     @endif
   </div>
 </section>

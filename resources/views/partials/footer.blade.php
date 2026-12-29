@@ -41,6 +41,7 @@
         <h4>Contact</h4>
         <ul>
           <li><a href="{{ config('wellsports.brand.phone_href') }}">{{ config('wellsports.brand.phone') }}</a></li>
+          <li><a href="mailto:{{ config('wellsports.brand.business_email') }}">{{ config('wellsports.brand.business_email') }}</a></li>
           @if (config('wellsports.brand.email'))
             <li><a href="mailto:{{ config('wellsports.brand.email') }}">{{ config('wellsports.brand.email') }}</a></li>
           @endif

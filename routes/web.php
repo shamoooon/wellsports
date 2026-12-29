@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/collection', CollectionController::class)->name('collection');
+Route::view('/our-story', 'pages.our-story')->name('our-story');
 Route::get('/how-we-work', fn () => view('pages.how-we-work'))->name('how-we-work');
 Route::view('/inside-well-sports', 'pages.inside-well-sports')->name('inside-well-sports');
 Route::view('/request-a-sample', 'pages.request-a-sample')->name('request-a-sample');

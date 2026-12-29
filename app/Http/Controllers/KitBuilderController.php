@@ -18,7 +18,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * The public "Design your kit" page: a five-step kit builder ("Design
- * Yourself"), a design request form and a club vote request form. Every
+ * Yourself") and a design request form. Every
  * submission becomes an enquiry in the admin panel.
  */
 class KitBuilderController extends Controller
@@ -26,7 +26,6 @@ class KitBuilderController extends Controller
     public const MODES = [
         'design' => 'kit_builder',
         'request' => 'design_request',
-        'vote' => 'club_vote',
     ];
 
     protected const FILE_RULE = ['file', 'mimes:jpg,jpeg,png,webp,svg,pdf,ai,eps', 'max:10240'];
@@ -47,7 +46,8 @@ class KitBuilderController extends Controller
             ->filter(fn (SportCategory $s) => $options->contains(fn (KitOption $o) => $o->availableFor($s->id)))
             ->values();
 
-        $tabs = collect($settings['tabs'] ?? [])->filter(fn ($t) => $t['enabled'] ?? false);
+        // Only known tabs: settings saved in the admin before a tab was removed are ignored.
+        $tabs = collect($settings['tabs'] ?? [])->only(array_keys(self::MODES))->filter(fn ($t) => $t['enabled'] ?? false);
         abort_if($tabs->isEmpty(), 404);
 
         $mode = old('mode', $request->query('mode'));
@@ -92,7 +92,6 @@ class KitBuilderController extends Controller
         [$config, $total, $quantity] = match ($mode) {
             'design' => $this->designConfig($data, $kits, $settings),
             'request' => $this->requestConfig($data, $kits, $settings),
-            'vote' => $this->voteConfig($data, $settings),
         };
 
         $config = [
@@ -181,12 +180,6 @@ class KitBuilderController extends Controller
                 'inspiration.*' => self::FILE_RULE,
                 'required_by' => ['nullable', 'date', 'after:today'],
             ],
-            'vote' => $contact + [
-                'design_count' => ['required', 'integer', 'min:2', 'max:6'],
-                'voters' => ['nullable', 'integer', 'min:1', 'max:100000'],
-                'vote_deadline' => ['required', 'date', 'after:today'],
-                'details' => ['nullable', 'string', 'max:3000'],
-            ],
         };
     }
 
@@ -207,7 +200,6 @@ class KitBuilderController extends Controller
         return [
             'sport_id' => 'sport', 'club' => 'club / organisation', 'sponsors.*' => 'sponsor logo',
             'inspiration.*' => 'inspiration file', 'qty.*.kids' => 'kids quantity', 'qty.*.adult' => 'adult quantity',
-            'vote_deadline' => 'voting deadline', 'design_count' => 'number of designs',
         ];
     }
 
@@ -308,18 +300,6 @@ class KitBuilderController extends Controller
         ], null, $data['quantity']];
     }
 
-    protected function voteConfig(array $data, array $settings): array
-    {
-        return [[
-            'vote' => [
-                'design_count' => (int) $data['design_count'],
-                'voters' => isset($data['voters']) ? (int) $data['voters'] : null,
-                'deadline' => $data['vote_deadline'],
-            ],
-            'notes' => $data['details'] ?? null,
-        ], null, isset($data['voters']) ? $data['voters'].' voters (approx.)' : 'Club vote'];
-    }
-
     /**
      * @return array{hex: string, name: ?string}|null
      */
@@ -391,14 +371,11 @@ class KitBuilderController extends Controller
         if (! empty($config['logos']['positions'])) {
             $lines[] = 'Logo positions: '.implode(', ', $config['logos']['positions']);
         }
-        if (! empty($config['vote'])) {
-            $lines[] = "Designs to vote on: {$config['vote']['design_count']}, voting closes {$config['vote']['deadline']}";
-        }
         if (! empty($config['required_by'])) {
             $lines[] = 'Needed by: '.$config['required_by'];
         }
 
-        $message = $data['notes'] ?? $data['ideas'] ?? $data['details'] ?? null;
+        $message = $data['notes'] ?? $data['ideas'] ?? null;
         if (filled($message)) {
             $lines[] = '';
             $lines[] = $message;

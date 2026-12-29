@@ -3,7 +3,6 @@
 @section('title', 'How We Work | Well Sports — Custom Teamwear')
 
 @section('content')
-@php($story = config('wellsports.sections.story', []))
 <style>
 .how-work-page {
   --bg-dark: #0b0d10;
@@ -543,28 +542,6 @@
 </style>
 
 <div class="how-work-page">
-@if (filled($story['body'] ?? null))
-  {{-- The client's own story (Admin → Sections → Our Story) replaces the default page. --}}
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="{{ route('home') }}">Home</a>
-        <span>/</span>
-        <span>How We Work</span>
-      </div>
-      @if (filled($story['eyebrow'] ?? null))<span class="eyebrow">{{ $story['eyebrow'] }}</span>@endif
-      <h1>{!! nl2br(e(($story['title'] ?? null) ?: 'Our Story')) !!}</h1>
-    </div>
-  </section>
-  <section class="story-body">
-    <div class="container {{ filled($story['image'] ?? null) ? 'has-photo' : '' }}">
-      <div class="prose">{!! render_markdown($story['body']) !!}</div>
-      @if (filled($story['image'] ?? null))
-        <img src="{{ media_url($story['image']) }}" alt="{{ config('wellsports.brand.name') }}">
-      @endif
-    </div>
-  </section>
-@else
   <!-- Hero -->
   <section class="page-hero">
     <div class="container">
@@ -844,7 +821,6 @@
     </div>
   </section>
 
-@endif
 
   <!-- Bottom CTA -->
   <section class="cta-banner">

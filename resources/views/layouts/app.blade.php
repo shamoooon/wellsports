@@ -56,8 +56,20 @@
 
   @include('partials.footer')
 
-  <a class="wa" href="{{ config('wellsports.brand.whatsapp_href') }}" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
-    <svg><use href="#whatsapp"/></svg>
-  </a>
+  <details class="wa-chat" data-wa-chat>
+    <summary class="wa" aria-label="WhatsApp"><svg><use href="#whatsapp"/></svg></summary>
+    <div class="wa-panel">
+      <div class="wa-head">
+        <strong>{{ config('wellsports.brand.name') }}</strong>
+        <span>We reply within 24 hours</span>
+      </div>
+      <div class="wa-body">
+        <p>Hi there! How can we help with your teamwear?</p>
+        <a href="{{ config('wellsports.brand.whatsapp_href') }}" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#whatsapp"/></svg> Chat with us
+        </a>
+      </div>
+    </div>
+  </details>
 </body>
 </html>

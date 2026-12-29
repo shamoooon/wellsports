@@ -20,19 +20,7 @@
 
   <section class="media">
     <div class="wrap">
-      <div class="grid">
-        <div>
-          <img class="media-img" src="{{ asset('images/media/behind-the-kit.jpg') }}" alt="Behind the kit brand film thumbnail" loading="eager" decoding="async">
-        </div>
-        <div>
-          <img class="media-img" src="{{ asset('images/media/fabric-detail.jpg') }}" alt="Breathable performance fabric detail" loading="lazy" decoding="async">
-          <span class="cap">Fabric detail</span>
-        </div>
-        <div>
-          <img class="media-img" src="{{ asset('images/media/stitching.jpg') }}" alt="Precision sportswear stitching" loading="lazy" decoding="async">
-          <span class="cap">Stitching</span>
-        </div>
-      </div>
+      @include('partials.factory-grid')
     </div>
   </section>
 

@@ -17,8 +17,8 @@
   // Server-side errors are mapped back to the step that owns the field.
   $errorStep = null;
   if ($isOld && $errors->any()) {
-    $map = ['sport_id' => 'sport', 'kits' => 'kit', 'crest' => 'logos', 'sponsors' => 'logos', 'logo_' => 'logos',
-            '_colour' => 'playing_kit', 'pattern' => 'playing_kit', 'qty' => 'playing_kit', 'player_' => 'playing_kit'];
+    $map = ['sport_id' => 'sport', 'kits' => 'kit', 'crest' => 'logos', 'sponsors' => 'logos',
+            '_colour' => 'playing_kit', 'qty' => 'playing_kit', 'player_' => 'playing_kit'];
     $stepOf = function (string $key) use ($map) {
       foreach ($map as $needle => $step) { if (str_contains($key, $needle)) { return $step; } }
       return 'confirm';
@@ -111,7 +111,6 @@
             <span class="kb-files" data-file-list></span>
           </label>
           @if ($e('crest'))<p class="kb-error">{{ $e('crest') }}</p>@endif
-          <label class="kb-check mt"><input type="checkbox" name="design_crest" value="1" @checked($o('design_crest'))> I don’t have a crest yet — please design one for me</label>
         </div>
         <div class="kb-field">
           <span class="kb-label">Sponsor logos <span class="kb-opt">(up to 8)</span></span>
@@ -127,20 +126,6 @@
       </div>
       @if ($isOld && $errors->any())<p class="kb-hint">For security, files need to be selected again after a form error.</p>@endif
 
-      @if (! empty($kb['logo_positions']))
-        <div class="kb-field mt-lg">
-          <span class="kb-label">Where should your logos go?</span>
-          <div class="kb-chips">
-            @foreach ($kb['logo_positions'] as $pos)
-              <label class="kb-chip"><input type="checkbox" name="logo_positions[]" value="{{ $pos }}" @checked(in_array($pos, (array) $o('logo_positions', []), true))><span>{{ $pos }}</span></label>
-            @endforeach
-          </div>
-        </div>
-      @endif
-      <div class="kb-field mt-lg">
-        <label for="design-logo-notes">Logo notes <span class="kb-opt">(optional)</span></label>
-        <textarea id="design-logo-notes" name="logo_notes" rows="2" maxlength="1000" placeholder="e.g. main sponsor across the chest, crest on left chest">{{ $o('logo_notes') }}</textarea>
-      </div>
     </div>
   </section>
 
@@ -151,27 +136,22 @@
 
     <div class="kb-design">
       <div class="kb-preview" aria-hidden="true">
-        <svg viewBox="0 0 200 260" data-kit-preview>
-          <defs>
-            <clipPath id="kb-body-clip"><path d="M70 20 L40 32 L14 62 L36 84 L52 70 L52 180 L148 180 L148 70 L164 84 L186 62 L160 32 L130 20 C124 34 112 40 100 40 C88 40 76 34 70 20 Z"/></clipPath>
-            <linearGradient id="kb-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" data-grad-a stop-color="#1f2a6b"/><stop offset="1" data-grad-b stop-color="#ffffff"/></linearGradient>
-          </defs>
+        <svg viewBox="0 0 200 320" data-kit-preview>
+          <g data-part="jersey">
           <path data-fill="primary" fill="#1f2a6b" d="M70 20 L40 32 L14 62 L36 84 L52 70 L52 180 L148 180 L148 70 L164 84 L186 62 L160 32 L130 20 C124 34 112 40 100 40 C88 40 76 34 70 20 Z"/>
-          <g clip-path="url(#kb-body-clip)" data-fill-group="secondary" fill="#ffffff">
-            <g data-pattern="stripes" hidden><rect x="58" y="0" width="12" height="200"/><rect x="82" y="0" width="12" height="200"/><rect x="106" y="0" width="12" height="200"/><rect x="130" y="0" width="12" height="200"/></g>
-            <g data-pattern="pinstripes" hidden><rect x="60" y="0" width="2" height="200"/><rect x="72" y="0" width="2" height="200"/><rect x="84" y="0" width="2" height="200"/><rect x="96" y="0" width="2" height="200"/><rect x="108" y="0" width="2" height="200"/><rect x="120" y="0" width="2" height="200"/><rect x="132" y="0" width="2" height="200"/><rect x="144" y="0" width="2" height="200"/></g>
-            <g data-pattern="hoops" hidden><rect x="0" y="56" width="200" height="16"/><rect x="0" y="88" width="200" height="16"/><rect x="0" y="120" width="200" height="16"/><rect x="0" y="152" width="200" height="16"/></g>
-            <g data-pattern="sash" hidden><polygon points="40,40 70,40 170,180 140,180"/></g>
-            <g data-pattern="halves" hidden><rect x="100" y="0" width="100" height="200"/></g>
-            <g data-pattern="chevron" hidden><polygon points="52,60 100,100 148,60 148,82 100,122 52,82"/></g>
-            <g data-pattern="gradient" hidden><rect x="0" y="40" width="200" height="140" fill="url(#kb-grad)"/></g>
-          </g>
           <polygon data-fill="sleeve" fill="#1f2a6b" points="40,32 14,62 36,84 52,70 52,46"/>
           <polygon data-fill="sleeve" fill="#1f2a6b" points="160,32 186,62 164,84 148,70 148,46"/>
           <path data-fill="accent" fill="#ffffff" d="M70 20 C76 34 88 40 100 40 C112 40 124 34 130 20 L122 17 C116 28 108 32 100 32 C92 32 84 28 78 17 Z"/>
           <path d="M70 20 L40 32 L14 62 L36 84 L52 70 L52 180 L148 180 L148 70 L164 84 L186 62 L160 32 L130 20 C124 34 112 40 100 40 C88 40 76 34 70 20 Z" fill="none" stroke="#0b1020" stroke-opacity=".35" stroke-width="1.5"/>
           <text data-preview-number x="100" y="120" text-anchor="middle" font-size="40" font-weight="800" font-family="system-ui, sans-serif" fill="#ffffff" stroke="#1f2a6b" stroke-width="7" stroke-linejoin="round" paint-order="stroke" hidden>10</text>
+          </g>
+          <g data-part="shorts">
           <path data-fill="shorts" fill="#ffffff" stroke="#111" stroke-opacity=".35" stroke-width="1.5" d="M58 190 H142 L150 252 H108 L100 220 L92 252 H50 Z"/>
+          </g>
+          <g data-part="socks" stroke="#111" stroke-opacity=".35" stroke-width="1.5">
+            <path data-fill="primary" fill="#1f2a6b" d="M62 260 H86 V296 L76 310 Q68 318 56 314 Q50 306 58 300 L62 294 Z"/>
+            <path data-fill="primary" fill="#1f2a6b" d="M114 260 H138 V294 L142 300 Q150 306 144 314 Q132 318 124 310 L114 296 Z"/>
+          </g>
         </svg>
       </div>
 
@@ -195,17 +175,6 @@
           </div>
         @endforeach
 
-        @if (! empty($kb['patterns']))
-          <div class="kb-field">
-            <span class="kb-label">Style</span>
-            <div class="kb-chips">
-              @foreach ($kb['patterns'] as $pattern)
-                <label class="kb-chip"><input type="radio" name="pattern" value="{{ $pattern }}" @checked($o('pattern', $kb['patterns'][0]) === $pattern)><span>{{ $pattern }}</span></label>
-              @endforeach
-            </div>
-          </div>
-        @endif
-
         <div class="kb-toggles">
           <label class="kb-check"><input type="checkbox" name="player_names" value="1" @checked($o('player_names'))> Add player names</label>
           <label class="kb-check"><input type="checkbox" name="player_numbers" value="1" @checked($o('player_numbers', true)) data-toggle-number> Add shirt numbers</label>
@@ -217,22 +186,18 @@
       <h3 class="kb-sub">How many do you need?</h3>
       <div class="kb-qty" data-qty-table>
         @foreach ($allOptions as $option)
-          <div class="kb-qty-row" data-qty-row="{{ $option->id }}" data-kids-price="{{ $option->kids_price }}" data-adult-price="{{ $option->adult_price }}" data-min="{{ $option->min_quantity }}" data-name="{{ $option->name }}" hidden>
+          <div class="kb-qty-row" data-qty-row="{{ $option->id }}" data-min="{{ $option->min_quantity }}" data-name="{{ $option->name }}" hidden>
             <div class="kb-qty-kit">
               @if ($option->image_url)<img src="{{ $option->image_url }}" alt="" loading="lazy">@endif
               <div><b>{{ $option->name }}</b>@if ($option->min_quantity)<small>Minimum {{ $option->min_quantity }}</small>@endif</div>
             </div>
-            <label class="kb-qty-in"><span>{{ $kb['kids_label'] ?? 'Kids' }}@if ($option->kids_price !== null) <em>{{ \App\Models\KitOption::money($option->kids_price) }}</em>@endif</span>
+            <label class="kb-qty-in"><span>{{ $kb['kids_label'] ?? 'Kids' }}</span>
               <input type="number" name="qty[{{ $option->id }}][kids]" min="0" max="5000" inputmode="numeric" value="{{ $o("qty.{$option->id}.kids", 0) }}" data-qty="kids"></label>
-            <label class="kb-qty-in"><span>{{ $kb['adult_label'] ?? 'Adult' }}@if ($option->adult_price !== null) <em>{{ \App\Models\KitOption::money($option->adult_price) }}</em>@endif</span>
+            <label class="kb-qty-in"><span>{{ $kb['adult_label'] ?? 'Adult' }}</span>
               <input type="number" name="qty[{{ $option->id }}][adult]" min="0" max="5000" inputmode="numeric" value="{{ $o("qty.{$option->id}.adult", 0) }}" data-qty="adult" class="{{ $e("qty.{$option->id}.adult") ? 'kb-invalid' : '' }}"></label>
-            <div class="kb-qty-total" data-line-total>—</div>
             @if ($e("qty.{$option->id}.adult"))<p class="kb-error kb-full">{{ $e("qty.{$option->id}.adult") }}</p>@endif
           </div>
         @endforeach
-        @if ($kb['show_prices'] ?? true)
-          <div class="kb-qty-foot"><span>Estimated total <small>(before any club discount, excl. delivery)</small></span><b data-grand-total>—</b></div>
-        @endif
       </div>
     </div>
     <p class="kb-error" data-step-error></p>

@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             CategoryCoverSeeder::class,
             BannerSeeder::class,
             KitBuilderSeeder::class,
+            KitBuilderProductSeeder::class,
         ]);
 
         // Optional first administrator from the environment. Without these

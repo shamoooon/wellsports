@@ -22,8 +22,8 @@
           @include('partials.collection-menu')
         </details>
       </div>
-      <div class="item {{ request()->routeIs('how-we-work', 'inside-well-sports') ? 'on' : '' }}">
-        <a class="t" href="{{ route('how-we-work') }}">Our Story <i></i></a>
+      <div class="item {{ request()->routeIs('our-story', 'how-we-work', 'inside-well-sports') ? 'on' : '' }}">
+        <a class="t" href="{{ route('our-story') }}">Our Story <i></i></a>
         <div class="drop">
           @foreach (config('wellsports.nav.about') as $link)
             <a href="{{ site_link($link['href']) }}">{{ $link['label'] }}</a>

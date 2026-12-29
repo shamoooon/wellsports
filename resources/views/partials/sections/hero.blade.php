@@ -3,8 +3,15 @@
 <div @class(['hero', 'hero-single' => count($slides) === 1, 'hero-many' => count($slides) > 4])>
   <div class="stage" id="stage">
     @foreach ($slides as $slide)
-      <div class="slide {{ $loop->first ? 'act' : '' }}">
+      @php
+        // A "-mobile.jpg" beside the banner is shown under the text on phones.
+        $mobile = preg_replace('/\.jpg$/', '-mobile.jpg', (string) ($slide['image'] ?? ''));
+        $hasMobile = str_ends_with($mobile, '-mobile.jpg') && str_starts_with($mobile, 'images/') && is_file(public_path($mobile));
+      @endphp
+      <div class="slide {{ $loop->first ? 'act' : '' }} {{ $hasMobile ? 'has-mobile' : '' }}">
         @if (!empty($slide['image']))
+          <picture>
+          @if ($hasMobile)<source media="(max-width:640px)" srcset="{{ asset($mobile) }}">@endif
           <img
             class="hero-bg"
             src="{{ media_url($slide['image']) }}"
@@ -12,6 +19,7 @@
             loading="{{ $loop->first ? 'eager' : 'lazy' }}"
             decoding="async"
           >
+          </picture>
         @endif
         <div class="copy">
           @if (filled($slide['eyebrow'] ?? null))

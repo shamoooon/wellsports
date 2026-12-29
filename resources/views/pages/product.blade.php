@@ -20,6 +20,10 @@
         <div class="g-main">
           @if ($product->images->isNotEmpty())
             <img src="{{ $product->images->first()->url }}" alt="{{ $product->images->first()->alt ?: $product->name }}" data-gallery-main>
+            @if ($product->images->count() > 1)
+              <button type="button" class="g-arrow g-prev" data-gallery-step="-1" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="g-arrow g-next" data-gallery-step="1" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            @endif
           @elseif ($product->image_url)
             <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
           @else

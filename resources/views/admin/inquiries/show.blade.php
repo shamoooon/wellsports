@@ -50,6 +50,17 @@
         <div class="label">Message</div>
         <div class="msg">{{ $inquiry->details }}</div>
 
+        @if (! $inquiry->isKitRequest() && $inquiry->kitFiles())
+          <div class="label mt-3">Attachments ({{ count($inquiry->kitFiles()) }})</div>
+          @foreach ($inquiry->kitFiles() as $index => $file)
+            <div class="flex" style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:6px">
+              <span class="thumb-ph" style="width:40px;height:40px"><x-admin.icon name="paperclip" /></span>
+              <div class="grow"><b class="truncate" style="display:block">{{ $file['name'] }}</b><span class="muted">{{ $file['kind'] }}</span></div>
+              <a class="btn btn-secondary btn-sm" href="{{ route('admin.inquiries.file', [$inquiry, $index]) }}"><x-admin.icon name="download" size="sm" /> Download</a>
+            </div>
+          @endforeach
+        @endif
+
         @if ($inquiry->artwork_path)
           <div class="label mt-3">Attachment</div>
           <div class="flex" style="border:1px solid var(--line);border-radius:10px;padding:10px">

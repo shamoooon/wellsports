@@ -68,7 +68,7 @@ class KitBuilderTest extends AdminTestCase
     {
         $this->get(route('kit-builder'))
             ->assertOk()
-            ->assertSee('Design Yourself')->assertSee('Request Designs')->assertSee('Club Vote')->assertSee('NEW')
+            ->assertSee('Design Yourself')->assertSee('Request Designs')->assertDontSee('Club Vote')
             ->assertDontSee('Already have a club account?')
             ->assertSeeInOrder(['Sport', 'Kit', 'Logos', 'Playing kit', 'Confirm'])
             ->assertSee('Choose your kit');
@@ -77,15 +77,11 @@ class KitBuilderTest extends AdminTestCase
             ->assertSee('Playing kit')
             ->assertSee('Includes shirt numbers, names, unlimited sponsors and unlimited logos.')
             ->assertSee('Full Football Playing Kits')->assertSee('Best value')->assertSee('Bespoke Designs')
-            ->assertSee('£28.30')->assertSee('£34.00')
+            ->assertDontSee('£')
             ->assertSee('data-sports="'.$this->soccer->id.'"', false)
             ->assertSee('kb-card is-eco', false);
 
         $this->get(route('home'))->assertSee(route('kit-builder'));
-
-        // The sign-in notice needs a working link.
-        config(['wellsports.kit_builder.notice.link_url' => '/account']);
-        $this->get(route('kit-builder'))->assertSee('Already have a club account?')->assertSee('href="/account"', false);
     }
 
     public function test_design_yourself_request_is_saved_with_full_configuration_and_files(): void
@@ -157,7 +153,7 @@ class KitBuilderTest extends AdminTestCase
         $this->assertSame(0, Enquiry::count());
     }
 
-    public function test_request_designs_and_club_vote_tabs_create_requests(): void
+    public function test_request_designs_tab_creates_requests_and_club_vote_is_gone(): void
     {
         Storage::fake('public');
 
@@ -173,23 +169,9 @@ class KitBuilderTest extends AdminTestCase
         $this->assertSame('Black and gold hoops.', $request->kit_config['request']['ideas']);
         $this->assertCount(1, $request->kitFiles());
 
-        $deadline = now()->addWeeks(2)->toDateString();
-        $this->post(route('kit-builder.store'), [
-            'mode' => 'vote', 'sport_id' => $this->soccer->id, 'design_count' => 4, 'voters' => 60, 'vote_deadline' => $deadline,
-            'name' => 'Jo', 'email' => 'jo@club.test', 'club' => 'Ruislip Rangers', 'consent' => '1',
-        ])->assertSessionHasNoErrors();
-
-        $vote = Enquiry::where('type', 'club_vote')->firstOrFail();
-        $this->assertSame(4, $vote->kit_config['vote']['design_count']);
-
-        $this->post(route('kit-builder.store'), [
-            'mode' => 'vote', 'sport_id' => $this->soccer->id, 'design_count' => 9, 'vote_deadline' => now()->subDay()->toDateString(),
-            'name' => 'Jo', 'email' => 'jo@club.test', 'club' => 'Ruislip Rangers', 'consent' => '1',
-        ])->assertSessionHasErrors(['design_count', 'vote_deadline']);
+        $this->post(route('kit-builder.store'), ['mode' => 'vote', 'sport_id' => $this->soccer->id])->assertSessionHasErrors('mode');
 
         $this->actingAsAdmin();
-        $this->get(route('admin.kit-requests.index', ['type' => 'club_vote']))->assertOk()->assertSee('Ruislip Rangers')->assertDontSee('Uxbridge RFC');
-        $this->get(route('admin.inquiries.show', $vote))->assertOk()->assertSee('Designs to vote on')->assertSee('Voting closes');
         $this->get(route('admin.inquiries.show', $request))->assertOk()->assertSee('Black and gold hoops.')->assertSee('idea.jpg');
     }
 
@@ -243,7 +225,7 @@ class KitBuilderTest extends AdminTestCase
     public function test_builder_settings_drive_the_public_page(): void
     {
         $this->actingAsAdmin();
-        $this->get(route('admin.kit-builder.settings.edit'))->assertOk()->assertSee('Sign-in notice');
+        $this->get(route('admin.kit-builder.settings.edit'))->assertOk()->assertDontSee('Club vote');
 
         $steps = collect(['sport', 'kit', 'logos', 'playing_kit', 'confirm'])->mapWithKeys(fn ($k) => [$k => ['label' => ucfirst($k).' L', 'title' => ucfirst($k).' heading', 'intro' => '']])->all();
         $steps['kit']['title'] = 'Pick your kit now';
@@ -267,8 +249,8 @@ class KitBuilderTest extends AdminTestCase
         $this->get(route('kit-builder'))->assertOk()
             ->assertSee('Build it')->assertSee('Ask us')->assertSee('HOT')->assertDontSee('kb-tab-vote', false)
             ->assertDontSee('Already have a club account?')
-            ->assertSee('Pick your kit now')->assertSee('Junior')->assertSee('€28.30')->assertSee('--kb-accent: #ff0000', false)
-            ->assertSee('Gold')->assertSee('Hoops');
+            ->assertSee('Pick your kit now')->assertSee('Junior')->assertDontSee('€28.30')->assertSee('--kb-accent: #ff0000', false)
+            ->assertSee('Gold')->assertDontSee('Hoops');
         $this->get(route('home'))->assertSee('Kit Designer');
 
         // A switched-off tab cannot be submitted

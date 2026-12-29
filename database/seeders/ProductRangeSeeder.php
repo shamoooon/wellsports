@@ -44,7 +44,7 @@ class ProductRangeSeeder extends Seeder
             ['Running Shorts', 'running-shorts', 'running-shorts', null, [10.56, 9.67, 8.89], 'Split-leg running shorts built for speed.'],
             ['Oversize T-Shirt', 'oversize-t-shirt', 'oversized-t-shirts', null, [8.89, 8.25, 7.79], 'Relaxed oversized tee for teamwear and merch.'],
             ['Sports Socks', 'sports-socks', 'sports-socks', null, [3.39, 2.99, 2.67], 'Cushioned sports socks in your team colours.'],
-            ['Running Vest', 'running-vest', 'running-vests-singlets', null, [5.95, 5.45, 4.95], 'Hydration vest for running and race days.'],
+            ['Tank Top', 'tank-top', 'running-vests-singlets', null, [5.95, 5.45, 4.95], 'Lightweight tank top for running and race days.'],
         ];
     }
 
@@ -54,7 +54,7 @@ class ProductRangeSeeder extends Seeder
         return [
             'team-uniforms' => ['Team uniforms', 'Full kits for every sport', 'basketball-uniform'],
             'football-kit' => ['Football kit', 'Jerseys & shorts', 'soccer-jersey'],
-            'running-vests-singlets' => ['Running vests & singlets', 'Light, breathable race wear', 'running-vest'],
+            'running-vests-singlets' => ['Tank tops & singlets', 'Light, breathable race wear', 'tank-top'],
         ];
     }
 

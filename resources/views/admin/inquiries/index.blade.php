@@ -69,7 +69,7 @@
           </td>
           <td style="max-width:320px">
             <span class="badge plain {{ $inq->type === 'quote' ? 'tone-violet' : 'tone-gray' }}">{{ $inq->typeLabel() }}</span>
-            <div class="t-sub truncate">{{ $inq->product?->name ?? $inq->sport }} · Qty {{ $inq->quantity }}@if ($inq->artwork_path) · <x-admin.icon name="paperclip" size="sm" style="display:inline;vertical-align:-3px" />@endif</div>
+            <div class="t-sub truncate">{{ $inq->product?->name ?? $inq->sport }} · Qty {{ $inq->quantity }}@if ($inq->artwork_path || ! empty($inq->kit_config['files'])) · <x-admin.icon name="paperclip" size="sm" style="display:inline;vertical-align:-3px" />@endif</div>
           </td>
           <td><span class="badge tone-{{ $inq->statusTone() }}">{{ $inq->statusLabel() }}</span></td>
           <td>{{ $inq->assignee?->name ?? '—' }}</td>

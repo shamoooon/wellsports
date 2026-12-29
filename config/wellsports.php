@@ -18,6 +18,8 @@ return [
         'phone_href' => 'tel:+447888631022',
         'whatsapp_href' => 'https://wa.me/447888631022',
         'email' => 'info@wellsports.co.uk',
+        // Shown in the header and footer of every page.
+        'business_email' => 'business@wellsports.co.uk',
         'address_lines' => [
             '27 Westbourne Road, Hillingdon,',
             'Uxbridge UB8 3AZ, London',
@@ -71,28 +73,18 @@ return [
         'accent_color' => '#750505',
         'eco_color' => '#3d7a1c',
         'currency' => '£',
-        'show_prices' => true,
-        'price_prefix' => 'From',
         'kids_label' => 'Kids',
         'adult_label' => 'Adult',
         'success_message' => 'Thank you — your kit request has been received. Our design team will be in touch within 24 hours.',
         'tabs' => [
             'design' => ['enabled' => true, 'label' => 'Design Yourself', 'badge' => ''],
             'request' => ['enabled' => true, 'label' => 'Request Designs', 'badge' => ''],
-            'vote' => ['enabled' => true, 'label' => 'Club Vote', 'badge' => 'NEW'],
-        ],
-        'notice' => [
-            'enabled' => true,
-            'text' => 'Already have a club account?',
-            'link_text' => 'Sign in',
-            'link_url' => '#',
-            'suffix' => 'and add designs from your Kit page.',
         ],
         'steps' => [
             'sport' => ['label' => 'Sport', 'title' => 'Choose your sport', 'intro' => 'Pick the sport you are kitting out. You can request more sports afterwards.'],
             'kit' => ['label' => 'Kit', 'title' => 'Choose your kit', 'intro' => ''],
-            'logos' => ['label' => 'Logos', 'title' => 'Add your logos', 'intro' => 'Upload your club crest and any sponsor logos, then choose where they go. Unlimited logos and sponsors are included.'],
-            'playing_kit' => ['label' => 'Playing kit', 'title' => 'Design your playing kit', 'intro' => 'Choose your colours and style, then tell us how many you need.'],
+            'logos' => ['label' => 'Logos', 'title' => 'Add your logos', 'intro' => 'Upload your club crest and any sponsor logos. Unlimited logos and sponsors are included.'],
+            'playing_kit' => ['label' => 'Playing kit', 'title' => 'Design your playing kit', 'intro' => 'Choose your colours and name or number options, then tell us how many you need.'],
             'confirm' => ['label' => 'Confirm', 'title' => 'Confirm your request', 'intro' => 'Check your selections and tell us where to send your free design and quote.'],
         ],
         'logo_positions' => ['Left chest', 'Right chest', 'Centre chest', 'Back (top)', 'Left sleeve', 'Right sleeve', 'Shorts', 'Socks'],
@@ -115,10 +107,6 @@ return [
             'title' => 'Request designs',
             'intro' => 'Not sure where to start? Tell us about your club and our designers will create bespoke kit concepts for you — free of charge.',
         ],
-        'vote' => [
-            'title' => 'Club Vote',
-            'intro' => 'Let your players, parents and members choose. We create up to 6 designs and send you a private voting link to share — the winning design goes straight into production.',
-        ],
     ],
     'nav' => [
         'who_we_serve' => [
@@ -130,6 +118,7 @@ return [
             ['label' => 'Events & groups', 'href' => '#sector-events-groups'],
         ],
         'about' => [
+            ['label' => 'Our Story', 'href' => '/our-story'],
             ['label' => 'How we work', 'href' => '/how-we-work'],
             ['label' => 'Inside Well Sports', 'href' => '/inside-well-sports'],
         ],
@@ -422,9 +411,9 @@ return [
             'intro' => 'Brand film and factory gallery. Client videos and photos will be added here.',
             'items' => [],
         ],
-        // Shown on /how-we-work in place of the default content once 'body' is filled in.
+        // Shown on /our-story in place of the default text once 'body' is filled in.
         'story' => [
-            'eyebrow' => 'Our story',
+            'eyebrow' => 'Since 2017',
             'title' => 'Our Story',
             'body' => '',
             'image' => null,
@@ -433,6 +422,7 @@ return [
             'eyebrow' => 'Get started',
             'title' => "Let’s make your\nnext kit count",
             'intro' => 'Request a sample or tell us what your team needs. We reply within 24 hours.',
+            'success_message' => 'Thank you — your enquiry has been received. We reply within 24 hours.',
         ],
     ],
 

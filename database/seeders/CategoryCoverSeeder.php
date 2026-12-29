@@ -22,7 +22,7 @@ class CategoryCoverSeeder extends Seeder
         'sports-socks' => ['images/products/sports-socks.jpg', 'Crimson and black knee-high sports socks'],
         'team-uniforms' => ['images/products/basketball-uniform/1.jpg', 'Matching basketball and rugby team uniforms'],
         'football-kit' => ['images/products/soccer-jersey/1.jpg', 'Crimson football jersey with black shorts and socks'],
-        'running-vests-singlets' => ['images/products/running-vest/1.jpg', 'Crimson racing singlet and grey running hydration vest'],
+        'running-vests-singlets' => ['images/products/tank-top/1.jpg', 'Crimson tank top with charcoal side panels'],
     ];
 
     /** Product slug, with the existing child slugs, previous default group and new cover. */

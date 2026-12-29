@@ -1,7 +1,6 @@
 {{-- One selectable kit card. Expects $option, $kb, $checked, $name (input name) --}}
 @php
   $sportIds = $option->sports->modelKeys();
-  $showPrices = ($kb['show_prices'] ?? true) && ($option->kids_price !== null || $option->adult_price !== null);
 @endphp
 <label class="kb-card {{ $option->isEco() ? 'is-eco' : '' }} {{ $checked ? 'is-selected' : '' }}" data-kit-card data-kit-id="{{ $option->id }}" data-sports="{{ implode(',', $sportIds) }}">
   <input class="kb-card-input" type="checkbox" name="{{ $name }}" value="{{ $option->id }}" @checked($checked)
@@ -19,14 +18,5 @@
     <span class="kb-card-name">{{ $option->name }}</span>
     @if (filled($option->tagline))<span class="kb-card-tagline">{{ $option->tagline }}</span>@endif
     @if (filled($option->description))<span class="kb-card-desc">{{ $option->description }}</span>@endif
-    @if ($showPrices)
-      <span class="kb-card-from">{{ $kb['price_prefix'] ?? 'From' }}</span>
-      <span class="kb-card-prices">
-        @if ($option->kids_price !== null){{ $kb['kids_label'] ?? 'Kids' }} <b>{{ \App\Models\KitOption::money($option->kids_price) }}</b>@endif
-        @if ($option->adult_price !== null)<span>{{ $kb['adult_label'] ?? 'Adult' }} <b>{{ \App\Models\KitOption::money($option->adult_price) }}</b></span>@endif
-      </span>
-    @elseif ($kb['show_prices'] ?? true)
-      <span class="kb-card-from">Price on request</span>
-    @endif
   </span>
 </label>
