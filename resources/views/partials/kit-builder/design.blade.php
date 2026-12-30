@@ -74,7 +74,7 @@
         @endforeach
         @php($trainingSlugs = ['kit-training-shirts', 'kit-training-t-shirts', 'kit-training-shorts', 'kit-training-pants'])
         @php($isExcludedKit = fn ($opt) => in_array($opt->slug, ['jersey', 'shorts', 'kit-soccer-jersey', 'kit-football-shorts'], true) || in_array(strtolower(trim($opt->name)), ['jersey', 'shorts', 'soccer jersey', 'football shorts'], true))
-        @php($stepOneExtra = $allOptions->filter(fn ($opt) => $opt->sports->isEmpty() && ! $isExcludedKit($opt) && ! in_array($opt->slug, $trainingSlugs, true))->values())
+        @php($stepOneExtra = $allOptions->filter(fn ($opt) => $opt->sports->isEmpty() && ! $isExcludedKit($opt) && ! in_array($opt->slug, $trainingSlugs, true) && ! str_starts_with($opt->slug, 'training-'))->values())
         <label class="kb-sport kb-sport-product">
           <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sports->first()->id }}" data-sport-name="Training Wear">
           <span class="kb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
