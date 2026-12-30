@@ -35,7 +35,7 @@
       <div class="kb-field kb-full">
         <span class="kb-label">Which kit are you interested in? <span class="kb-opt">(optional)</span></span>
         <div class="kb-chips" data-kit-chips>
-          @foreach ($groups->flatMap->options as $option)
+          @foreach ($groups->flatMap->options->reject(fn ($opt) => in_array($opt->slug, ['jersey', 'shorts', 'kit-soccer-jersey', 'kit-football-shorts'], true) || in_array(strtolower(trim($opt->name)), ['jersey', 'shorts', 'soccer jersey', 'football shorts'], true)) as $option)
             <label class="kb-chip" data-sports="{{ implode(',', $option->sports->modelKeys()) }}"><input type="checkbox" name="kits[]" value="{{ $option->id }}" @checked(in_array($option->id, array_map('intval', (array) $o('kits', [])), true))><span>{{ $option->name }}</span></label>
           @endforeach
         </div>
