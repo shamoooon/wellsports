@@ -182,16 +182,28 @@ function initWizard(form) {
         kitCards.forEach((c) => c.classList.toggle('is-selected', c.querySelector('input').checked));
     };
 
-    /* Only show kits offered for the chosen sport */
+    /* Only show kits offered for the chosen sport or category */
     const filterKits = () => {
         const chosen = selectedSport();
         const id = chosen?.value;
+        const mode = chosen?.dataset.kitMode || 'sport';
         const preselect = chosen?.dataset.preselectKit;
         kitCards.forEach((card) => {
             const ids = card.dataset.sports ? card.dataset.sports.split(',') : [];
-            const ok = !id || ids.length === 0 || ids.includes(id);
-            card.hidden = !ok;
+            const groupSlug = card.closest('[data-kit-group]')?.dataset.groupSlug || '';
             const input = card.querySelector('input');
+            const isSocks = groupSlug === 'your-kit';
+
+            let ok = true;
+            if (mode === 'training') {
+                ok = groupSlug === 'training-wear' || isSocks;
+            } else if (mode === 'single') {
+                ok = input.value === preselect || isSocks;
+            } else {
+                ok = !id || ids.includes(id) || isSocks;
+            }
+
+            card.hidden = !ok;
             if (!ok) {
                 input.checked = false;
             } else if (preselect && input.value === preselect) {

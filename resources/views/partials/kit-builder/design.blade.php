@@ -66,7 +66,7 @@
         @foreach ($sports as $sport)
           @php($checked = (int) $o('sport_id', $preSport) === $sport->id)
           <label class="kb-sport {{ $checked ? 'is-selected' : '' }}">
-            <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sport->id }}" data-sport-name="{{ $sport->name }}" @checked($checked)>
+            <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sport->id }}" data-sport-name="{{ $sport->name }}" data-kit-mode="sport" @checked($checked)>
             <span class="kb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
             <span class="kb-sport-img">@if ($sport->image_url)<img src="{{ $sport->image_url }}" alt="" loading="lazy">@endif</span>
             <span class="kb-sport-name">{{ $sport->name }}</span>
@@ -76,14 +76,14 @@
         @php($isExcludedKit = fn ($opt) => in_array($opt->slug, ['jersey', 'shorts', 'kit-soccer-jersey', 'kit-football-shorts'], true) || in_array(strtolower(trim($opt->name)), ['jersey', 'shorts', 'soccer jersey', 'football shorts'], true))
         @php($stepOneExtra = $allOptions->filter(fn ($opt) => $opt->sports->isEmpty() && ! $isExcludedKit($opt) && ! in_array($opt->slug, $trainingSlugs, true) && ! str_starts_with($opt->slug, 'training-'))->values())
         <label class="kb-sport kb-sport-product">
-          <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sports->first()->id }}" data-sport-name="Training Wear">
+          <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sports->first()->id }}" data-sport-name="Training Wear" data-kit-mode="training">
           <span class="kb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
           <span class="kb-sport-img"><img src="{{ asset('images/products/training-shirts.jpg') }}" alt="" loading="lazy"></span>
           <span class="kb-sport-name">Training Wear</span>
         </label>
         @foreach ($stepOneExtra as $extraOpt)
           <label class="kb-sport kb-sport-product">
-            <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sports->first()->id }}" data-sport-name="{{ $extraOpt->name }}" data-preselect-kit="{{ $extraOpt->id }}">
+            <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sports->first()->id }}" data-sport-name="{{ $extraOpt->name }}" data-kit-mode="single" data-preselect-kit="{{ $extraOpt->id }}">
             <span class="kb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
             <span class="kb-sport-img">@if ($extraOpt->image_url)<img src="{{ $extraOpt->image_url }}" alt="" loading="lazy">@endif</span>
             <span class="kb-sport-name">{{ $extraOpt->slug === 'socks' ? 'Sports Socks' : $extraOpt->name }}</span>
@@ -97,8 +97,8 @@
   <section class="kb-step" data-step="kit" aria-labelledby="kb-h-kit" hidden>
     <h2 class="kb-title" id="kb-h-kit">{{ $steps['kit']['title'] }}</h2>
     @if (filled($steps['kit']['intro']))<p class="kb-intro">{{ $steps['kit']['intro'] }}</p>@endif
-    @foreach ($groups as $group)
-      <div class="kb-group" data-kit-group>
+    @foreach ($groups->sortBy(fn ($g) => $g->slug === 'your-kit' ? 999 : $g->sort_order) as $group)
+      <div class="kb-group" data-kit-group data-group-slug="{{ $group->slug }}">
         <h3 class="kb-group-title">{{ $group->name }}</h3>
         @if (filled($group->description))<p class="kb-group-desc">{{ $group->description }}</p>@endif
         <div class="kb-grid kb-grid-kits">
