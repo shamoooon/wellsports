@@ -10,6 +10,10 @@
         <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
         {{ config('wellsports.brand.phone') }}
       </a>
+      <div class="ship-timelines">
+        <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within 12–15 days.</p>
+        <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within 21–25 days.</p>
+      </div>
     </div>
 
     <form class="rv" action="{{ route('enquiry.store') }}" method="POST" enctype="multipart/form-data">
@@ -100,10 +104,6 @@
             Select your order type above to apply the sale shipping charge.
           @endif
         </p>
-        <div class="ship-timelines">
-          <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within 12–15 days.</p>
-          <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within 21–25 days.</p>
-        </div>
         @error('shipping_option')<span class="field-error">{{ $message }}</span>@enderror
       </div>
 
