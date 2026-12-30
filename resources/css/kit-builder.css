@@ -256,8 +256,8 @@
 .kb .kb-empty-actions .kb-btn{text-decoration:none}
 .kb .kb-empty-actions a.kb-btn-ghost{color:var(--kb-ink)}
 
-/* Sticky Back / Continue bar */
-.kb-bar{position:sticky;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:36px 0 0;padding:14px 18px;background:#fff;border:1px solid var(--kb-line);border-top:3px solid var(--kb-accent);box-shadow:0 -8px 28px rgba(0,0,0,.08)}
+/* Back / Continue bar */
+.kb-bar{position:static;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:36px 0 0;padding:16px 20px;background:#fff;border:1px solid var(--kb-line);border-top:3px solid var(--kb-accent);box-shadow:0 6px 20px rgba(0,0,0,.05)}
 .kb-progress{font-size:14px;color:var(--kb-mute);text-align:center}
 .kb-progress b{color:var(--kb-ink)}
 .kb-bar-single{justify-content:center;max-width:760px;margin-inline:auto}
