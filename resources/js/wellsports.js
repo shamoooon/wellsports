@@ -314,10 +314,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Multi-file uploads: warn before the server's own limits would silently drop files.
+    // Multi-file uploads: show selected files with per-file remove, and warn on server limits.
     document.querySelectorAll('input[type="file"][data-max-bytes]').forEach((input) => {
-        input.addEventListener('change', () => {
-            const files = Array.from(input.files);
+        const list = input.parentElement?.querySelector('[data-file-list]');
+        let buffer = new DataTransfer();
+
+        const validate = () => {
+            const files = Array.from(input.files || []);
             const maxFiles = Number(input.dataset.maxFiles);
             const maxBytes = Number(input.dataset.maxBytes);
             const size = files.reduce((sum, file) => sum + file.size, 0);
@@ -329,6 +332,66 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             input.setCustomValidity(message);
             if (message) input.reportValidity();
+        };
+
+        const render = () => {
+            if (!list) return;
+            list.replaceChildren();
+            const files = Array.from(input.files || []);
+            files.forEach((file, index) => {
+                const chip = document.createElement('span');
+                chip.className = 'file-chip';
+
+                const name = document.createElement('span');
+                name.className = 'file-name';
+                name.textContent = file.name;
+
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'file-remove';
+                remove.setAttribute('aria-label', `Remove ${file.name}`);
+                remove.textContent = '×';
+                remove.addEventListener('click', () => {
+                    const next = new DataTransfer();
+                    Array.from(input.files).forEach((f, i) => {
+                        if (i !== index) next.items.add(f);
+                    });
+                    buffer = next;
+                    input.files = buffer.files;
+                    validate();
+                    render();
+                });
+
+                chip.append(name, remove);
+                list.append(chip);
+            });
+
+            if (files.length > 1) {
+                const clear = document.createElement('button');
+                clear.type = 'button';
+                clear.className = 'file-clear';
+                clear.textContent = 'Clear all';
+                clear.addEventListener('click', () => {
+                    buffer = new DataTransfer();
+                    input.files = buffer.files;
+                    validate();
+                    render();
+                });
+                list.append(clear);
+            }
+        };
+
+        input.addEventListener('change', () => {
+            const incoming = Array.from(input.files || []);
+            incoming.forEach((file) => {
+                const exists = Array.from(buffer.files).some(
+                    (f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
+                );
+                if (!exists) buffer.items.add(file);
+            });
+            input.files = buffer.files;
+            validate();
+            render();
         });
     });
 

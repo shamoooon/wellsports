@@ -206,6 +206,7 @@
         <div class="full">
           <label for="q-artwork">Attach artwork (optional)</label>
           <input id="q-artwork" name="artwork" type="file" accept=".jpg,.jpeg,.png,.pdf,.ai,.eps,.svg,.webp" class="@error('artwork') is-invalid @enderror">
+          <p class="hint">Max size 20 MB. Artwork in AI, EPS, PDF or PSD works best. We also take PNG, JPG and WEBP images, an XLSX roster, or a ZIP of everything. Share links work for anything bigger.</p>
           @error('artwork')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div class="full">

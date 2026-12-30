@@ -811,3 +811,14 @@ form.hdr-search-form{display:flex;gap:0;max-width:760px;margin:0 auto}
   .slide.has-mobile .copy{align-self:flex-start;padding-bottom:calc(69.7vw + 300px)}
   .slide.has-mobile .hero-bg{top:auto;bottom:270px;height:69.7vw;object-position:center;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 }
+
+/* Multi-file upload chips + guidance */
+.file-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.file-list:empty{display:none}
+.file-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 10px;background:#f5f5f5;border:1px solid #dedede;font-size:13px;color:var(--ink);max-width:260px}
+.file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-remove{border:0;background:transparent;color:var(--mute);font-size:16px;line-height:1;padding:0 2px;cursor:pointer}
+.file-remove:hover{color:var(--red)}
+.file-clear{border:1px solid #dedede;background:#fff;color:var(--ink-2);font-size:12px;padding:4px 10px;cursor:pointer}
+.file-clear:hover{border-color:var(--red);color:var(--red)}
+form .hint{font-size:12.5px;color:#666;margin-top:6px;line-height:1.5}

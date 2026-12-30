@@ -78,7 +78,7 @@ function initFilePreview(input) {
             input.files = dt.files;
             files = files.slice(0, max);
         }
-        files.forEach((file) => {
+        files.forEach((file, index) => {
             const chip = document.createElement('span');
             chip.className = 'kb-file';
             if (file.type.startsWith('image/')) {
@@ -89,7 +89,22 @@ function initFilePreview(input) {
             }
             const name = document.createElement('span');
             name.textContent = file.name;
-            chip.append(name);
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'kb-file-remove';
+            remove.setAttribute('aria-label', `Remove ${file.name}`);
+            remove.textContent = '×';
+            remove.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const dt = new DataTransfer();
+                Array.from(input.files || []).forEach((f, i) => {
+                    if (i !== index) dt.items.add(f);
+                });
+                input.files = dt.files;
+                render();
+            });
+            chip.append(name, remove);
             list.append(chip);
         });
     };

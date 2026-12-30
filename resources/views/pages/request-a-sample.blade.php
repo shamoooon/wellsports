@@ -137,6 +137,8 @@
   <div class="full">
     <label for="enq-artwork">Attach artwork (optional)</label>
     <input id="enq-artwork" name="artwork[]" type="file" multiple data-max-files="{{ ini_get('max_file_uploads') }}" data-max-bytes="{{ ini_parse_quantity(ini_get('post_max_size')) }}" class="@if ($errors->has('artwork') || $errors->has('artwork.*')) is-invalid @endif">
+    <div class="file-list" data-file-list aria-live="polite"></div>
+    <p class="hint">Max size 20 MB per file. Artwork in AI, EPS, PDF or PSD works best. We also take PNG, JPG and WEBP images, an XLSX roster, or a ZIP of everything. Share links work for anything bigger.</p>
     @foreach ($errors->get('artwork.*') as $messages)<span class="field-error">{{ $messages[0] }}</span>@endforeach
     @error('artwork')<span class="field-error">{{ $message }}</span>@enderror
   </div>

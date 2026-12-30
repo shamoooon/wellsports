@@ -39,7 +39,7 @@ class StoreEnquiryRequest extends FormRequest
             'details' => ['required', 'string', 'max:3000'],
             // Any number of files in any format: they are stored privately (never web-served).
             'artwork' => ['nullable', 'array'],
-            'artwork.*' => ['file', 'max:10240'],
+            'artwork.*' => ['file', 'max:20480'],
             'consent' => ['accepted'],
         ];
     }
