@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Open on hover like the other menus; the short delay lets the pointer cross the header.
         item.addEventListener('pointerenter', (event) => {
-            if (event.pointerType !== 'mouse' || stacked.matches) return;
+            if (event.pointerType === 'touch' || stacked.matches) return;
             clearTimeout(openTimer);
             if (!disclosure.open) {
                 disclosure.open = true;
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         item.addEventListener('pointerleave', (event) => {
-            if (event.pointerType !== 'mouse' || stacked.matches) return;
+            if (event.pointerType === 'touch' || stacked.matches) return;
             clearTimeout(rowTimer);
             openTimer = setTimeout(() => { disclosure.open = false; }, 250);
         });
@@ -76,10 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         mega.querySelectorAll('.mega-list > li:not(.mega-head)').forEach((row) => {
             const link = row.querySelector(':scope > a');
-            link.addEventListener('pointerenter', (event) => {
-                if (event.pointerType !== 'mouse' || stacked.matches) return;
+            row.addEventListener('pointerenter', (event) => {
+                if (event.pointerType === 'touch' || stacked.matches) return;
                 clearTimeout(rowTimer);
-                rowTimer = setTimeout(() => activate(row), 90);
+                rowTimer = setTimeout(() => activate(row), 25);
             });
             link.addEventListener('focus', () => {
                 if (!stacked.matches && link.matches(':focus-visible')) activate(row);
