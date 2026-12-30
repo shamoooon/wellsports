@@ -10,6 +10,10 @@
         <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within 12–15 days.</p>
         <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within 21–25 days.</p>
       </div>
+      <div class="enq-guide">
+        <strong>What to share in your brief</strong>
+        <p>Include your sport, preferred kit colours, estimated quantities, and any club crest or sponsor artwork you already have. Once we receive your details, our team prepares a digital mockup for your review so you can check sizing, placement, and finishes before anything moves to sampling or production.</p>
+      </div>
       <div class="enq-contacts">
         <a class="tel" href="{{ config('wellsports.brand.phone_href') }}">
           <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
