@@ -10,9 +10,9 @@
   $colours = collect($kb['colours'] ?? [])->filter(fn ($c) => preg_match('/^#[0-9a-f]{6}$/i', $c['hex'] ?? ''))->values();
   $allOptions = $groups->flatMap->options;
   $colourFields = [
-    'primary_colour' => ['label' => 'Main colour', 'required' => true, 'default' => $colours->first()['hex'] ?? '#1f2a6b'],
-    'secondary_colour' => ['label' => 'Second colour', 'required' => false, 'default' => '#ffffff'],
-    'accent_colour' => ['label' => 'Trim / collar colour', 'required' => false, 'default' => ''],
+    'primary_colour' => ['label' => 'Main colour', 'required' => true, 'default' => '#c8102e'],
+    'secondary_colour' => ['label' => 'Second colour', 'required' => false, 'default' => '#750505'],
+    'accent_colour' => ['label' => 'Trim / collar colour', 'required' => false, 'default' => '#750505'],
   ];
   // Server-side errors are mapped back to the step that owns the field.
   $errorStep = null;

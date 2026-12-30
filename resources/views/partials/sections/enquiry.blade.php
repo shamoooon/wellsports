@@ -100,6 +100,10 @@
             Select your order type above to apply the sale shipping charge.
           @endif
         </p>
+        <div class="ship-timelines">
+          <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within 12–15 days.</p>
+          <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within 21–25 days.</p>
+        </div>
         @error('shipping_option')<span class="field-error">{{ $message }}</span>@enderror
       </div>
 
