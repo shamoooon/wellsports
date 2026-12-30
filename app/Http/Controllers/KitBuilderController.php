@@ -82,7 +82,13 @@ class KitBuilderController extends Controller
 
         $data = $request->validate($this->rules($mode, $settings), $this->messages(), $this->attributes());
 
-        $sport = SportCategory::where('is_active', true)->findOrFail($data['sport_id']);
+        $sportLabels = ['training_wear' => 'Training Wear', 'other' => 'Other'];
+        if ($mode === 'request' && isset($sportLabels[$data['sport_id']])) {
+            $sport = new SportCategory(['name' => $sportLabels[$data['sport_id']]]);
+            $sport->id = 0;
+        } else {
+            $sport = SportCategory::where('is_active', true)->findOrFail($data['sport_id']);
+        }
         $kits = $this->selectedKits($data['kits'] ?? [], $sport);
 
         if ($mode === 'design' && $kits->isEmpty()) {
@@ -171,7 +177,15 @@ class KitBuilderController extends Controller
                 'required_by' => ['nullable', 'date', 'after:today'],
                 'notes' => ['nullable', 'string', 'max:3000'],
             ],
-            'request' => $contact + [
+            'request' => array_merge($contact, [
+                'sport_id' => ['required', function (string $attr, mixed $value, \Closure $fail) {
+                    if (in_array($value, ['training_wear', 'other'], true)) {
+                        return;
+                    }
+                    if (! is_numeric($value) || ! SportCategory::where('is_active', true)->where('id', (int) $value)->exists()) {
+                        $fail('Please choose a valid sport.');
+                    }
+                }],
                 'primary_colour' => $colour,
                 'secondary_colour' => $colour,
                 'quantity' => ['required', 'string', 'max:80'],
@@ -179,7 +193,7 @@ class KitBuilderController extends Controller
                 'inspiration' => ['nullable', 'array', 'max:6'],
                 'inspiration.*' => self::FILE_RULE,
                 'required_by' => ['nullable', 'date', 'after:today'],
-            ],
+            ]),
         };
     }
 

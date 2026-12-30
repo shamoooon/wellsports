@@ -21,6 +21,8 @@
         <select id="request-sport" name="sport_id" required class="{{ $e('sport_id') ? 'kb-invalid' : '' }}" data-sport-select>
           <option value="">Select your sport</option>
           @foreach ($sports as $sport)<option value="{{ $sport->id }}" @selected((int) $o('sport_id', $preSport) === $sport->id)>{{ $sport->name }}</option>@endforeach
+          <option value="training_wear" @selected($o('sport_id') === 'training_wear')>Training Wear</option>
+          <option value="other" @selected($o('sport_id') === 'other')>Other</option>
         </select>
         @if ($e('sport_id'))<p class="kb-error">{{ $e('sport_id') }}</p>@endif
       </div>
