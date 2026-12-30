@@ -119,7 +119,6 @@ return [
         ],
         'about' => [
             ['label' => 'Our Story', 'href' => '/our-story'],
-            ['label' => 'How we work', 'href' => '/how-we-work'],
             ['label' => 'Inside Well Sports', 'href' => '/inside-well-sports'],
         ],
         'contact' => [

@@ -35,6 +35,7 @@ class CollectionMenu
         return [
             'sports' => $sports->map(fn (SportCategory $sport) => static::sport($sport, $products, $categories))->values()->all(),
             'categories' => $categories->whereNull('parent_id')
+                ->sortByDesc(fn (Category $category) => $category->slug === 'sports-wear')
                 ->map(fn (Category $category) => static::category($category, $products, $categories))
                 ->filter(fn (array $item) => $item['children'] !== [])
                 ->values()->all(),
