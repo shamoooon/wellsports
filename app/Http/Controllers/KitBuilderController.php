@@ -82,7 +82,16 @@ class KitBuilderController extends Controller
 
         $data = $request->validate($this->rules($mode, $settings), $this->messages(), $this->attributes());
 
-        $sportLabels = ['training_wear' => 'Training Wear', 'other' => 'Other'];
+        $sportLabels = [
+            'training_wear' => 'Training Wear',
+            'rashguard' => 'Rashguard',
+            'singlet' => 'Singlet',
+            'tank_top' => 'Tank Top',
+            'running_shorts' => 'Running Shorts',
+            'polo_shirts' => 'Polo Shirts',
+            'oversize_t_shirt' => 'Oversize T-Shirt',
+            'sports_socks' => 'Sports Socks',
+        ];
         if ($mode === 'request' && isset($sportLabels[$data['sport_id']])) {
             $sport = new SportCategory(['name' => $sportLabels[$data['sport_id']]]);
             $sport->id = 0;
@@ -179,7 +188,7 @@ class KitBuilderController extends Controller
             ],
             'request' => array_merge($contact, [
                 'sport_id' => ['required', function (string $attr, mixed $value, \Closure $fail) {
-                    if (in_array($value, ['training_wear', 'other'], true)) {
+                    if (in_array($value, ['training_wear', 'rashguard', 'singlet', 'tank_top', 'running_shorts', 'polo_shirts', 'oversize_t_shirt', 'sports_socks'], true)) {
                         return;
                     }
                     if (! is_numeric($value) || ! SportCategory::where('is_active', true)->where('id', (int) $value)->exists()) {
