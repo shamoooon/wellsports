@@ -207,7 +207,7 @@ return [
         'cta_label' => 'Design your team kit',
         'cta_href' => '#enquiry',
         'image' => 'images/team-uniforms-band.jpg',
-        'image_alt' => 'Four athletes wearing coordinated Well Sports match-day kits, training wear and travel hoodies',
+        'image_alt' => 'Three cheerleaders in matching blue, white and navy custom teamwear uniforms raising pom-poms on the pitch',
     ],
 
     'kit_cards' => [
