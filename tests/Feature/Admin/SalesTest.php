@@ -34,7 +34,7 @@ class SalesTest extends AdminTestCase
         $this->assertSame('alex@hillingdonfc.co.uk', $enquiry->customer->email);
         $this->assertSame('Hillingdon FC', $enquiry->customer->company);
         $this->assertSame('created', $enquiry->activities()->first()->type);
-        Mail::assertSent(NewInquiryNotification::class, fn ($m) => $m->hasTo('info@wellsports.co.uk'));
+        Mail::assertSent(NewInquiryNotification::class, fn ($m) => $m->hasTo('business@wellsports.co.uk'));
 
         // Second inquiry from the same email reuses the customer
         $this->submitSample(['details' => 'Away kit too.']);

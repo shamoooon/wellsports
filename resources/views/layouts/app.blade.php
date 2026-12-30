@@ -35,7 +35,7 @@
         'legalName' => config('wellsports.brand.legal_entity'),
         'url' => url('/'),
         'logo' => media_url(config('wellsports.brand.logo')),
-        'email' => config('wellsports.brand.email'),
+        'email' => config('wellsports.brand.business_email'),
         'telephone' => config('wellsports.brand.phone'),
         'sameAs' => array_values(array_filter((array) config('wellsports.social'))) ?: null,
       ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);

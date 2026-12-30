@@ -42,9 +42,6 @@
         <ul>
           <li><a href="{{ config('wellsports.brand.phone_href') }}">{{ config('wellsports.brand.phone') }}</a></li>
           <li><a href="mailto:{{ config('wellsports.brand.business_email') }}">{{ config('wellsports.brand.business_email') }}</a></li>
-          @if (config('wellsports.brand.email'))
-            <li><a href="mailto:{{ config('wellsports.brand.email') }}">{{ config('wellsports.brand.email') }}</a></li>
-          @endif
           @if (count((array) config('wellsports.brand.address_lines')))
             <li>{!! collect(config('wellsports.brand.address_lines'))->map(fn ($l) => e($l))->implode('<br>') !!}</li>
           @endif

@@ -62,7 +62,7 @@ class WellSportsPageTest extends TestCase
         $response->assertSee('Inside Well Sports');
         $response->assertDontSee('will be added here');
         $response->assertSee('mailto:business@wellsports.co.uk', false);
-        $response->assertSee('mailto:info@wellsports.co.uk', false);
+        $response->assertDontSee('info@wellsports.co.uk', false);
         $response->assertSee('Chat with us');
         $response->assertSee('images/factory/cutting-table.jpg');
         $response->assertSee('images/factory/embroidery.jpg');

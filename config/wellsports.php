@@ -17,7 +17,7 @@ return [
         'phone' => '+44 7888 631022',
         'phone_href' => 'tel:+447888631022',
         'whatsapp_href' => 'https://wa.me/447888631022',
-        'email' => 'info@wellsports.co.uk',
+        'email' => 'business@wellsports.co.uk',
         // Shown in the header and footer of every page.
         'business_email' => 'business@wellsports.co.uk',
         'address_lines' => [
@@ -57,7 +57,7 @@ return [
     ],
 
     'notifications' => [
-        'notify_email' => 'info@wellsports.co.uk',
+        'notify_email' => 'business@wellsports.co.uk',
         'notify_on_inquiry' => true,
     ],
 
