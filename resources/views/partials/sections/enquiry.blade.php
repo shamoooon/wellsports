@@ -6,13 +6,19 @@
       <div class="eyebrow nol">{{ $head['eyebrow'] }}</div>
       <h2 class="disp">{!! nl2br(e($head['title']), false) !!}</h2>
       <p style="color:var(--ink-2)">{{ $head['intro'] }}</p>
-      <a class="tel" href="{{ config('wellsports.brand.phone_href') }}">
-        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
-        {{ config('wellsports.brand.phone') }}
-      </a>
       <div class="ship-timelines">
         <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within 12–15 days.</p>
         <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within 21–25 days.</p>
+      </div>
+      <div class="enq-contacts">
+        <a class="tel" href="{{ config('wellsports.brand.phone_href') }}">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
+          {{ config('wellsports.brand.phone') }}
+        </a>
+        <a class="tel enq-email" href="mailto:{{ config('wellsports.brand.business_email') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+          {{ config('wellsports.brand.business_email') }}
+        </a>
       </div>
     </div>
 
