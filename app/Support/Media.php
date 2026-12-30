@@ -36,10 +36,14 @@ class Media
 
     public static function store(UploadedFile $file, string $directory): string
     {
+        $ext = strtolower($file->getClientOriginalExtension() ?: (class_exists(\finfo::class) ? $file->extension() : 'jpg'));
         $name = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'image';
-        $name = Str::limit($name, 60, '').'-'.Str::lower(Str::random(6)).'.'.strtolower($file->getClientOriginalExtension() ?: $file->extension());
+        $path = trim($directory, '/').'/'.Str::limit($name, 60, '').'-'.Str::lower(Str::random(6)).'.'.$ext;
 
-        return $file->storeAs($directory, $name, 'public');
+        // Write raw contents so uploads still succeed on hosts where PHP's fileinfo extension is disabled.
+        Storage::disk('public')->put($path, file_get_contents($file->getRealPath()));
+
+        return $path;
     }
 
     /**

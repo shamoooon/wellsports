@@ -136,6 +136,8 @@
 
 .kb-sport-img{display:block;aspect-ratio:16/10;background:#141414;overflow:hidden}
 .kb-sport-img img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .5s}
+.kb-sport-product .kb-sport-img{background:#fff;padding:10px}
+.kb-sport-product .kb-sport-img img{object-fit:contain;object-position:center}
 .kb-sport:hover .kb-sport-img img{transform:scale(1.05)}
 .kb-sport::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent 48%);pointer-events:none}
 .kb-sport-name{position:absolute;left:20px;bottom:16px;z-index:1;color:#fff;font-family:var(--display);font-weight:800;font-style:italic;font-size:30px;line-height:1;text-transform:uppercase}

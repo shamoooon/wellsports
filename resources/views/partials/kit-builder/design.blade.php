@@ -72,6 +72,15 @@
             <span class="kb-sport-name">{{ $sport->name }}</span>
           </label>
         @endforeach
+        @php($stepOneExtra = $allOptions->filter(fn ($opt) => $opt->sports->isEmpty() && ! in_array($opt->slug, ['jersey', 'shorts'], true))->values())
+        @foreach ($stepOneExtra as $extraOpt)
+          <label class="kb-sport kb-sport-product">
+            <input class="kb-card-input" type="radio" name="sport_id" value="{{ $sports->first()->id }}" data-sport-name="{{ $extraOpt->name }}" data-preselect-kit="{{ $extraOpt->id }}">
+            <span class="kb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+            <span class="kb-sport-img">@if ($extraOpt->image_url)<img src="{{ $extraOpt->image_url }}" alt="" loading="lazy">@endif</span>
+            <span class="kb-sport-name">{{ $extraOpt->slug === 'socks' ? 'Sports Socks' : $extraOpt->name }}</span>
+          </label>
+        @endforeach
       </div>
     <p class="kb-error" data-step-error>@if ($e('sport_id')){{ $e('sport_id') }}@endif</p>
   </section>

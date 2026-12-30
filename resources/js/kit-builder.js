@@ -184,12 +184,19 @@ function initWizard(form) {
 
     /* Only show kits offered for the chosen sport */
     const filterKits = () => {
-        const id = selectedSport()?.value;
+        const chosen = selectedSport();
+        const id = chosen?.value;
+        const preselect = chosen?.dataset.preselectKit;
         kitCards.forEach((card) => {
             const ids = card.dataset.sports ? card.dataset.sports.split(',') : [];
             const ok = !id || ids.length === 0 || ids.includes(id);
             card.hidden = !ok;
-            if (!ok) card.querySelector('input').checked = false;
+            const input = card.querySelector('input');
+            if (!ok) {
+                input.checked = false;
+            } else if (preselect && input.value === preselect) {
+                input.checked = true;
+            }
         });
         let any = false;
         $$('[data-kit-group]', form).forEach((g) => {
