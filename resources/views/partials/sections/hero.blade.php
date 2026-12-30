@@ -21,7 +21,6 @@
           >
           </picture>
         @endif
-        <img class="hero-brand-logo" src="{{ media_url(config('wellsports.brand.logo_white')) }}" alt="{{ config('wellsports.brand.name') }}">
         <div class="copy">
           @if (filled($slide['eyebrow'] ?? null))
             <div class="eyebrow nol"><span class="dot" aria-hidden="true"></span>{{ $slide['eyebrow'] }}</div>
