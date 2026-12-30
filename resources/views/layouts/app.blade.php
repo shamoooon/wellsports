@@ -59,16 +59,15 @@
   <details class="wa-chat" data-wa-chat>
     <summary class="wa" aria-label="WhatsApp"><svg><use href="#whatsapp"/></svg></summary>
     <div class="wa-panel">
-      <div class="wa-head">
-        <strong>{{ config('wellsports.brand.name') }}</strong>
-        <span>We reply within 24 hours</span>
+      <div class="wa-top">
+        <span class="wa-tag"><i aria-hidden="true"></i> WhatsApp</span>
+        <button type="button" class="wa-close" data-wa-close aria-label="Close WhatsApp chat">×</button>
       </div>
-      <div class="wa-body">
-        <p>Hi there! How can we help with your teamwear?</p>
-        <a href="{{ config('wellsports.brand.whatsapp_href') }}" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#whatsapp"/></svg> Chat with us
-        </a>
-      </div>
+      <strong class="wa-title">Chat with {{ config('wellsports.brand.name') }}</strong>
+      <p class="wa-copy">Tell us how many you need, the sizes and your date, or just ask about a design. We’ll work out the price from there.</p>
+      <a class="wa-cta" href="{{ config('wellsports.brand.whatsapp_href') }}" target="_blank" rel="noopener noreferrer">
+        Open WhatsApp
+      </a>
     </div>
   </details>
 </body>

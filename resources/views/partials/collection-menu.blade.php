@@ -1,12 +1,13 @@
 {{-- Header mega menu. Expects $navMenu from App\Support\CollectionMenu. --}}
-@php($menuItems = [...$navMenu['sports'], ...$navMenu['categories']])
+@php($menuItems = [...$navMenu['categories'], ...$navMenu['sports']])
 <div class="mega" data-mega>
   <div class="mega-in">
     <div class="mega-nav">
       <ul class="mega-list mega-l1">
         @foreach ($menuItems as $item)
           @php($hasMenu = $item['children'] !== [])
-          @if ($loop->index === count($navMenu['sports']))<li class="mega-head" aria-hidden="true">Categories</li>@endif
+          @if ($loop->first && $navMenu['categories'] !== [])<li class="mega-head" aria-hidden="true">Categories</li>@endif
+          @if ($loop->index === count($navMenu['categories']) && $navMenu['sports'] !== [])<li class="mega-head" aria-hidden="true">Sports</li>@endif
           <li class="{{ $hasMenu ? 'has' : '' }} {{ $loop->first ? 'on' : '' }}">
             <a href="{{ $item['url'] }}" @if (url()->current() === $item['url']) aria-current="page" @endif><svg class="mi" aria-hidden="true"><use href="#mi-{{ $item['icon'] }}"/></svg><span>{{ $item['label'] }}</span>@if ($hasMenu)<i aria-hidden="true"></i>@endif</a>
             @if ($hasMenu)

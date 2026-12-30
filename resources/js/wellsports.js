@@ -395,9 +395,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // WhatsApp "Chat with us" popup: close on outside click or Escape.
+    // WhatsApp popup: close on close button, outside click, or Escape.
     const waChat = document.querySelector('[data-wa-chat]');
     if (waChat) {
+        waChat.querySelector('[data-wa-close]')?.addEventListener('click', () => {
+            waChat.open = false;
+            waChat.querySelector('summary')?.focus();
+        });
         document.addEventListener('click', (event) => {
             if (!waChat.contains(event.target)) waChat.open = false;
         });

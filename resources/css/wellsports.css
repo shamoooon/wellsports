@@ -772,17 +772,18 @@ form.hdr-search-form{display:flex;gap:0;max-width:760px;margin:0 auto}
 /* WhatsApp chat popup */
 .wa-chat summary.wa{list-style:none;cursor:pointer}
 .wa-chat summary.wa::-webkit-details-marker{display:none}
-.wa-panel{position:fixed;right:22px;bottom:90px;z-index:60;width:min(300px,calc(100vw - 44px));background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)}
+.wa-panel{position:fixed;right:22px;bottom:90px;z-index:60;width:min(330px,calc(100vw - 44px));background:#141414;color:#fff;border-top:3px solid var(--red);padding:22px 24px 24px;box-shadow:0 22px 54px rgba(0,0,0,.38)}
 .wa-chat[open] .wa-panel{animation:wa-in .18s ease-out}
 @keyframes wa-in{from{opacity:0;transform:translateY(8px)}}
-.wa-head{background:var(--red);color:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
-.wa-head strong{font-family:var(--display);font-size:20px;letter-spacing:.04em;text-transform:uppercase}
-.wa-head span{font-size:13px;opacity:.85}
-.wa-body{padding:18px;background:var(--soft);display:flex;flex-direction:column;gap:14px}
-.wa-body p{margin:0;background:#fff;padding:12px 14px;border-radius:4px 14px 14px 14px;font-size:14.5px;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.wa-body a{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:999px;background:#25d366;color:#fff;font-weight:700}
-.wa-body a:hover{filter:brightness(.95)}
-.wa-body svg{width:20px;height:20px;fill:#fff}
+.wa-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.wa-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-on-dark)}
+.wa-tag i{width:7px;height:7px;border-radius:50%;background:var(--red-on-dark);display:inline-block}
+.wa-close{border:0;background:transparent;color:rgba(255,255,255,.72);font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+.wa-close:hover{color:#fff}
+.wa-title{display:block;font-family:var(--display);font-weight:800;font-style:italic;font-size:26px;line-height:1.05;text-transform:uppercase;margin-bottom:10px;color:#fff}
+.wa-copy{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.82)}
+.wa-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:13px 18px;background:var(--red);color:#fff;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
+.wa-cta:hover{background:var(--red-d)}
 @media print{.wa-panel{display:none}}
 
 /* Factory gallery: 7 photos fill a 4-column grid, the first one double width */
