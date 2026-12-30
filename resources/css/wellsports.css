@@ -826,8 +826,10 @@ form .hint{font-size:12.5px;color:#666;margin-top:6px;line-height:1.5}
 .ship-timelines{margin-top:20px;padding:18px 20px;background:#f8f8f8;border-left:4px solid var(--red);font-size:16px;line-height:1.6;color:var(--ink-2);display:grid;gap:12px}
 .ship-timelines p{margin:0}
 .ship-timelines strong{color:var(--ink);font-size:16.5px}
+.ship-days{color:var(--red);font-weight:700}
 .ship-timelines-dark{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);font-size:14.5px;padding:14px 16px}
 .ship-timelines-dark strong{color:#fff;font-size:15px}
+.ship-timelines-dark .ship-days{color:var(--red-on-dark)}
 .enq-contacts{display:grid;gap:10px;margin-top:20px}
 .enq-contacts .tel{margin-top:0}
 .enq-contacts .enq-email{text-transform:none;font-style:normal;font-size:22px;letter-spacing:.01em}

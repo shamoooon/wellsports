@@ -7,8 +7,8 @@
       <h2 class="disp">{!! nl2br(e($head['title']), false) !!}</h2>
       <p style="color:var(--ink-2)">{{ $head['intro'] }}</p>
       <div class="ship-timelines">
-        <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within 12–15 days.</p>
-        <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within 21–25 days.</p>
+        <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within <span class="ship-days">12–15 days</span>.</p>
+        <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within <span class="ship-days">21–25 days</span>.</p>
       </div>
       <div class="enq-guide">
         <strong>What to share in your brief</strong>
