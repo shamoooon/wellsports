@@ -158,10 +158,24 @@
         <div class="eyebrow nol">Request for quotation</div>
         <h2 class="disp">Quote for<br>{{ $product->name }}</h2>
         <p style="color:var(--ink-2)">Share your quantities, sizes and colours. We reply within 24 hours.</p>
-        <a class="tel" href="{{ config('wellsports.brand.phone_href') }}">
-          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
-          {{ config('wellsports.brand.phone') }}
-        </a>
+        <div class="ship-timelines">
+          <p><strong>Sample Delivery Timeline:</strong> Your custom sample will be carefully prepared and delivered within <span class="ship-days">12–15 days</span>.</p>
+          <p><strong>Bulk Shipment Timeline:</strong> Your order will be securely packed and shipped for delivery within <span class="ship-days">21–25 days</span>.</p>
+        </div>
+        <div class="enq-guide">
+          <strong>What to share in your brief</strong>
+          <p>Include your preferred kit colours, estimated quantities, and any club crest or sponsor artwork you already have. Once we receive your details, our team prepares a digital mockup for your review so you can check sizing, placement, and finishes before anything moves to sampling or production.</p>
+        </div>
+        <div class="enq-contacts">
+          <a class="tel" href="{{ config('wellsports.brand.phone_href') }}">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg>
+            {{ config('wellsports.brand.phone') }}
+          </a>
+          <a class="tel enq-email" href="mailto:{{ config('wellsports.brand.business_email') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+            {{ config('wellsports.brand.business_email') }}
+          </a>
+        </div>
       </div>
 
       <form class="rv" action="{{ route('products.quote', $product) }}" method="POST" enctype="multipart/form-data">
@@ -175,28 +189,67 @@
 
         <div>
           <label for="q-name">Your name <b>*</b></label>
-          <input id="q-name" name="name" type="text" value="{{ old('name') }}" required class="@error('name') is-invalid @enderror">
+          <input id="q-name" name="name" type="text" value="{{ old('name') }}" required placeholder="Enter your name" class="@error('name') is-invalid @enderror">
           @error('name')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div>
           <label for="q-email">Email address <b>*</b></label>
-          <input id="q-email" name="email" type="email" value="{{ old('email') }}" required class="@error('email') is-invalid @enderror">
+          <input id="q-email" name="email" type="email" value="{{ old('email') }}" required placeholder="Enter your email address" class="@error('email') is-invalid @enderror">
           @error('email')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div>
-          <label for="q-company">Club / company <b>*</b></label>
-          <input id="q-company" name="company" type="text" value="{{ old('company') }}" required class="@error('company') is-invalid @enderror">
+          <label for="q-company">Club / organisation <b>*</b></label>
+          <input id="q-company" name="company" type="text" value="{{ old('company') }}" required placeholder="e.g. Hillingdon FC" class="@error('company') is-invalid @enderror">
           @error('company')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div>
           <label for="q-phone">Phone</label>
-          <input id="q-phone" name="phone" type="tel" value="{{ old('phone') }}" class="@error('phone') is-invalid @enderror">
+          <input id="q-phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="Optional phone number" class="@error('phone') is-invalid @enderror">
           @error('phone')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div class="full">
           <label for="q-quantity">Quantity <b>*</b></label>
           <input id="q-quantity" name="quantity" type="text" value="{{ old('quantity') }}" required placeholder="{{ $product->moq ? 'Minimum '.$product->moq : 'e.g. 20, 50, 100' }}" class="@error('quantity') is-invalid @enderror">
           @error('quantity')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div class="full">
+          <span class="field-lbl">Order type &amp; shipping charges</span>
+          <div class="ship-grid @error('shipping_option') is-invalid @enderror" role="radiogroup" aria-label="Order type and shipping charges">
+            @foreach (config('wellsports.shipping_options') as $key => $option)
+              @php($isSelected = old('shipping_option') === $key)
+              <label class="ship-card {{ $isSelected ? 'is-selected' : '' }}" for="q-ship-{{ $key }}">
+                <div class="ship-main">
+                  <input
+                    id="q-ship-{{ $key }}"
+                    name="shipping_option"
+                    type="radio"
+                    value="{{ $key }}"
+                    {{ $isSelected ? 'checked' : '' }}
+                    data-label="{{ $option['label'] }}"
+                    data-sale="{{ $option['currency'] }}{{ $option['sale_price'] }}"
+                    data-regular="{{ $option['currency'] }}{{ $option['regular_price'] }}"
+                  >
+                  <div>
+                    <span class="ship-title">{{ $option['label'] }}</span>
+                    <span class="ship-desc">{{ $option['description'] }}</span>
+                  </div>
+                </div>
+                <div class="ship-prices">
+                  <strong class="ship-price-sale">{{ $option['currency'] }}{{ $option['sale_price'] }}</strong>
+                  <span class="ship-price-orig" aria-label="Regular shipping price {{ $option['currency'] }}{{ $option['regular_price'] }}">{{ $option['currency'] }}{{ $option['regular_price'] }}</span>
+                </div>
+              </label>
+            @endforeach
+          </div>
+          <p class="ship-summary" id="ship-summary" aria-live="polite">
+            @if (old('shipping_option') && isset(config('wellsports.shipping_options')[old('shipping_option')]))
+              @php($selectedShip = config('wellsports.shipping_options')[old('shipping_option')])
+              Selected shipping: <strong>{{ $selectedShip['label'] }}</strong> — <strong>{{ $selectedShip['currency'] }}{{ $selectedShip['sale_price'] }}</strong> sale (regular {{ $selectedShip['currency'] }}{{ $selectedShip['regular_price'] }})
+            @else
+              Select your order type above to apply the sale shipping charge.
+            @endif
+          </p>
+          @error('shipping_option')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div class="full">
           <label for="q-details">Requirements <b>*</b></label>

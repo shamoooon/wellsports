@@ -59,6 +59,8 @@ class EnquiryController extends Controller
         abort_unless($product->isPublished(), 404);
 
         $validated = $request->validated();
+        $shippingKey = $validated['shipping_option'] ?? null;
+        $shipping = $shippingKey ? (config('wellsports.shipping_options')[$shippingKey] ?? null) : null;
 
         $customer = Customer::fromSubmission([
             'name' => $validated['name'],
@@ -78,6 +80,9 @@ class EnquiryController extends Controller
             'club' => $validated['company'],
             'sport' => $product->sport?->name,
             'quantity' => $validated['quantity'],
+            'shipping_option' => $shippingKey,
+            'shipping_regular_price' => $shipping['regular_price'] ?? null,
+            'shipping_sale_price' => $shipping['sale_price'] ?? null,
             'details' => $validated['details'],
             'artwork_path' => $this->storeArtwork($request->file('artwork')),
             'consent_accepted' => true,
